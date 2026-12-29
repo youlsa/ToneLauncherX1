@@ -126,21 +126,57 @@ M-Vave 초콜릿 같은 블루투스 MIDI 풋스위치는 저절로 연결됩니
 
 ### Linux (Docker)
 
-Docker를 실행할 수 있는 계정으로 저장소 루트에서 실행합니다. 첫 실행에는 ESP-IDF 6.1 이미지와 의존성을 내려받습니다.
+화면만 시험하려면 [Linux 시뮬레이터 안내](simulator/README.md)를 따르세요. Docker나 보드 없이 실행할 수 있습니다.
+
+이 Fork에서 처음 시작한다면 Linux 지원이 들어 있는 브랜치를 받습니다. 이미 해당 브랜치에 있다면 이 단계를 건너뜁니다.
 
 ```bash
+git clone --branch linux-dev https://github.com/youlsa/ToneLauncherX1.git
+cd ToneLauncherX1
+```
+
+#### 펌웨어와 배포 파일 만들기
+
+로컬 Docker 데몬을 사용할 수 있는 계정으로 저장소 루트에서 실행합니다. 첫 실행에는 인터넷 연결이 필요합니다. 스크립트가 ESP-IDF 6.1 이미지와 의존성을 내려받고 컨테이너 안에서 WS43B용 펌웨어를 빌드합니다. 호스트에 ESP-IDF를 설치할 필요는 없습니다.
+
+```bash
+docker info
 ./build.sh
 ```
 
-WS43B 펌웨어와 배포 ZIP, 설치 페이지가 각각 `source/build_ws43b/`, `dist/`, `dist/installer/`에 생성됩니다.
+| 목적 | 결과물 |
+|---|---|
+| WiFi 업데이트 | `source/build_ws43b/TonexController.bin` 또는 ZIP 안의 `update.bin` |
+| 최초 USB 설치 | `dist/ToneLauncherX1-<버전>.zip` 안의 `first_install.bin`과 `INSTALL.txt` |
+| 로컬 웹 설치 페이지 | `dist/installer/` |
 
-보드에 기록할 때는 페달과 9 V 전원을 빼고 **BOOT**를 누른 채 USB로 연결한 뒤 버튼을 놓습니다. `ls -l /dev/serial/by-id/`에서 보드의 포트를 확인하고 아래 예시의 포트를 바꿉니다.
+빌드할 때마다 `dist/installer/`를 다시 만듭니다. 설치 페이지를 확인하려면 아래 명령을 실행하고 [로컬 설치 페이지](http://127.0.0.1:8124/)를 엽니다. 종료는 Ctrl+C입니다.
+
+```bash
+python3 -m http.server 8124 --bind 127.0.0.1 --directory dist/installer
+```
+
+8124 포트가 사용 중이면 명령과 주소의 포트 번호를 함께 바꾸세요.
+
+#### USB로 직접 기록하기
+
+**Waveshare 4.3B 전용입니다.** 필요한 설정을 백업하고 페달과 9 V 전원을 분리합니다. **BOOT**를 누른 채 데이터 USB 케이블로 PC에 연결한 뒤 버튼을 놓습니다.
+
+```bash
+ls -l /dev/serial/by-id/
+```
+
+보드에 해당하는 포트를 확인한 뒤 아래 예시의 경로를 바꿉니다. `/dev/ttyACM숫자`, `/dev/ttyUSB숫자` 또는 해당 포트를 가리키는 심볼릭 링크를 사용할 수 있습니다.
 
 ```bash
 ./build.sh flash /dev/ttyACM0
 ```
 
-다시 빌드한 뒤 부트로더, 파티션 표, OTA 초기 데이터, 앱, 스킨을 기록합니다. 전체 삭제는 하지 않습니다. 다른 파티션 구성을 쓰던 보드는 먼저 백업하세요.
+다시 빌드한 뒤 부트로더, 파티션 표, OTA 초기 데이터, 앱, 스킨을 기록합니다. 전체 삭제는 하지 않지만 이전 파티션 배치가 다르면 데이터가 덮일 수 있습니다. 기록과 검증이 끝난 후 PC에서 USB를 분리하고 페달과 전원을 연결합니다.
+
+- `docker info`가 실패하면 로컬 데몬 실행 상태와 현재 계정의 Docker 접근 권한을 확인하세요.
+- 포트가 없으면 데이터 케이블과 BOOT 연결 순서를 확인하세요. 연결 전후에 `ls /dev/ttyACM* /dev/ttyUSB*`로 새 장치를 찾을 수 있습니다.
+- 포트가 사용 중이면 시리얼 모니터나 웹 설치 페이지의 연결을 닫으세요. 다시 꽂은 후에는 포트 번호를 다시 확인하세요.
 
 ### Windows
 

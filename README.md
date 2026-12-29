@@ -126,21 +126,57 @@ More is in the [manual](manual/ToneLauncherX1_Manual.pdf). If it still doesn't w
 
 ### Linux (Docker)
 
-Run from the repository root with access to Docker. The first build downloads the ESP-IDF 6.1 image and dependencies.
+For UI development, follow the [Linux simulator guide](simulator/README.en.md). It works without Docker or a board.
+
+For a new checkout of this fork, select the branch with Linux support. Skip this step if you are already on it.
 
 ```bash
+git clone --branch linux-dev https://github.com/youlsa/ToneLauncherX1.git
+cd ToneLauncherX1
+```
+
+#### Build the firmware and release files
+
+Run from the repository root with access to a local Docker daemon. The first build needs internet access to download the ESP-IDF 6.1 image and dependencies. The WS43B build runs inside the container, so you can leave ESP-IDF off the host.
+
+```bash
+docker info
 ./build.sh
 ```
 
-This builds the WS43B firmware in `source/build_ws43b/`, the release ZIP in `dist/` and the installer in `dist/installer/`.
+| Purpose | Output |
+|---|---|
+| WiFi update | `source/build_ws43b/TonexController.bin` or `update.bin` inside the ZIP |
+| First USB install | `first_install.bin` and `INSTALL.txt` inside `dist/ToneLauncherX1-<version>.zip` |
+| Local web installer | `dist/installer/` |
 
-To flash, disconnect the pedal and 9 V supply. Hold **BOOT** while connecting USB, then release it. Check the board with `ls -l /dev/serial/by-id/` and substitute its port below.
+Each build replaces `dist/installer/`. To preview it, run the following command and open the [local installer](http://127.0.0.1:8124/). Stop with Ctrl+C.
+
+```bash
+python3 -m http.server 8124 --bind 127.0.0.1 --directory dist/installer
+```
+
+If port 8124 is busy, change it in both the command and the URL.
+
+#### Flash over USB
+
+**For Waveshare 4.3B only.** Back up your settings. Disconnect the pedal and 9 V supply. Hold **BOOT** while connecting a USB data cable to the PC, then release the button.
+
+```bash
+ls -l /dev/serial/by-id/
+```
+
+Identify the board and replace the example path below with its port. The script accepts numbered `/dev/ttyACM` and `/dev/ttyUSB` devices and symlinks to those devices.
 
 ```bash
 ./build.sh flash /dev/ttyACM0
 ```
 
-This rebuilds and writes the bootloader, partition table, initial OTA data, app and skins without a full erase. Back up first if the previous firmware used a different partition layout.
+This rebuilds and writes the bootloader, partition table, initial OTA data, app and skins. It skips a full erase, but the writes can overwrite data from a different partition layout. Wait for verification to finish before disconnecting USB and reconnecting the pedal and power.
+
+- If `docker info` fails, check that the local daemon is running and your account can access it.
+- If the port is missing, check the USB data cable and repeat the BOOT sequence. Compare `ls /dev/ttyACM* /dev/ttyUSB*` before and after connecting.
+- If the port is busy, disconnect any serial monitor or web installer. Check the port number again after reconnecting.
 
 ### Windows
 
@@ -156,7 +192,7 @@ python release.py serve
 
 This opens the install page on your computer. It also writes the release files to `dist`.
 
-- [simulator/README.md](simulator/README.md): the screens and tests on a computer (in Korean)
+- [Linux simulator and tests](simulator/README.en.md) · [Windows instructions in Korean](simulator/README.md)
 - `python manual/build.py`: makes the manuals
 - [CHANGELOG.md](CHANGELOG.md): what changed. [KnownIssues.md](KnownIssues.md): open points, [in English](KnownIssues.md#in-english) at the end
 

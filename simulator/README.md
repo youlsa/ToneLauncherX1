@@ -1,19 +1,37 @@
 # 화면 시뮬레이터 (Windows, Linux)
 
-보드 없이 PC에서 화면을 확인하는 도구입니다. 페달 통신, 설정 저장, 재시작은 흉내만 냅니다.
+[English](README.en.md) · [Linux 펌웨어 빌드와 USB 기록](../README.ko.md#linux-docker)
+
+보드 없이 PC에서 화면을 확인하는 도구입니다. 페달 통신, 설정 저장, 재시작은 흉내만 냅니다. 소리와 실제 USB 통신 타이밍, 전원 재연결 후 설정 유지는 보드와 페달로 확인하세요.
 
 ## Linux에서 빌드와 테스트
 
-Ubuntu 22.04 이상에서 다음 명령을 **저장소 루트**에서 실행합니다. CMake 3.20 이상, SDL2 개발 패키지, glibc 2.33 이상이 필요합니다. ESP-IDF나 실제 보드는 필요 없습니다.
+Ubuntu 22.04 이상에서 `linux-dev` 브랜치로 전환한 뒤 다음 명령을 **저장소 루트**에서 실행합니다. CMake 3.20 이상, SDL2 개발 패키지, glibc 2.33 이상이 필요합니다. ESP-IDF나 실제 보드는 필요 없습니다.
 
 ```bash
 sudo apt install build-essential cmake ninja-build libsdl2-dev
 cmake -S simulator -B simulator/build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build simulator/build --parallel
+cmake --build simulator/build --parallel 8
 ctest --test-dir simulator/build --output-on-failure -j 5
 ```
 
-CTest는 모듈, 펌웨어 업데이트, USB, 화면 자동 조작, 다섯 사용자 행동 패턴을 시험합니다. 디스플레이 없이 실행할 수 있습니다. 화면 사진은 `simulator/build/pictures/`에 저장합니다. 실패한 시험만 다시 실행하려면 CTest 명령 끝에 `--rerun-failed`를 붙입니다.
+C 파일 수정 후에는 빌드와 CTest 명령을 다시 실행합니다. 자동 생성 UI 파일을 추가했다면 CMake 설정부터 다시 실행하세요. 메모리가 부족하면 `--parallel 8`의 숫자를 줄입니다.
+
+### 디스플레이 없이 테스트하기
+
+CTest는 다음 다섯 시험을 창 없이 실행합니다.
+
+| 시험 이름 | 확인하는 내용 |
+|---|---|
+| `module_tests` | 톤 데이터, 백업, MIDI, 한글 등 펌웨어 로직 |
+| `update_tests` | OTA 파일 검사, 전송 중단, 롤백 확정 |
+| `usb_tests` | 가상 페달 메시지, 손상된 데이터, 재연결 |
+| `ui` | 순서대로 화면 조작, 글자 표시, `simulator/build/pictures/`에 화면 저장 |
+| `personas` | 조작 습관이 다른 다섯 사용자의 반복 입력 |
+
+USB만 시험하려면 `ctest --test-dir simulator/build --output-on-failure -R '^usb_tests$'`를 실행합니다. 실패한 시험만 재실행하려면 전체 CTest 명령 끝에 `--rerun-failed`를 붙입니다. 자세한 로그는 `simulator/build/Testing/Temporary/LastTest.log`에 있습니다.
+
+### 화면 조작과 캡처
 
 데스크톱에서 아래 명령으로 800×480 창을 열고 마우스로 조작합니다. 스킨 파일을 읽을 수 있도록 저장소 루트에서 실행합니다.
 
@@ -21,18 +39,31 @@ CTest는 모듈, 펌웨어 업데이트, USB, 화면 자동 조작, 다섯 사�
 ./simulator/build/simulator
 ```
 
-Windows와 같은 `--test`, `--personas`, `--manual` 옵션을 지원합니다. 사진을 저장할 폴더는 미리 만듭니다.
+화면이 비어 있거나 스킨을 찾지 못하면 현재 폴더에서 `source/skin_images/16bit/skins.bin`을 읽을 수 있는지 확인하세요. 그래픽 세션이 없는 서버에서는 위의 CTest를 사용합니다.
+
+직접 캡처할 때는 폴더를 먼저 만듭니다. 한글과 영문은 파일명이 같아 별도 폴더를 씁니다. `--english`는 마지막에 붙입니다. `--personas` 뒤의 숫자는 무작위 입력을 재현하는 시드입니다.
+
+```bash
+mkdir -p simulator/build/{manual-ko,manual-en}
+./simulator/build/simulator --manual simulator/build/manual-ko
+./simulator/build/simulator --manual simulator/build/manual-en --english
+./simulator/build/simulator --personas 1
+```
+
+`--manual`을 `--test`로 바꾸면 화면 자동 조작 시험을 실행하면서 사진을 저장합니다.
+
+### AddressSanitizer 검사
 
 메모리 오류와 누수 검사는 별도 빌드에서 실행합니다.
 
 ```bash
 cmake -S simulator -B simulator/build_check -G Ninja -DSANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
-cmake --build simulator/build_check --parallel
+cmake --build simulator/build_check --parallel 8
 ctest --test-dir simulator/build_check --output-on-failure -j 5
 ```
 
 ## Windows에서 4.3B LCD 화면
-Visual Studio Build Tools(C++ 워크로드)가 필요합니다.
+Visual Studio Build Tools(C++ 워크로드)가 필요합니다. 아래 명령은 `simulator` 폴더에서 실행합니다. 스킨을 사용하려면 저장소 루트에서 `simulator\build\simulator.exe`를 실행하세요.
 
 - `build.bat`: 빌드
 - `build\simulator.exe`: 창으로 실행 (마우스 = 터치)
@@ -44,16 +75,36 @@ Visual Studio Build Tools(C++ 워크로드)가 필요합니다.
 - `build\simulator.exe --personas 1`: 습관이 다른 다섯 사람이 화면을 마구 만지는 시험. 숫자를 바꾸면 다르게 누름
 - `build.bat check`: 잘못된 메모리 접근에서 멈추는 빌드를 따로 만들어 위의 시험을 모두 실행 (몇 분)
 
+`build\simulator.exe --manual 폴더`는 설명서에 넣을 화면 사진을 저장합니다. 폴더는 미리 만들어 두세요. `--test`와 `--manual`의 맨 끝에 `--english`를 붙이면 영문 화면이 됩니다.
+
+## 화면 기능과 테스트 순서
+
 메인 화면(신호 체인, Scene, Tap tempo 포함), 프리셋 목록과 즐겨찾기, 공연 모드, 설정 화면 이동, 톤 되돌리기와 초기화 확인 창이 동작합니다. 노브, EQ Freq, Mics, Scenes, Boost도 동작하며 보낸 값은 콘솔에 표시됩니다. 스킨 편집은 모양만 보입니다.
 
 자동 테스트는 `test_presets.c`(목록, 공연 모드), `test_settings.c`(설정 화면, 되돌리기, 초기화), `test_knobs.c`(노브), `test_features.c`(Mics, Scenes), `test_robust.c`(무작위 터치, 메모리 누수, 글자 깨짐과 넘침)에 있습니다. 앞 시험이 남긴 상태를 이어 쓰므로 순서를 바꾸면 안 됩니다.
 
-## 웹 설정 화면
-`node web\server.js` 실행 후 http://localhost:8123 을 엽니다.
+## 웹 설정 화면과 설치 페이지
 
-`node --test web\backup.test.js web\update.test.js web\settings.test.js`는 설정 백업/복원, 펌웨어 파일 검사, 설정 화면을 시험합니다. `web\language.test.js`(웹의 영문), `web\installer.test.js`(설치 페이지, 가짜 보드), `web\monkey.test.js`(마구 누르기, 끊기는 연결, 망가진 백업)는 Chrome과 playwright가 있어야 합니다.
+저장소 루트에서 Node.js(22에서 확인)로 `node simulator/web/server.js`를 실행하고 [가상 설정 화면](http://127.0.0.1:8123/)을 엽니다. Ctrl+C로 종료합니다. 다음 테스트는 CTest와 별개이며 웹 서버를 미리 실행할 필요가 없습니다.
+
+Linux Bash에서 백업, 이벤트, 설정, 업데이트를 확인합니다. `source/build_ws43b/TonexController.bin`이 없으면 실제 펌웨어 검사 한 건을 건너뜁니다. 이 검사까지 하려면 먼저 `./build.sh`를 실행하세요.
+
+```bash
+node --test simulator/web/{backup,events,settings,update}.test.js
+```
+
+설치 페이지, 영문 표시, 무작위 입력 시험은 Google Chrome과 Playwright가 필요합니다. 아래 명령은 Git에서 제외된 빌드 폴더에 Playwright를 설치합니다.
+
+```bash
+npm install --prefix simulator/build/web-tools --ignore-scripts --no-audit --no-fund playwright
+NODE_PATH="$PWD/simulator/build/web-tools/node_modules" node --test simulator/web/{installer,language,monkey}.test.js
+```
+
+Windows PowerShell에서는 저장소 루트에서 다음과 같이 기본 웹 테스트를 실행합니다.
+
+```powershell
+node --test simulator/web/backup.test.js simulator/web/events.test.js simulator/web/settings.test.js simulator/web/update.test.js
+```
 
 ## 한글 글꼴
 `source/main/display_korean.c`에 문구를 추가하면 `source/main/fonts/generate.py`로 글꼴을 다시 만들어야 합니다. Pretendard(OFL)를 사용합니다.
-
-`build\simulator.exe --manual 폴더`는 설명서에 넣을 화면 사진을 저장합니다. 폴더는 미리 만들어 두세요. `--test`와 `--manual`의 맨 끝에 `--english`를 붙이면 영문 화면이 됩니다.
