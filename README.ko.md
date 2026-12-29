@@ -124,6 +124,26 @@ M-Vave 초콜릿 같은 블루투스 MIDI 풋스위치는 저절로 연결됩니
 
 ## 직접 빌드
 
+### Linux (Docker)
+
+Docker를 실행할 수 있는 계정으로 저장소 루트에서 실행합니다. 첫 실행에는 ESP-IDF 6.1 이미지와 의존성을 내려받습니다.
+
+```bash
+./build.sh
+```
+
+WS43B 펌웨어와 배포 ZIP, 설치 페이지가 각각 `source/build_ws43b/`, `dist/`, `dist/installer/`에 생성됩니다.
+
+보드에 기록할 때는 페달과 9 V 전원을 빼고 **BOOT**를 누른 채 USB로 연결한 뒤 버튼을 놓습니다. `ls -l /dev/serial/by-id/`에서 보드의 포트를 확인하고 아래 예시의 포트를 바꿉니다.
+
+```bash
+./build.sh flash /dev/ttyACM0
+```
+
+다시 빌드한 뒤 부트로더, 파티션 표, OTA 초기 데이터, 앱, 스킨을 기록합니다. 전체 삭제는 하지 않습니다. 다른 파티션 구성을 쓰던 보드는 먼저 백업하세요.
+
+### Windows
+
 ESP-IDF 6.1이 필요합니다. ESP-IDF의 PowerShell 터미널에서 실행합니다.
 
 ```powershell

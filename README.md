@@ -124,6 +124,26 @@ More is in the [manual](manual/ToneLauncherX1_Manual.pdf). If it still doesn't w
 
 ## Build it yourself
 
+### Linux (Docker)
+
+Run from the repository root with access to Docker. The first build downloads the ESP-IDF 6.1 image and dependencies.
+
+```bash
+./build.sh
+```
+
+This builds the WS43B firmware in `source/build_ws43b/`, the release ZIP in `dist/` and the installer in `dist/installer/`.
+
+To flash, disconnect the pedal and 9 V supply. Hold **BOOT** while connecting USB, then release it. Check the board with `ls -l /dev/serial/by-id/` and substitute its port below.
+
+```bash
+./build.sh flash /dev/ttyACM0
+```
+
+This rebuilds and writes the bootloader, partition table, initial OTA data, app and skins without a full erase. Back up first if the previous firmware used a different partition layout.
+
+### Windows
+
 You need ESP-IDF 6.1. In its PowerShell terminal:
 
 ```powershell
