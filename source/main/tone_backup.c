@@ -50,8 +50,6 @@ void tone_backup_load(void)
     const size_t size = TONE_BACKUP_PRESETS * sizeof(tPresetTone);
     nvs_handle_t handle;
 
-    heap_caps_free(Saved);
-    heap_caps_free(Incoming);
     Saved = heap_caps_calloc(1, size, MALLOC_CAP_SPIRAM);
     Incoming = heap_caps_calloc(1, size, MALLOC_CAP_SPIRAM);
     if ((Saved == NULL) || (Incoming == NULL))
