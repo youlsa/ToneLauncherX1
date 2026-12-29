@@ -51,6 +51,7 @@ void tone_memory_load(void)
     nvs_handle_t handle;
 
     tone_memory_reset();
+    heap_caps_free(Memory);
     Memory = heap_caps_calloc(PRESETS, sizeof(tMemory), MALLOC_CAP_SPIRAM);
     if (Memory == NULL)
     {

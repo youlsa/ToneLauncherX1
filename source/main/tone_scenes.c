@@ -62,6 +62,7 @@ void tone_scenes_load(void)
     nvs_handle_t handle;
     size_t size = SCENE_PRESETS * sizeof(tPresetScenes);
 
+    heap_caps_free(Scenes);
     Scenes = heap_caps_malloc(size, MALLOC_CAP_SPIRAM);
     if (Scenes == NULL)
     {

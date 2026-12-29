@@ -59,6 +59,8 @@ void tone_origin_load(void)
 {
     nvs_handle_t handle;
 
+    heap_caps_free(Saved);
+    heap_caps_free(Incoming);
     Saved = heap_caps_calloc(PRESETS, sizeof(tOrigin), MALLOC_CAP_SPIRAM);
     Incoming = heap_caps_calloc(PRESETS, sizeof(tOrigin), MALLOC_CAP_SPIRAM);
     if ((Saved == NULL) || (Incoming == NULL))
