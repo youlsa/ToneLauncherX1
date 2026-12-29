@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <string.h>
 #include "esp_err.h"
 #include "lvgl.h"
@@ -18,6 +19,8 @@
 
 // without Post: Gate, Comp, Mod, Delay, EQ, Amp, Cab, Reverb
 enum { GATE, COMP, MOD, DELAY, EQ, AMP, CAB, REVERB };
+
+static int test_keyboard(const char* directory);
 
 static int test_chain(const char* directory)
 {

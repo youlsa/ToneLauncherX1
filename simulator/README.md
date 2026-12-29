@@ -1,8 +1,37 @@
-# 화면 시뮬레이터 (Windows)
+# 화면 시뮬레이터 (Windows, Linux)
 
 보드 없이 PC에서 화면을 확인하는 도구입니다. 페달 통신, 설정 저장, 재시작은 흉내만 냅니다.
 
-## 4.3B LCD 화면
+## Linux에서 빌드와 테스트
+
+Ubuntu 22.04 이상에서 다음 명령을 **저장소 루트**에서 실행합니다. CMake 3.20 이상, SDL2 개발 패키지, glibc 2.33 이상이 필요합니다. ESP-IDF나 실제 보드는 필요 없습니다.
+
+```bash
+sudo apt install build-essential cmake ninja-build libsdl2-dev
+cmake -S simulator -B simulator/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build simulator/build --parallel
+ctest --test-dir simulator/build --output-on-failure -j 5
+```
+
+CTest는 모듈, 펌웨어 업데이트, USB, 화면 자동 조작, 다섯 사용자 행동 패턴을 시험합니다. 디스플레이 없이 실행할 수 있습니다. 화면 사진은 `simulator/build/pictures/`에 저장합니다. 실패한 시험만 다시 실행하려면 CTest 명령 끝에 `--rerun-failed`를 붙입니다.
+
+데스크톱에서 아래 명령으로 800×480 창을 열고 마우스로 조작합니다. 스킨 파일을 읽을 수 있도록 저장소 루트에서 실행합니다.
+
+```bash
+./simulator/build/simulator
+```
+
+Windows와 같은 `--test`, `--personas`, `--manual` 옵션을 지원합니다. 사진을 저장할 폴더는 미리 만듭니다.
+
+메모리 오류와 누수 검사는 별도 빌드에서 실행합니다.
+
+```bash
+cmake -S simulator -B simulator/build_check -G Ninja -DSANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build simulator/build_check --parallel
+ctest --test-dir simulator/build_check --output-on-failure -j 5
+```
+
+## Windows에서 4.3B LCD 화면
 Visual Studio Build Tools(C++ 워크로드)가 필요합니다.
 
 - `build.bat`: 빌드

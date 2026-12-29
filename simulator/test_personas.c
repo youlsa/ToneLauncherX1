@@ -32,7 +32,7 @@ static uint32_t get_random(uint32_t limit)
     return (random_state >> 16) % limit;
 }
 
-static void press(int x, int y, uint32_t down, uint32_t up)
+static void persona_press(int x, int y, uint32_t down, uint32_t up)
 {
     sim_pointer.x = (lv_coord_t)LV_CLAMP(0, x, WIDTH - 1);
     sim_pointer.y = (lv_coord_t)LV_CLAMP(0, y, HEIGHT - 1);
@@ -42,7 +42,7 @@ static void press(int x, int y, uint32_t down, uint32_t up)
     run_for(up);
 }
 
-static void slide(int x, int y, int steps, int speed)
+static void persona_slide(int x, int y, int steps, int speed)
 {
     sim_is_pressed = true;
     for (int step = 0; step < steps; step++)
@@ -75,14 +75,14 @@ static void act_hasty(void)
 
     for (uint32_t taps = 1 + get_random(7); taps > 0; taps--)
     {
-        press(x + (int)get_random(9), y + (int)get_random(9), 10 + get_random(30), 10 + get_random(40));
+        persona_press(x + (int)get_random(9), y + (int)get_random(9), 10 + get_random(30), 10 + get_random(40));
     }
 }
 
 // sweat, sleeves and cables: long wipes that start and end anywhere
 static void act_sweaty(void)
 {
-    slide((int)get_random(WIDTH), (int)get_random(HEIGHT), 5 + (int)get_random(60), 10 + (int)get_random(60));
+    persona_slide((int)get_random(WIDTH), (int)get_random(HEIGHT), 5 + (int)get_random(60), 10 + (int)get_random(60));
 }
 
 // only turns knobs. The pedal changes the preset and the values below the finger
@@ -95,7 +95,7 @@ static void act_tweaker(void)
     }
     if (get_random(6) == 0)
     {
-        press(50 + 100 * (int)get_random(8), 35, 50, 50);
+        persona_press(50 + 100 * (int)get_random(8), 35, 50, 50);
     }
     sim_pointer.x = (lv_coord_t)get_random(WIDTH);
     sim_pointer.y = (lv_coord_t)(KNOB_AREA_TOP + get_random(KNOB_AREA_BOTTOM - KNOB_AREA_TOP));
@@ -130,14 +130,14 @@ static void act_on_stage(void)
     }
     switch (get_random(8))
     {
-        case 0: press(720, 30, 60, 30); break;                                              // lock
-        case 1: press(400, 460, 500 + get_random(600), 30); break;                          // unlock, or leave
+        case 0: persona_press(720, 30, 60, 30); break;                                              // lock
+        case 1: persona_press(400, 460, 500 + get_random(600), 30); break;                          // unlock, or leave
         case 2: control_request_preset_up(); break;
         case 3: control_request_preset_down(); break;
         case 4: usb_request_scene(control_get_current_preset_index(), (uint8_t)get_random(5)); break;
-        case 5: press(80 + 640 * (int)get_random(2), 420, 20 + get_random(100), get_random(60)); break;
-        case 6: press(100 + 200 * (int)get_random(4), 280, 20 + get_random(900), get_random(100)); break;
-        default: press(80, 30, 60, 100); break;                                             // setlist
+        case 5: persona_press(80 + 640 * (int)get_random(2), 420, 20 + get_random(100), get_random(60)); break;
+        case 6: persona_press(100 + 200 * (int)get_random(4), 280, 20 + get_random(900), get_random(100)); break;
+        default: persona_press(80, 30, 60, 100); break;                                             // setlist
     }
     run_for(get_random(100));
 }
@@ -150,12 +150,12 @@ static void act_curious(void)
 
     if (bar < sizeof(Bars) / sizeof(Bars[0]))
     {
-        press(Bars[bar][0], Bars[bar][1], 30 + ((get_random(4) == 0) ? 700 : 0), get_random(300));
+        persona_press(Bars[bar][0], Bars[bar][1], 30 + ((get_random(4) == 0) ? 700 : 0), get_random(300));
     }
     else
     {
         // where the popups have their buttons
-        press(150 + (int)get_random(500), 180 + (int)get_random(280), 40, get_random(200));
+        persona_press(150 + (int)get_random(500), 180 + (int)get_random(280), 40, get_random(200));
     }
     if (get_random(25) == 0)
     {
@@ -207,7 +207,7 @@ static int test_persona(const tPersona* persona, uint32_t actions)
     {
         display_dialog_close();
         run_for(300);
-        press(760, 30, 100, 300);           // closes the setlist, if it is open
+        persona_press(760, 30, 100, 300);           // closes the setlist, if it is open
         if (display_lock_is_open())
         {
             hold(400, 440, 1200);

@@ -1,13 +1,15 @@
 /*
- Windows simulator for the 800x480 UI.
+ Desktop simulator for the 800x480 UI.
    simulator.exe              interactive window
    simulator.exe --manual DIR pictures for the manual
    simulator.exe --test DIR   clicks through the UI, saves screenshots, exit code 0 on success
    simulator.exe --personas N people with different habits, N is the start of the random numbers
    All take --english at the end
 */
+#ifdef _WIN32
 #include <windows.h>
 #include <windowsx.h>
+#endif
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -29,16 +31,30 @@ lv_point_t sim_pointer;
 bool sim_is_pressed;
 uint32_t sim_test_time;
 static bool is_test;
+#ifdef _WIN32
 static HWND window;
 tBitmapInfo565 sim_bitmap_info = {
     .header = {sizeof(BITMAPINFOHEADER), WIDTH, -HEIGHT, 1, 16, BI_BITFIELDS, sizeof(sim_framebuffer)},
     .masks = {0xF800, 0x07E0, 0x001F}
 };
+#else
+static bool dirty = true;
+
+SDL_Surface* sim_surface(void)
+{
+    return SDL_CreateRGBSurfaceWithFormatFrom(sim_framebuffer, WIDTH, HEIGHT, 16,
+        WIDTH * sizeof(lv_color_t), SDL_PIXELFORMAT_RGB565);
+}
+#endif
 
 // tests run on virtual time, so the results don't depend on the speed of the PC
 uint32_t sim_tick_ms(void)
 {
+#ifdef _WIN32
     return is_test ? sim_test_time : GetTickCount();
+#else
+    return is_test ? sim_test_time : SDL_GetTicks();
+#endif
 }
 
 static void flush(lv_disp_drv_t* driver, const lv_area_t* area, lv_color_t* colors)
@@ -48,10 +64,14 @@ static void flush(lv_disp_drv_t* driver, const lv_area_t* area, lv_color_t* colo
     {
         memcpy(&sim_framebuffer[y * WIDTH + area->x1], colors, width * sizeof(lv_color_t));
     }
+#ifdef _WIN32
     if (window != NULL)
     {
         InvalidateRect(window, NULL, FALSE);
     }
+#else
+    dirty = true;
+#endif
     lv_disp_flush_ready(driver);
 }
 
@@ -86,6 +106,7 @@ static void init_ui(void)
     fake_controller_init();
 }
 
+#ifdef _WIN32
 static LRESULT CALLBACK window_proc(HWND handle, UINT message, WPARAM wparam, LPARAM lparam)
 {
     switch (message)
@@ -151,6 +172,62 @@ static int run_window(void)
         Sleep(STEP_MS);
     }
 }
+
+#else
+static int run_window(void)
+{
+    if (SDL_Init(SDL_INIT_VIDEO) != 0)
+    {
+        fprintf(stderr, "SDL: %s\n", SDL_GetError());
+        return 1;
+    }
+    SDL_Window* window = SDL_CreateWindow("Tonex Controller 4.3B Simulator",
+        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH, HEIGHT, 0);
+    SDL_Surface* frame = sim_surface();
+    SDL_Surface* screen = window ? SDL_GetWindowSurface(window) : NULL;
+    int result = 1;
+
+    while (screen && frame)
+    {
+        SDL_Event event;
+        while (SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                result = 0;
+                goto done;
+            }
+            if (event.type == SDL_WINDOWEVENT)
+            {
+                dirty = true;
+            }
+        }
+        int x, y;
+        sim_is_pressed = (SDL_GetMouseState(&x, &y) & SDL_BUTTON_LMASK) != 0;
+        sim_pointer.x = LV_CLAMP(0, x, WIDTH - 1);
+        sim_pointer.y = LV_CLAMP(0, y, HEIGHT - 1);
+        lv_timer_handler();
+        if (dirty)
+        {
+            if (SDL_BlitSurface(frame, NULL, screen, NULL) || SDL_UpdateWindowSurface(window))
+            {
+                break;
+            }
+            dirty = false;
+        }
+        SDL_Delay(STEP_MS);
+    }
+done:
+    if (result)
+    {
+        fprintf(stderr, "SDL: %s\n", SDL_GetError());
+    }
+    SDL_FreeSurface(frame);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+    return result;
+}
+#endif
 
 int main(int argc, char** argv)
 {

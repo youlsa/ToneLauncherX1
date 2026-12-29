@@ -33,6 +33,10 @@ static uint32_t get_random(uint32_t limit)
 
 static size_t get_used_memory(void)
 {
+#ifdef __linux__
+    struct mallinfo2 info = mallinfo2();
+    return info.uordblks + info.hblkhd;
+#else
     _HEAPINFO entry = {0};
     size_t used = 0;
 
@@ -44,6 +48,7 @@ static size_t get_used_memory(void)
         used += (entry._useflag == _USEDENTRY) ? entry._size : 0;
     }
     return used;
+#endif
 }
 
 static int test_tile_texts(void)

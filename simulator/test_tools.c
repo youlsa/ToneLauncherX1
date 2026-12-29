@@ -176,11 +176,16 @@ int get_text_problems(void)
 
 void save_screenshot(const char* directory, const char* name)
 {
-    char path[MAX_PATH];
+    char path[4096];
+    check_texts(name);
+    if (snprintf(path, sizeof(path), "%s/%s.bmp", directory, name) >= (int)sizeof(path))
+    {
+        fprintf(stderr, "Screenshot path too long\n");
+        exit(1);
+    }
+#ifdef _WIN32
     BITMAPFILEHEADER header = {0x4D42, sizeof(header) + sizeof(sim_bitmap_info) + sizeof(sim_framebuffer), 0, 0, sizeof(header) + sizeof(sim_bitmap_info)};
 
-    check_texts(name);
-    snprintf(path, sizeof(path), "%s/%s.bmp", directory, name);
     FILE* file = fopen(path, "wb");
     if (file == NULL)
     {
@@ -191,6 +196,15 @@ void save_screenshot(const char* directory, const char* name)
     fwrite(&sim_bitmap_info, sizeof(sim_bitmap_info), 1, file);
     fwrite(sim_framebuffer, sizeof(sim_framebuffer), 1, file);
     fclose(file);
+#else
+    SDL_Surface* frame = sim_surface();
+    if (!frame || SDL_SaveBMP(frame, path) != 0)
+    {
+        fprintf(stderr, "Cannot save %s: %s\n", path, SDL_GetError());
+        exit(1);
+    }
+    SDL_FreeSurface(frame);
+#endif
 }
 
 int check(bool passed, const char* name)

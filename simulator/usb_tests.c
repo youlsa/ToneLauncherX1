@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
 static void* memmem(const void* data, size_t length, const void* wanted, size_t wanted_length)
 {
     for (size_t offset = 0; offset + wanted_length <= length; offset++)
@@ -15,6 +16,7 @@ static void* memmem(const void* data, size_t length, const void* wanted, size_t 
     }
     return NULL;
 }
+#endif
 
 // the static functions too
 #include "../source/main/usb_tonex_one.c"
