@@ -31,7 +31,7 @@ Tone Model 추가(ToneX Editor 사용)와 소리 처리는 지원하지 않습�
 | 보드 | 화면 | 설치와 확인 범위 |
 |---|---|---|
 | [Waveshare ESP32-S3-Touch-LCD-4.3B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) | 800×480 | 기본 모델 · 웹 설치 · 실기 확인 |
-| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) (youlsa님 제공) · 실기 화면과 터치 확인 |
+| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) (youlsa님 제공) · 화면·터치·GPIO 풋스위치 실기 확인 |
 | [Waveshare ESP32-S3-Touch-LCD-3.5B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.5B) | 480×320 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/ws35b/) (youlsa님 제공) · 빌드와 시뮬레이터 확인 · 실기 확인 전 |
 | [Waveshare ESP32-S3-Touch-LCD-3.49](docs/WS349.ko.md) | 640×172 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/) (youlsa님 제공) · V1 화면과 터치 확인 · V2 실기 확인 전 |
 
@@ -127,7 +127,7 @@ MIDI, 블루투스, 풋스위치, WiFi는 웹 화면에서 설정합니다.
 - **1x3**과 **1x4**는 밟았다 뗀 번호로 현재 뱅크 안의 프리셋을 선택합니다. 1+2번을 함께 밟으면 이전 뱅크, 마지막 두 개(2+3 또는 3+4)를 함께 밟으면 다음 뱅크입니다.
 - **사용 안 함**을 선택하면 4개 모두 이펙트에 쓸 수 있습니다. 같은 번호에 프리셋과 이펙트를 지정하면 프리셋이 우선합니다.
 
-부팅할 때 밟고 있던 스위치는 뗐다 다시 밟아야 합니다. 3.5인치에서는 1번을 길게 밟아도 설정이 초기화되지 않습니다. 직접 연결 입력은 모의 테스트를 거쳤으며 실기 확인은 남아 있습니다.
+부팅할 때 밟고 있던 스위치는 뗐다 다시 밟아야 합니다. 3.5인치에서는 1번을 길게 밟아도 설정이 초기화되지 않습니다. GPIO 풋스위치는 JC3248W535에서 실기 동작을 확인했습니다. Waveshare 3.5B는 실기 검증 전입니다.
 
 M-Vave 초콜릿 같은 블루투스 MIDI 풋스위치는 자동으로 연결됩니다. 초콜릿은 CubeSuite 앱에서 모드를 **Program change A**로 두세요. 순서는 설명서의 "따라 하기 7"에 있습니다. 스위치를 16개까지 달거나 유선 MIDI를 쓰는 방법은 [설명서](manual/톤발사대X1_사용설명서.pdf)에 있습니다.
 

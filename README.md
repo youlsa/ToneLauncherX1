@@ -31,7 +31,7 @@ Resolutions are in landscape orientation.
 | Board | Screen | Installation and checks |
 |---|---|---|
 | [Waveshare ESP32-S3-Touch-LCD-4.3B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) | 800×480 | Default · web installer · tested on hardware |
-| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) by youlsa · display and touch tested on hardware |
+| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) by youlsa · display, touch and GPIO footswitches tested on hardware |
 | [Waveshare ESP32-S3-Touch-LCD-3.5B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.5B) | 480×320 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/ws35b/) by youlsa · build and simulator checked · hardware pending |
 | [Waveshare ESP32-S3-Touch-LCD-3.49](docs/WS349.md) | 640×172 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/) by youlsa · V1 display and touch checked · V2 hardware pending |
 
@@ -127,7 +127,7 @@ On the device web page, choose a preset layout under **Footswitches**, then save
 - **1x3** and **1x4** select a slot in the current bank when you release a switch. Press 1+2 together for the previous bank or the last two switches (2+3 or 3+4) for the next bank.
 - Disable the preset layout to use all four for effects. Preset assignments take priority over effects.
 
-Release any switch held at startup before pressing it again. Holding switch 1 on these boards does not reset settings. Direct GPIO input has been tested in simulation only.
+Release any switch held at startup before pressing it again. Holding switch 1 on these boards does not reset settings. Direct GPIO footswitches have been tested on JC3248W535 hardware and in simulation for Waveshare 3.5B.
 
 Bluetooth MIDI footswitches such as the M-Vave Chocolate connect by themselves. Set a Chocolate to **Program change A** in the CubeSuite app, "Step by step 7" in the manual shows how. For up to 16 switches and for wired MIDI, see the [manual](manual/ToneLauncherX1_Manual.pdf).
 
