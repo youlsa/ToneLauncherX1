@@ -2,7 +2,7 @@
 
 [웹 설치](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) · [릴리즈](https://github.com/youlsa/ToneLauncherX1/releases) · [원본 프로젝트](https://github.com/pepper-holic/ToneLauncherX1)
 
-youlsa가 관리하는 Guition JC3248W535 시험판입니다. 피드백은 배포 관리자에게 먼저 전달해 주세요. 이번 시험판의 실기 검증은 남아 있습니다. 각 빌드의 실제 검증 범위는 릴리즈 노트를 확인하세요.
+youlsa가 관리하는 Guition JC3248W535 시험판입니다. 피드백은 배포 관리자에게 먼저 전달해 주세요. JC3248W535 실기 검증을 완료했습니다. 각 빌드의 실제 검증 범위는 릴리즈 노트를 확인하세요.
 
 ## 브랜치 구분
 
