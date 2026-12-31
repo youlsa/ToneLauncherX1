@@ -120,10 +120,10 @@ function validateManifest(firmware) {
     const offsets = [0, 0x8000, 0xd000, 0x10000, 0x810000];
     const names = ['bootloader.bin', 'partition-table.bin', 'ota_data_initial.bin', 'TonexController.bin', 'skins.bin'];
     const limits = [0x8000, 0x1000, 0x2000, 0x400000, 0x7d0000];
-    if (firmware.board !== 'JC3248W535' || firmware.version !== '0.2.0-jc3248w535.1' ||
+    if (firmware.board !== 'JC3248W535' || firmware.version !== '0.2.0-jc3248w535.2' ||
         firmware.parts.length !== offsets.length || firmware.parts.some((part, i) =>
             part.offset !== offsets[i] || !Number.isInteger(part.size) || part.size <= 0 ||
-            part.size > limits[i] || part.path !== 'v0.2.0-jc3248w535.1/' + names[i]))
+            part.size > limits[i] || part.path !== 'v0.2.0-jc3248w535.2/' + names[i]))
         throw new InstallError(getTexts().noFirmware);
 }
 
@@ -232,7 +232,7 @@ async function start() {
     }
 
     try {
-        const firmware = await (await fetchChecked('firmware.json?v=0.2.0-jc3248w535.1')).json();
+        const firmware = await (await fetchChecked('firmware.json?v=0.2.0-jc3248w535.2')).json();
         validateManifest(firmware);
         document.querySelectorAll('[data-erase]').forEach(button => {
             button.onclick = () => installClicked(firmware, button.dataset.erase === 'true');
