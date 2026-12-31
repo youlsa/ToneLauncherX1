@@ -55,3 +55,5 @@ a{color:inherit}
 .photos img{height:clamp(105px,24vw,240px);object-fit:contain;margin-bottom:6px}
 .credit{font-size:12px}
 @media(max-width:480px){.photos{gap:6px}.photos a{padding:4px 2px 8px}}
+@media(min-width:721px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}.photos img{height:165px}}
+@media(max-width:720px){.photos a:last-child{grid-column:1/-1}.photos a:last-child img{height:clamp(165px,50vw,255px)}}
