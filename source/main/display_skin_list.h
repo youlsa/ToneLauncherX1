@@ -13,4 +13,7 @@ void display_skin_list_warm(void);
 void display_skin_list_open(void);
 bool display_skin_list_is_open(void);
 
+// Frees the prepared rows for something else. They are read again when the list opens. False if there are none, or if it is open
+bool display_skin_list_release(void);
+
 #endif

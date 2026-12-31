@@ -3,24 +3,26 @@ Unofficial community build by youlsa · hardware testing pending
 https://youlsa.github.io/ToneLauncherX1/ws35b/
 
 설정과 Scene을 먼저 백업하세요. 보드의 모델명을 확인하세요.
-USB 설치는 위 페이지에서 합니다. 페달과 외부 전원을 분리하고 PC에 연결하세요.
-BOOT를 누르고 RESET을 눌렀다 뗀 뒤 약 2초 후 BOOT를 놓으세요.
+페달과 USB 케이블, 외부 전원을 분리하고 보드 전원을 끄세요. PC에서 위 설치 페이지를 여세요.
+뒷면 사진에서 위쪽 버튼 3개 중 보드 중앙에 가장 가까운 버튼이 BOOT입니다.
+BOOT만 누른 채 USB 데이터 케이블로 보드를 PC에 연결하세요. 연결되면 BOOT를 놓으세요.
 처음 설치는 보드 전체를 지웁니다. 업데이트는 같은 파티션 구성의 WS35B 전용입니다.
 기기 웹 화면에서 앱만 바꾸려면 update.bin을 선택하세요. 그림은 유지됩니다.
 first_install.bin은 0x0부터 기록하는 통합 이미지로 설정이 지워질 수 있습니다.
 기존 PDF의 4.3B 배선과 설치 안내를 사용하지 마세요.
 
 Back up settings and Scenes first. Check the board label.
-Use the site above for USB. Disconnect the pedal and external power. Connect the PC.
-Hold BOOT, press and release RESET, then release BOOT after about two seconds.
+Disconnect the pedal, USB cable and external power. Turn the board off and open the installer above on your computer.
+In the rear photo, BOOT is the button closest to the center of the board in the row of three along the top.
+Hold only BOOT while connecting the board to your computer with a USB data cable. Release BOOT once connected.
 Fresh install erases the entire board. Update requires an existing compatible WS35B.
 Use update.bin on the device web page for app-only updates. Artwork stays unchanged.
 first_install.bin is a merged image for address 0x0. Writing it can erase settings.
 The 4.3B installation and wiring instructions do not apply.
 
 풋스위치 직접 연결 / Direct footswitch wiring
-GPIO 입력을 지원하는 펌웨어가 필요합니다. 0.2.0 계열의 .1과 .2 버전에서는 작동하지 않습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.
-Requires firmware with direct GPIO support. The .1 and .2 releases based on 0.2.0 do not support it. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.
+직접 연결은 이번 버전부터 지원합니다. 풋스위치 입력은 시뮬레이터에서 검증했으며 실기 확인은 남아 있습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.
+This release adds direct GPIO support. Footswitch input has been tested in simulation only. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.
 
 GPIO38 ──[ SW1 ]── GND
 GPIO39 ──[ SW2 ]── GND

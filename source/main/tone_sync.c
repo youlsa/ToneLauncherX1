@@ -174,7 +174,7 @@ void tone_sync_run(uint16_t active_preset, uint32_t time_ms)
 {
     uint16_t preset;
 
-    solo_boost_track(time_ms);
+    solo_boost_track(active_preset, time_ms);
     if (!tone_snapshot_is_restoring() && tone_memory_track(active_preset, time_ms, &preset))
     {
         control_request_save_tone_memory(preset);

@@ -1,0 +1,35 @@
+# Tables that only tasks use go to the external memory. The internal one is needed for WiFi, Bluetooth and the stacks.
+# Not for modules with a portMUX_TYPE or with buffers for DMA: these don't work there
+[scheme:tables]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:tables]
+archive: libmain.a
+entries:
+    if SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        cabinet_choice (tables)
+        control (tables)
+        display_dynamics (tables)
+        display_echo (tables)
+        display_eq (tables)
+        display_front (tables)
+        display_knob_tap (tables)
+        display_main (tables)
+        display_scene_row (tables)
+        display_skin (tables)
+        display_skin_list (tables)
+        effect_clipboard (tables)
+        screens (tables)
+        setlist_storage (tables)
+        skin_choice (tables)
+        tone_backup (tables)
+        tone_memory (tables)
+        tone_origin (tables)
+        tone_snapshot (tables)
+        tone_sync (tables)
+        web_setlists (tables)
+        web_tones (tables)
+    else:
+        * (default)

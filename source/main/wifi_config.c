@@ -239,6 +239,9 @@ static void wifi_build_config_json(void)
     json_gen_obj_set_int(&pWebConfig->jstr, "S_MIDI_EN", control_get_config_item_int(CONFIG_ITEM_MIDI_ENABLE));
     json_gen_obj_set_int(&pWebConfig->jstr, "S_MIDI_CH", control_get_config_item_int(CONFIG_ITEM_MIDI_CHANNEL));
     json_gen_obj_set_int(&pWebConfig->jstr, "MIDI_FEEDBACK", control_get_config_item_int(CONFIG_ITEM_MIDI_FEEDBACK_ENABLE));
+#ifdef DIRECT_GPIO_SWITCHES
+    json_gen_obj_set_int(&pWebConfig->jstr, "DIRECT_GPIO_SWITCHES", DIRECT_GPIO_SWITCHES);
+#endif
     json_gen_obj_set_int(&pWebConfig->jstr, "FOOTSW_MODE", control_get_config_item_int(CONFIG_ITEM_FOOTSWITCH_MODE));
     json_gen_obj_set_int(&pWebConfig->jstr, "BT_MIDI_CC", control_get_config_item_int(CONFIG_ITEM_ENABLE_BT_MIDI_CC));
     json_gen_obj_set_int(&pWebConfig->jstr, "WIFI_MODE", control_get_config_item_int(CONFIG_ITEM_WIFI_MODE));

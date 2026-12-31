@@ -63,8 +63,8 @@
 <tr><td>Pedal</td><td>IK Multimedia ToneX One. It is set to Stomp mode</td></tr>
 <tr><td>Presets</td><td>20</td></tr>
 <tr><td>Scenes</td><td>3 for each preset, 60 in all. Stored in the controller</td></tr>
-<tr><td>Boost</td><td>+3, +6, +9 dB</td></tr>
-<tr><td>Setlist</td><td>1, with up to 30 presets</td></tr>
+<tr><td>Boost</td><td>+3, +6, +9 dB, for each preset</td></tr>
+<tr><td>Setlist</td><td>4, with up to 30 songs each. Title, scene and BPM for each song</td></tr>
 <tr><td>Languages</td><td>Korean, English</td></tr>
 <tr><td>Tap tempo</td><td>40 to 240 BPM, average of up to 8 beats</td></tr>
 <tr><td>External footswitches</td><td>Up to 16 (SX1509 board), up to 8 of them for effects</td></tr>
@@ -72,7 +72,7 @@
 <tr><td>Web settings</td><td>Over its own WiFi or your router, up to 2 devices at a time</td></tr>
 <tr><td>Updates</td><td>By USB or WiFi. If a new version doesn't start, the previous one comes back</td></tr>
 </table>
-<p class="note">The ESP32-S3-Touch-LCD-4.3 without the B (it has two USB-C sockets) is a different board and not recommended. Two 3.5 inch boards (Waveshare 3.5B and JC3248W535) are experimental, and you have to build the firmware yourself. See the appendix.</p>
+<p class="note">The ESP32-S3-Touch-LCD-4.3 without the B (it has two USB-C sockets) is a different board and not recommended. Two 3.5 inch boards (Waveshare 3.5B and JC3248W535) are experimental. See the appendix for the installation.</p>
 </section>
 
 <section class="page" data-title="Table of all MIDI CCs">
@@ -106,7 +106,7 @@
 <table><tr><th>Board</th><th>Build command</th><th>Checks</th></tr>
 <tr><td>JC3248W535</td><td>./build.sh --board JC3248W535</td><td>Display and touch on hardware</td></tr>
 <tr><td>Waveshare 3.5B</td><td>./build.sh --board WS35B</td><td>PC only</td></tr></table>
-<p class="warn">Experimental. The plain 3.5 model is unsupported. Skip the 4.3B installer, ZIP, power and expansion wiring shown earlier. Follow docs/Linux.md in the repository for your board.</p>
+<p class="warn">Experimental. The plain 3.5 model is unsupported. Skip the 4.3B installer, ZIP, power and expansion wiring shown earlier. The README of the repository links the web installers by youlsa, docs/Linux.md shows how to build it yourself.</p>
 <h3>Knobs and graphs</h3>
 <div class="two"><figure><img src="images/knob-wide.png" alt="Large knob"><figcaption>4.3B · enlarged knob</figcaption></figure><figure><img src="images/knob-compact.png" alt="Value"><figcaption>3.5-inch · numeric feedback</figcaption></figure></div>
 <p>These simulator views show the same knob. Drag up or down to adjust it. To enter a number, lift your finger and tap the value separately. In EQ and Reverb, drag a point and lift your finger before switching screens.</p>
@@ -118,7 +118,7 @@
 <figure class="ws349-photo"><img src="ws349-v2.jpg" alt="Front of the Waveshare ESP32-S3-Touch-LCD-3.49 V2"><figcaption>3.49-inch V2 product photo · Manufacturer demo screen · <a href="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-3.49-V2/blob/d614cfca6c43daed5696f2c2b423ce04bf9266a1/docs/images/esp32-s3-touch-lcd-3.49-v2.jpg">Waveshare</a> (Apache 2.0)</figcaption></figure>
 <p class="warn">Use the experimental WS349 build. The 4.3B installer and power wiring and the 3.5B firmware are incompatible with this board.</p>
 <h3>Installation and first boot</h3>
-<p>With Docker on Linux, run <b>./build.sh --board WS349</b> at the repository root. Follow docs/Linux.md for backup and USB installation. Choose a language on first boot.</p>
+<p>The README links the web installer by youlsa. Or build it with Docker on Linux: <b>./build.sh --board WS349</b>, see docs/Linux.md. Choose a language on first boot.</p>
 <div class="two"><figure><img src="images/ws349-home.png" alt="Home screen"><figcaption>Swipe the picture or name to switch presets</figcaption></figure><figure><img src="images/ws349-mics.png" alt="Microphones"><figcaption>VIR microphone positions and balance</figcaption></figure></div>
 <h3>Landscape controls</h3>
 <table><tr><th style="width:33mm">Task</th><th>Action</th></tr>

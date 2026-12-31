@@ -10,6 +10,8 @@
 #include "actions.h"
 #include "display_preset_list.h"
 #include "display_skin_list.h"
+#include "effect_clipboard.h"
+#include "setlist.h"
 #include "ui_language.h"
 #include "display_backup.h"
 #include "fake_controller.h"
@@ -78,6 +80,7 @@ static void fill_in_tone(void)
     set_knob(objects.ui_tuning_reference_slider, objects.ui_tuning_reference_value, 415, 465, 440, "440 Hz");
     set_knob(objects.ui_volume_slider, objects.ui_volume_value, -40, 3, -6, "-6.0 dB");
     lv_label_set_text(objects.ui_bpm_value_label, "120");
+    usb_modify_parameter(TONEX_GLOBAL_BPM, 120);
     lv_obj_clear_flag(objects.ui_usb_status_ok, LV_OBJ_FLAG_HIDDEN);
 
     lv_obj_t* const switches[] = {objects.ui_noise_gate_switch, objects.ui_amp_enable_switch, objects.ui_delay_enable_switch};
@@ -166,6 +169,13 @@ static void shoot_settings(void)
     shoot("undo");
     display_dialog_close();
     run_for(SETTLE);
+    lv_tabview_set_act(objects.ui_settings_tab_view, TAB_DELAY, LV_ANIM_OFF);
+    run_for(SETTLE);
+    effect_clipboard_copy(TONE_EFFECT_DELAY, 3);
+    click(485, 450);
+    shoot("copy");
+    display_dialog_close();
+    run_for(SETTLE);
     lv_tabview_set_act(objects.ui_settings_tab_view, TAB_GLOBAL, LV_ANIM_OFF);
     run_for(SETTLE);
     click(250, 450);
@@ -183,6 +193,18 @@ static void shoot_setlist(void)
     click(600, 312);
     click(600, 88);
     shoot("setlist");
+
+    tSetlistSong song = {.preset = 2, .scene = 2, .bpm = 120};
+    snprintf(song.title, sizeof(song.title), "%s", ui_language_is_english() ? "Opening song" : "첫 곡");
+    setlist_set_song(0, &song);
+    click(150, 88);
+    shoot("song");
+    display_dialog_close();
+    run_for(SETTLE);
+    click(255, 30);
+    shoot("setlists");
+    display_dialog_close();
+    run_for(SETTLE);
     click(625, 30);
     shoot("performance_setlist");
     click(708, 41);

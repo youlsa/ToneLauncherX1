@@ -47,7 +47,7 @@ After editing C files, repeat the build command. Run the configure command again
 
 ## Test without a display
 
-CTest sets the working directory and runs the default suites without opening a window. After a firmware build has fetched the JSON parser, generator and jsmn under `source/managed_components/`, repeat the CMake configure and build commands to include the optional suite `control_tests`.
+CTest sets the working directory and runs the default suites without opening a window. After a firmware build has fetched the JSON parser, generator and jsmn under `source/managed_components/`, repeat the CMake configure and build commands to include the optional `control_tests` and `gpio_tests_*` suites.
 
 ```bash
 ctest --test-dir simulator/build --output-on-failure -j 6
@@ -63,6 +63,7 @@ ctest --test-dir simulator/build --output-on-failure -j 6
 | `connection_tests` | Plugging the pedal out and in, and when the WiFi stops |
 | `flush_tests` | LCD dirty areas and frame transfers |
 | `control_tests` (optional) | Settings, presets, setlists, web backup restore, footswitches and MIDI |
+| `gpio_tests_JC3248W535`, `gpio_tests_WS35B` (Linux, optional) | Pin mapping, held inputs at startup, previous and next, bank chords and effect assignments |
 | `ui` | Ordered touch interactions, layout and screenshots in `simulator/build/pictures/` |
 | `ui_stale_skin_rows` | Compact list caching when the stored artwork has an older row count |
 | `ui_compact` | Numeric knob feedback, graph drags and interrupted touches across screen changes |

@@ -1,14 +1,15 @@
 <section class="page" data-part="Saving and undoing" data-title="Scenes and Boost">
 <h2>Scenes and Boost</h2>
 <p class="lead">Save three tones in one preset and switch between them with one tap. Use them for rhythm, lead and solo with the same amp.</p>
-<figure style="width:138mm"><img src="images/scenes_boost.png" alt="Scenes and Boost on the main screen"><figcaption>Rhythm, Lead and Solo on the main screen are the scenes. The green one is in use. Boost is green too while it is on.</figcaption></figure>
+<figure style="width:120mm"><img src="images/scenes_boost.png" alt="Scenes and Boost on the main screen"><figcaption>Rhythm, Lead and Solo on the main screen are the scenes. The green one is in use. Boost is green too while it is on.</figcaption></figure>
 <table><tr><th style="width:48mm">Action</th><th>Result</th></tr>
 <tr><td>Tap a scene</td><td>Loads the saved tone.</td></tr>
 <tr><td>Hold a scene, or Save</td><td>Saves the current tone. "Save" in the settings does it too.</td></tr>
 <tr><td>Tap Boost</td><td>Raises the global Volume. Tap again to go back.</td></tr>
-<tr><td>Hold Boost</td><td>While Boost is off, changes how much it raises: 3, 6 or 9 dB.</td></tr></table>
+<tr><td>Hold Boost</td><td>While Boost is off, changes how much it raises this preset: 3, 6 or 9 dB.</td></tr>
+<tr><td>Change the preset</td><td>Every preset remembers its amount, and if Boost was on. It is on again when you come back.</td></tr></table>
 <div class="two"><div><h3>What is saved</h3><ul><li>All knobs of the preset, which effects are on, and their order</li><li>Stored in the controller, 3 for each preset</li></ul></div>
-<div><h3>What isn't saved</h3><ul><li>The tone model. Change the preset to use another amp.</li><li>The values of Global, and Boost</li></ul></div></div>
+<div><h3>What isn't saved</h3><ul><li>The tone model. Change the preset to use another amp.</li><li>The values of Global, and Boost. Boost belongs to the preset, not to a scene.</li></ul></div></div>
 <h3>Boost is a clean boost</h3>
 <p>It raises the overall volume at the very end, not the Gain. So it gets louder without more distortion. If you want more distortion, save a tone with more Gain as Solo.</p>
 <p class="warn"><b>Caution.</b> The ToneX One stores every change in the preset right away. <b>Loading a scene also changes the tone of the preset in the pedal.</b> Save your original tone as one of the scenes first.</p>
@@ -22,11 +23,26 @@
 <tr><td>Restore from Backup</td><td>"Device" in Global on the LCD</td><td>The preset gets the tone of the backup</td><td>Other presets</td></tr>
 <tr><td>Undo &gt; Reference tone</td><td>Settings on the LCD</td><td>Only this effect, or the whole preset, gets the reference tone</td><td>Other presets, controller settings</td></tr>
 <tr><td>Reset All Settings</td><td>"Device" in Global on the LCD, web page</td><td>Clears settings, notes, favorites, setlist</td><td>Tones in the pedal, scenes, language</td></tr>
-<tr><td>Backup file</td><td>Web page</td><td>Saves the controller settings on your computer or phone</td><td>Not included: WiFi settings, tones</td></tr></table>
+<tr><td>Backup file</td><td>Web page</td><td>Saves the controller settings on your computer or phone</td><td>Not included: WiFi settings, tones</td></tr>
+<tr><td>Tone file</td><td>Web page</td><td>Saves the tones and scenes of all presets on your computer or phone</td><td>Not included: tone models</td></tr></table>
 <h3>When a tone went wrong</h3>
 <div class="side"><figure><img src="images/undo.png" alt="Undo"></figure><div style="margin-top:3mm"><p>Tap <b>Undo</b> in the settings, then <b>Tone before the changes</b>. The preset goes back to the tone it had when you selected it.</p><p>This is no longer possible after you change the preset or switch off the power.</p></div></div>
 <h3>Backup of the tones</h3>
 <div class="side"><figure><img src="images/backup.png" alt="Backup of the tones"></figure><ul style="margin-top:3mm"><li>Leave the pedal alone while it works. If a preset can't be read, the previous backup stays.</li><li>Restore works for one preset at a time. If it was the wrong one, use Undo right away.</li><li>Tone models aren't included. Back them up with ToneX Editor.</li></ul></div>
+</section>
+
+<section class="page" data-title="Comparing, copying and tone files">
+<h2>Comparing, copying and tone files</h2>
+<h3 style="margin-top:0">A / B: before and after</h3>
+<div class="side"><figure><img src="images/eq.png" alt="A / B and Copy below the settings"></figure><ul style="margin-top:3mm"><li>Turn some knobs, then tap <b>A / B</b> below the settings to switch between two tones.</li><li><b>A</b> is the tone from when you selected the preset, <b>B</b> the changed one. The green letter is the one you hear.</li><li>The pedal keeps the tone you heard last, so stop at the one you like.</li><li>Changing the preset ends the comparison.</li></ul></div>
+<h3>Copying an effect</h3>
+<div class="side"><figure><img src="images/copy.png" alt="Copying an effect"></figure><ol class="steps"><li>Open the settings of the effect, tap <b>Copy</b>, then <b>Copy from this preset</b>.</li><li>Change to another preset.</li><li>Tap <b>Copy</b> at the same effect, then <b>Paste here</b>.</li></ol></div>
+<p>It copies the values of this one effect. The copy is gone when the power goes off.</p>
+<h3>Tone file</h3>
+<p>The web page can save the tones and scenes of all presets in one file: <b>Tone file</b> in "Backup and reset".</p>
+<ul><li><b>Save</b>: reads all tones from the pedal first. Don't play or change the preset meanwhile. The backup in the controller is replaced too.</li>
+<li><b>Restore</b>: puts the scenes and the backup of the tones into the controller. The scenes work right away. To get a tone back into the pedal, use <b>Restore from Backup</b> in "Device" in Global on the LCD, for each preset.</li></ul>
+<p class="note">Tone models aren't in the file. Back them up with ToneX Editor.</p>
 </section>
 
 <section class="page compact" data-title="Different tones and sudden power loss">

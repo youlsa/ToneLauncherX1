@@ -7,4 +7,7 @@
 // NULL if there isn't enough memory
 const lv_img_dsc_t* display_speaker_get_picture(lv_coord_t width, lv_coord_t height);
 
+// false if there was none
+bool display_speaker_release(void);
+
 #endif

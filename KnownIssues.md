@@ -1,6 +1,6 @@
 # 알려진 문제와 시험할 것
 
-코드를 읽거나 보드에서 써 보며 찾은 것입니다. 화면, 노브, 처음 설치, 초콜릿으로 바꾸기는 보드에서 써 봤고, 나머지는 아래 "실제 보드와 페달에서 확인할 것"에 있습니다.
+코드를 읽거나 보드에서 써 보며 찾은 것입니다. 화면, 노브, 그래프, Scene, Boost, 톤 되돌리기와 비교, 복사, 톤 파일, 마이크, 세트리스트, 화면 잠금, 초콜릿은 4.3B 보드에서 확인했고, 나머지는 아래 "실제 보드와 페달에서 확인할 것"에 있습니다.
 
 ## Waveshare 3.49인치 실험용 빌드
 
@@ -63,22 +63,14 @@
 ## 실제 보드와 페달에서 확인할 것
 
 - 3.5인치 보드(실험 단계): Waveshare 3.5B는 실물에서 확인하지 못했습니다
+- 복원한 톤의 소리가 백업할 때와 같은지
 - WiFi 업데이트가 끝까지 되는지, 그동안 화면이 떨려도 끝나면 정상인지
-- 전체 톤 백업이 끝나는지, 복원한 소리가 같은지
 - Tap tempo가 박자와 맞는지
-- EQ, Gate, Comp 그래프를 끌 때 소리가 바로 따라오는지, 화면이 끊기지 않는지
 - 페달을 뺐다 꽂으면 다시 연결되는지
-- 메인 화면의 신호 체인: 짧게 눌러 켜고 끄기, 길게 눌러 설정 열기, 밀어서 프리셋 바꾸기
-- Scene을 불러올 때 소리가 끊기는지, 전원을 껐다 켜도 남는지
-- Mics의 방향: X 0이 스피커 중앙, Z 0이 가까운 쪽이라고 보고 만들었습니다.
-- Mic 2 X의 최대값을 2에서 10으로 바꿨는데 페달이 받아들이는지
-- Boost를 끄면 Volume이 원래대로 돌아오는지
 - 설치 페이지의 업데이트가 끝까지 되는지, 그 뒤에도 설정과 Scenes가 남는지
 - 초콜릿이 멀리 갔다 오면 다시 연결되는지, 버튼이 실제로 어떤 PC 번호를 보내는지
-- 톤을 바꾸지 않았는데 "톤이 달라졌습니다"가 뜨지 않는지 (페달이 값을 반올림하는 정도)
 - 노브를 놓고 2초 뒤 톤을 저장할 때 화면이 튀지 않는지
 - 세트리스트를 시작한 뒤 풋스위치의 이전/다음이 순서를 따르는지
-- 화면 잠금이 스치는 손을 막고, 길게 누르면 풀리는지
 - 상단의 켜진 칸과 꺼진 칸이 LCD에서 잘 구분되는지
 
 ## 알아둘 것
@@ -105,11 +97,8 @@
 - The curves of EQ, Comp and Gate are estimates, because the real values aren't published.
 
 **Still to be checked on a real board and pedal**
-- Whether the backup of all tones finishes, and a restored tone sounds the same
 - Whether a Chocolate connects again after it was out of reach
 - The 3.5-inch boards are experimental, the Waveshare 3.5B was not tried on real hardware
-- Whether loading a scene interrupts the sound
-- The direction of the mics: X 0 is assumed to be the center of the speaker, Z 0 to be near
 - Whether it runs for hours without a problem
 
 **Good to know**

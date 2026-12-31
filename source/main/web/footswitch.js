@@ -71,7 +71,16 @@ function createEffectRow(name, inputs, effect) {
 }
 
 function showFootswitches(config) {
+    const direct = config.DIRECT_GPIO_SWITCHES;
+    if (direct) {
+        const layout = document.querySelector('[data-key="FOOTSW_MODE"]');
+        for (const option of [...layout.options]) {
+            if (![255, 0, 1, 2].includes(Number(option.value))) option.remove();
+        }
+        document.getElementById('gpio_help').hidden = false;
+    }
     SWITCH_GROUPS.forEach(({ prefix, list, count, inputs }) => {
+        if (prefix === 'INTFS' && direct) inputs = direct;
         const rows = Array.from({ length: count }, (_, i) => {
             const get = part => config[`${prefix}_ES${i + 1}_${part}`];
             return createEffectRow(`FX${i + 1}`, inputs, { SW: get('SW'), CC: get('CC'), V1: get('V1'), V2: get('V2') });

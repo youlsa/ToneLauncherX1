@@ -37,8 +37,8 @@
 </section>
 <section>
 <h2><span lang="ko">USB로 설치하기</span><span lang="en">Install over USB</span></h2>
-<ol lang="ko"><li>설정과 Scene을 백업하고 페달과 외부 전원을 분리하세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 열고 USB 데이터 케이블로 보드를 연결하세요.</li><li>연결이 안 되면 BOOT를 누른 채 RESET을 눌렀다 떼고 약 2초 뒤 BOOT를 놓으세요.</li></ol>
-<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal and external power.</li><li>Open this page in desktop Chrome or Edge and connect the board with a USB data cable.</li><li>If needed, hold BOOT, press and release RESET, then release BOOT after about two seconds.</li></ol>
+<ol lang="ko"><li>설정과 Scenes를 백업하세요. 페달과 USB 케이블, 외부 전원을 분리하고 보드 전원을 끄세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 여세요. 뒷면 사진에서 위쪽 버튼 3개 중 보드 중앙에 가장 가까운 버튼이 BOOT입니다.</li><li><strong>BOOT만 누른 채</strong> USB 데이터 케이블로 보드를 PC에 연결하세요. 연결되면 BOOT를 놓으세요.</li></ol>
+<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal, USB cable and external power. Turn the board off.</li><li>Open this page in Chrome or Edge on your computer. In the rear photo, BOOT is the button closest to the center of the board in the row of three along the top.</li><li>Hold <strong>only BOOT</strong> while connecting the board to your computer with a USB data cable. Release BOOT once connected.</li></ol>
 <p id="unsupported" hidden><span lang="ko">이 브라우저에서는 USB 설치가 지원되지 않습니다. 아래에서 파일을 내려받을 수 있습니다.</span><span lang="en">USB installation is unavailable in this browser. Downloads are available below.</span></p>
 <label><input id="board" type="checkbox" disabled><span lang="ko">보드에 적힌 모델이 <b>ESP32-S3-Touch-LCD-3.5B</b>임을 확인했습니다. 빈 보드는 자동 판별할 수 없습니다.</span><span lang="en">I checked the board model. It is an <b>ESP32-S3-Touch-LCD-3.5B</b>. Blank boards cannot be identified automatically.</span></label>
 <div class="row"><div><b lang="ko">기존 WS35B 업데이트</b><b lang="en">Update an existing WS35B</b><p lang="ko">호환되는 설치에서 설정과 Scene을 유지하고 앱과 그림을 갱신합니다.</p><p lang="en">Refresh the app and pictures while keeping settings and Scenes on compatible installations.</p></div>
@@ -58,7 +58,7 @@
 </section>
 <section>
 <h2><span lang="ko">풋스위치 직접 연결</span><span lang="en">Direct footswitch wiring</span></h2>
-<p lang="ko">GPIO 입력을 지원하는 펌웨어가 필요합니다. 0.2.0 계열의 .1과 .2 버전에서는 작동하지 않습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">Requires firmware with direct GPIO support. The .1 and .2 releases based on 0.2.0 do not support it. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
+<p lang="ko">직접 연결은 이번 버전부터 지원합니다. 풋스위치 입력은 시뮬레이터에서 검증했으며 실기 확인은 남아 있습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">This release adds direct GPIO support. Footswitch input has been tested in simulation only. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
 <pre>GPIO38 ──[ SW1 ]── GND
 GPIO39 ──[ SW2 ]── GND
 GPIO40 ──[ SW3 ]── GND

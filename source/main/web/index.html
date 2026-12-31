@@ -72,6 +72,7 @@
         <p>보드 단자에 직접 연결한 스위치입니다.</p>
         <label class="row"><span>프리셋 스위치 배치</span><select data-key="FOOTSW_MODE"><option value="255">사용 안 함</option><option value="0">1x2 다음/이전</option><option value="1">1x3</option><option value="2">1x4</option><option value="3">1x5A</option><option value="4">1x5B</option><option value="5">1x6A</option><option value="6">1x6B</option><option value="7">1x7A</option><option value="8">1x7B</option><option value="9">2x3</option><option value="10">2x4</option><option value="15">1x4 이진</option></select></label>
         <h3>이펙트 스위치</h3>
+        <p id="gpio_help" hidden>1x2는 1번 이전, 2번 다음입니다. 프리셋에 쓰지 않는 번호에만 이펙트를 지정하세요. 4개 모두 이펙트로 쓰려면 프리셋 배치를 사용 안 함으로 설정하세요.</p>
         <div id="direct_effects"></div>
         <footer><button type="button" class="main" onclick="saveSettings()">저장 후 재시작</button></footer>
     </section>

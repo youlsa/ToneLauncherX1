@@ -6,6 +6,7 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "lvgl.h"
+#include "display_skin_list.h"
 #include "display_speaker.h"
 #include "mic_perspective.h"
 
@@ -236,6 +237,10 @@ const lv_img_dsc_t* display_speaker_get_picture(lv_coord_t width, lv_coord_t hei
 
     size_t size = (size_t)width * height * sizeof(lv_color_t);
     lv_color_t* pixels = heap_caps_malloc(size, MALLOC_CAP_SPIRAM);
+    if ((pixels == NULL) && display_skin_list_release())
+    {
+        pixels = heap_caps_malloc(size, MALLOC_CAP_SPIRAM);
+    }
     if (pixels == NULL)
     {
         ESP_LOGE(TAG, "No memory for the speaker");
@@ -262,4 +267,16 @@ const lv_img_dsc_t* display_speaker_get_picture(lv_coord_t width, lv_coord_t hei
     picture.data_size = size;
     picture.data = (const uint8_t*)pixels;
     return &picture;
+}
+
+bool display_speaker_release(void)
+{
+    if (picture.data == NULL)
+    {
+        return false;
+    }
+    lv_img_cache_invalidate_src(&picture);
+    heap_caps_free((void*)picture.data);
+    picture.data = NULL;
+    return true;
 }

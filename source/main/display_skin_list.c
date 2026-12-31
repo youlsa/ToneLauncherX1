@@ -7,6 +7,7 @@
 #include "lvgl.h"
 #include "control.h"
 #include "display_dialog.h"
+#include "display_mic_field.h"
 #include "display_skin_list.h"
 #include "display_skin_tabs.h"
 #include "display_tool.h"
@@ -440,6 +441,26 @@ static bool is_same_order(void)
     return true;
 }
 
+static bool allocate_rows(void)
+{
+    for (unsigned i = 0; i < CACHE_ROWS; i++)
+    {
+        lv_img_dsc_t* image = &cache[i].image;
+        image->data = heap_caps_malloc(ROW_BYTES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (!image->data)
+        {
+            release_rows();
+            return false;
+        }
+        image->header.cf = LV_IMG_CF_TRUE_COLOR;
+        image->header.w = ROW_WIDTH;
+        image->header.h = CELL_HEIGHT;
+        image->data_size = ROW_BYTES;
+        cache[i].number = NO_ROW;
+    }
+    return true;
+}
+
 static bool prepare_cache(void)
 {
     if (partition)
@@ -457,20 +478,9 @@ static bool prepare_cache(void)
         info[10] >= 800 + info[4] * 16 && info[10] <= info[6] &&
         info[6] - info[10] == row_count * (sizeof(tRowEntry) + ROW_BYTES) &&
         esp_partition_read(part, info[10], entries, row_count * sizeof(tRowEntry)) == ESP_OK && is_same_order();
-    for (unsigned i = 0; i < CACHE_ROWS; i++)
+    if (!allocate_rows() && !(display_mic_field_release() && allocate_rows()))
     {
-        lv_img_dsc_t* image = &cache[i].image;
-        image->data = heap_caps_malloc(ROW_BYTES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-        if (!image->data)
-        {
-            release_rows();
-            return false;
-        }
-        image->header.cf = LV_IMG_CF_TRUE_COLOR;
-        image->header.w = ROW_WIDTH;
-        image->header.h = CELL_HEIGHT;
-        image->data_size = ROW_BYTES;
-        cache[i].number = NO_ROW;
+        return false;
     }
     pixels_start = info[10] + row_count * sizeof(tRowEntry);
     partition = part;
@@ -962,6 +972,22 @@ static void warm_section(lv_timer_t* timer)
     skin_image_close(&thumbnail);
     lv_timer_del(timer);
     warmup = NULL;
+}
+
+bool display_skin_list_release(void)
+{
+    if (overlay || !partition)
+    {
+        return false;
+    }
+    if (warmup)
+    {
+        lv_timer_del(warmup);
+        warmup = NULL;
+        skin_image_close(&thumbnail);
+    }
+    release_rows();
+    return true;
 }
 
 void display_skin_list_warm(void)

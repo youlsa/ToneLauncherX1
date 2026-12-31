@@ -4,31 +4,45 @@
 
 | 바꾸는 자리 | 언제 | 예 |
 |---|---|---|
-| 맨 뒤 | 오류만 고쳤을 때 | 0.1.0 → 0.1.1 |
-| 가운데 | 기능을 넣거나 바꿨을 때 | 0.1.1 → 0.2.0 |
+| 맨 뒤 | 오류나 문구를 고치거나 작은 기능을 넣었을 때 | 0.1.0 → 0.1.1 |
+| 가운데 | 화면이나 사용법이 크게 바뀔 때 | 0.1.1 → 0.2.0 |
 | 맨 앞 | 실제 보드와 페달에서 확인을 마친 첫 정식 버전 | 0.x → 1.0.0 |
 
 맨 앞이 0이면 베타입니다.
 
-## 미출시
+## 0.2.1 (2026-12-31)
 
 톤
 - 초기화와 되돌리기를 **톤 되돌리기** 하나로 통합. 변경 전 톤, 기준 톤(이펙트 하나 또는 프리셋 전체) 중 선택
 - A/B 비교: 변경 전후 톤을 버튼 하나로 전환
 - 이펙트 설정을 다른 프리셋으로 복사
+- Boost 크기(+3, +6, +9 dB)와 켜짐/꺼짐을 프리셋별로 저장
 - 웹에서 톤을 파일로 저장, 복원
 
 세트리스트
 - 세트리스트 4개, 곡마다 제목, Scene, BPM 지정
 - 웹에서 편집 가능
+- 공연 모드에서 현재 BPM 표시
 
 화면
 - 앰프 그림 목록을 미리 읽어 스크롤 끊김 감소
 - 한국어 버튼과 안내 문구를 짧게 정리
+- 메모리가 부족할 때 Mics의 스피커 그림이 나오지 않던 문제 수정
+- 폰 웹 화면에서 메모리 여유 글자가 세로로 눌리던 문제 수정
 
 보드
 - Waveshare ESP32-S3-Touch-LCD-3.49 실험용 빌드와 Linux 시뮬레이터를 추가했습니다. [설치와 조작 안내](docs/WS349.ko.md)
 - 640×172 화면에서 프리셋과 그림 선택, 노브, VIR 마이크, 공연 모드, 설정과 메모를 사용할 수 있습니다.
+
+In English:
+
+- **Undo** is one button for the tone before the changes and the reference tone, of one effect or the whole preset
+- A/B compares the tone before and after the changes, effects can be copied to another preset
+- Every preset remembers its own amount of Boost (+3, +6, +9 dB), and if it was on
+- The web page saves the tones and scenes of all presets in a file and restores them
+- Four setlists, with a title, scene and BPM for each song, also edited on the web page. The performance mode shows the BPM
+- Smoother scrolling of the amp pictures, and more free memory. The picture of the speaker in Mics no longer goes missing
+- Experimental build for the Waveshare ESP32-S3-Touch-LCD-3.49, and a simulator for Linux. [Guide](docs/WS349.md)
 
 ## 0.2.0 (2026-12-30)
 앰프 그림

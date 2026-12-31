@@ -77,3 +77,7 @@ CONFIG_TONEX_CONTROLLER_HARDWARE_SUBVARIANT_NONE=y
 # touches are read and drawn more often than the default 30 ms, so that knobs follow the finger
 CONFIG_LV_DISP_DEF_REFR_PERIOD=16
 CONFIG_LV_INDEV_DEF_READ_PERIOD=10
+# keeps the internal memory free, see main/linker.lf
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+CONFIG_MDNS_MEMORY_ALLOC_SPIRAM=y
+CONFIG_MDNS_TASK_CREATE_FROM_SPIRAM=y

@@ -6,21 +6,21 @@ A touch screen controller for the **ToneX One** pedal. See your presets by name,
 
 ![Main screen](manual/images_english/main.png)
 
-> **Beta 0.2.0.** It is being tested on a real board and pedal, and may still have problems. Back up your presets with ToneX Editor before you use it.
+> **Beta 0.2.1.** It is being tested on a real board and pedal, and may still have problems. Back up your presets with ToneX Editor before you use it.
 >
-> This page describes the next version, which is in development. The install page has 0.2.0, so some functions can differ. [Changes](CHANGELOG.md)
+> [Changes](CHANGELOG.md)
 
-**[Video (4 min)](https://youtu.be/pwM21rRMo8Y)** · **[Install](#install)** · **[First steps](#first-steps)** · **[Manual (PDF)](manual/ToneLauncherX1_Manual.pdf)** · **[Troubleshooting](#troubleshooting)**
+**[Video (7 min)](https://youtu.be/FILFPkGRyAI)** · **[Install](#install)** · **[First steps](#first-steps)** · **[Manual (PDF)](manual/ToneLauncherX1_Manual.pdf)** · **[Troubleshooting](#troubleshooting)**
 
 ## What it does
 
 | | |
 |---|---|
 | ![Amp knobs](manual/images_english/amp.png)<br>**All effects.** Touch a knob and slide up or down. | ![EQ graph](manual/images_english/eq_graph.png)<br>**Graphs.** Drag the points of EQ, Gate, Comp, Delay and Reverb. |
-| ![Scenes](manual/images_english/scenes_boost.png)<br>**Scenes.** Three tones for each preset, and a volume boost. | ![Performance mode](manual/images_english/performance_setlist.png)<br>**Performance mode.** Large text, setlist and screen lock. |
+| ![Scenes](manual/images_english/scenes_boost.png)<br>**Scenes.** Three tones for each preset, and a volume boost (+3, +6 or +9 dB). | ![Performance mode](manual/images_english/performance_setlist.png)<br>**Performance mode.** Large text, screen lock and four setlists with a title, scene and BPM for each song. |
 | ![Cabinet mics](manual/images_english/mics.png)<br>**Cabinet mics.** Drag them in front of the speaker. | ![List of presets](manual/images_english/list.png)<br>**Presets.** All 20 by name, with favorites. |
 
-Also: undo, backup of all tones, tap tempo, footswitches, Bluetooth and wired MIDI, updates by WiFi, English and Korean.
+Also: undo, comparing before and after (A/B), copying effects, backup of all tones, also as a file, tap tempo, footswitches, Bluetooth and wired MIDI, updates by WiFi, English and Korean.
 
 It can't add tone models (use ToneX Editor), and it doesn't process sound.
 
@@ -31,11 +31,11 @@ Resolutions are in landscape orientation.
 | Board | Screen | Installation and checks |
 |---|---|---|
 | [Waveshare ESP32-S3-Touch-LCD-4.3B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) | 800×480 | Default · web installer · tested on hardware |
-| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | Experimental · build locally · display and touch tested on hardware |
-| [Waveshare ESP32-S3-Touch-LCD-3.5B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.5B) | 480×320 | Experimental · build and simulator checked · hardware pending |
-| [Waveshare ESP32-S3-Touch-LCD-3.49](docs/WS349.md) | 640×172 | Experimental · local build · V1 display and touch checked · V2 hardware pending |
+| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) by youlsa · display and touch tested on hardware |
+| [Waveshare ESP32-S3-Touch-LCD-3.5B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.5B) | 480×320 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/ws35b/) by youlsa · build and simulator checked · hardware pending |
+| [Waveshare ESP32-S3-Touch-LCD-3.49](docs/WS349.md) | 640×172 | Experimental · [web installer](https://youlsa.github.io/ToneLauncherX1/) by youlsa · V1 display and touch checked · V2 hardware pending |
 
-For **3.5-inch and 3.49-inch boards**, follow the [Linux board guide](docs/Linux.md). The wiring diagram, web installer and release ZIP below are for **4.3B**. Keep the 4.3B 9 V wiring away from the compact boards.
+For **3.5-inch and 3.49-inch boards**, use the web installers in the table, or build with the [Linux board guide](docs/Linux.md). Those installers may be a version behind this repository. The wiring diagram, install page and release ZIP below are for **4.3B**. Keep the 4.3B 9 V wiring away from the compact boards.
 
 ## What you need (4.3B)
 
@@ -59,7 +59,7 @@ The board powers the pedal, so the pedal needs no supply of its own. The sound n
 
 ## Install
 
-**4.3B only.** For a compact model, use the [Linux guide](docs/Linux.md).
+**4.3B only.** For a compact model, use its web installer under [Supported boards](#supported-boards) or the [Linux guide](docs/Linux.md).
 
 You need a computer with Chrome or Edge, and no other program.
 
@@ -106,13 +106,28 @@ MIDI, Bluetooth, footswitches and WiFi are set on a web page.
 
 ### Footswitches and MIDI
 
-Two momentary footswitches need no other parts:
+**Waveshare 4.3B** accepts two normally open momentary footswitches.
 
 | Switch | Terminal | What it does |
 |---|---|---|
 | 1 | DI0 | Previous preset. **Holding it for more than 8 seconds resets the controller settings** |
 | 2 | DI1 | Next preset |
 | Common wire | GND | |
+
+**3.5-inch boards** accept up to four normally open momentary switches. Power off before wiring. Connect each switch between its GPIO and common GND. Do not apply external voltage. The board links open the TonexOneController wiring diagrams.
+
+| Board | Switch 1 | Switch 2 | Switch 3 | Switch 4 |
+|---|---|---|---|---|
+| [JC3248W535](https://github.com/Builty/TonexOneController/blob/main/HardwarePlatform_JC3248W535.md#footswitches) | GPIO5 | GPIO6 | GPIO7 | GPIO15 |
+| [Waveshare 3.5B](https://github.com/Builty/TonexOneController/blob/main/HardwarePlatform_Waveshare3.5B.md#footswitches) | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+On the device web page, choose a preset layout under **Footswitches**, then save and restart. **External footswitches** configures the separate SX1509 expander.
+
+- **1x2** (default) uses 1 for previous and 2 for next. Assign 3 and 4 to effects.
+- **1x3** and **1x4** select a slot in the current bank when you release a switch. Press 1+2 together for the previous bank or the last two switches (2+3 or 3+4) for the next bank.
+- Disable the preset layout to use all four for effects. Preset assignments take priority over effects.
+
+Release any switch held at startup before pressing it again. Holding switch 1 on these boards does not reset settings. Direct GPIO input has been tested in simulation only.
 
 Bluetooth MIDI footswitches such as the M-Vave Chocolate connect by themselves. Set a Chocolate to **Program change A** in the CubeSuite app, "Step by step 7" in the manual shows how. For up to 16 switches and for wired MIDI, see the [manual](manual/ToneLauncherX1_Manual.pdf).
 

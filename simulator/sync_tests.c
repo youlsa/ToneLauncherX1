@@ -28,11 +28,13 @@ static uint32_t scene_saves;
 static uint32_t log_saves;
 static uint32_t now;
 static esp_reset_reason_t reset_reason;
+uint32_t fake_preset;
 
 esp_reset_reason_t esp_reset_reason(void) { return reset_reason; }
 uint32_t control_get_config_item_int(uint32_t item) { return (item == CONFIG_ITEM_TONE_SYNC) ? sync_setting : 0; }
 void control_request_save_scenes(uint16_t preset) { scene_saves++; }
 void control_request_save_tone_memory(uint16_t preset) { tone_memory_save(preset); }
+uint32_t control_get_current_preset_index(void) { return fake_preset; }
 void control_request_save_boost(void) { solo_boost_save(); }
 void control_request_save_event_log(void) { log_saves++; event_log_save(); }
 
