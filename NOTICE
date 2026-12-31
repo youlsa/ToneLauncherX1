@@ -1,0 +1,50 @@
+톤발사대X1 (Tone Launcher X1), for the ToneX One and the Waveshare ESP32-S3-Touch-LCD-4.3B
+
+Based on Tonex Controller, Copyright (C) 2024-2026 Greg Smith (Builty)
+https://github.com/Builty/TonexOneController
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This is an unofficial, modified version. It is based on commit a9c669b of the
+branch Midi_feedback_dev, a development version of the original project.
+It is not made, supported or endorsed by Greg Smith or IK Multimedia.
+
+Changes, made in 2026
+- Korean and English buttons and messages on the display and the web page
+- Web page written anew, only for settings: tones are edited on the display
+- New main and settings screens for the 4.3B: knobs, pedals, signal chain, dialogs
+- New amplifier and pedal pictures, that replace those of the original project
+- Preset list with favorites, performance mode, setlist, screen lock
+- Page that installs the firmware from the browser
+- Scenes, volume boost, microphones of the VIR cabinet, EQ frequencies
+- Undo of tone changes, reset and backup of the settings
+- Fixes in the USB messages, the WiFi settings and the preset order
+- Smaller firmware and faster drawing
+- Simulator and tests for Windows
+- Files for other boards and other pedals removed
+- Unused fonts removed from the copy of LVGL (Arial, HYGothic, SimSun), their
+  licenses are not free
+Modified files of the original project carry a note that says so. Pictures
+can't, all amplifier and pedal pictures are new.
+
+The amplifier and pedal pictures (source/skin_images) are drawn by
+source/skin_images/generator. They show imaginary products, and the names on
+them are jokes. They are not affiliated with or endorsed by any manufacturer.
+
+Not covered by the Apache License of this project
+- Parts of the USB messages (usb_tonex*.c) and the wired MIDI (midi_serial.c)
+  are based on https://github.com/vit3k/tonex_controller,
+  Copyright (c) 2024 vit3k, MIT License.
+- Pretendard, embedded in source/main/fonts/ui_font_*.c:
+  Copyright (c) 2023 Kil Hyung-jin, SIL Open Font License 1.1.
+  See source/main/fonts/OFL.txt.
+- The install page loads https://github.com/espressif/esptool-js from unpkg.com,
+  Copyright Espressif Systems, Apache License 2.0. It is not part of this repository.
+- Libraries, see THIRD_PARTY_LICENSES.txt.
+
+TONEX is a registered trademark of IK Multimedia Production Srl. Other product
+names belong to their owners. They are only used to describe compatibility.
+
+WS349 community distribution by youlsa, based on pepper-holic/ToneLauncherX1.
+The firmware version is scoped to this community release. The WS349 installer
+adapts the upstream installer for the 3.49-inch board and adds layout checks.
+https://github.com/youlsa/ToneLauncherX1
