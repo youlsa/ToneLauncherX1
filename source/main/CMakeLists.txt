@@ -8,6 +8,7 @@ idf_component_register(SRCS "midi_control.c" "control.c" "footswitches.c" "CH422
                             "usb_comms.c" "usb_commands.c" "usb_tonex_one.c" "usb_tonex_common.c" "usb_midi_device.c" "midi_serial.c" "wifi_config.c" "midi_helper.c" "midi_parser.c" "utf8_text.c" "midi_helper_tonex.c" "midi_feedback.c"
                             "${board_source}"
                             INCLUDE_DIRS "." "./" 
+                            LDFRAGMENTS "linker.lf"
 )
 
 # compressed to a seventh of their size. All browsers can read them like this

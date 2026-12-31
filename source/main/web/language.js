@@ -42,6 +42,7 @@ const ENGLISH = {
     '직접 입력한 기기 이름': 'Name of the custom device',
     '주변기기 모드 이름': 'Name in peripheral mode',
     '블루투스 MIDI CC 수신': 'Receive MIDI CC over Bluetooth',
+    '1x2는 1번 이전, 2번 다음입니다. 프리셋에 쓰지 않는 번호에만 이펙트를 지정하세요. 4개 모두 이펙트로 쓰려면 프리셋 배치를 사용 안 함으로 설정하세요.': 'In 1x2, switch 1 goes back and 2 goes forward. Assign effects only to unused switches. Disable the preset layout to use all four for effects.',
     '풋스위치': 'Footswitches',
     '보드 단자에 직접 연결한 스위치입니다.': 'Switches connected to the terminals of the board.',
     '프리셋 스위치 배치': 'Layout of the preset switches',

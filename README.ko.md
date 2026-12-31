@@ -6,21 +6,21 @@
 
 ![메인 화면](manual/images/main.png)
 
-> **베타 0.2.0입니다.** 실제 보드와 페달로 시험하는 중이라 문제가 남아 있을 수 있습니다. 쓰기 전에 ToneX Editor로 프리셋을 백업하세요.
+> **베타 0.2.1입니다.** 실제 보드와 페달로 시험하는 중이라 문제가 남아 있을 수 있습니다. 쓰기 전에 ToneX Editor로 프리셋을 백업하세요.
 >
-> 이 문서는 개발 중인 다음 버전 기준입니다. 설치 페이지의 펌웨어는 0.2.0이라 일부 기능이 다를 수 있습니다. [바뀐 점](CHANGELOG.md)
+> [바뀐 점](CHANGELOG.md)
 
-**[영상으로 보기 (4분)](https://youtu.be/ex49mTkN7NA)** · **[설치](#설치)** · **[기본 사용법](#기본-사용법)** · **[설명서 (PDF)](manual/톤발사대X1_사용설명서.pdf)** · **[문제 해결](#문제-해결)**
+**[영상으로 보기 (7분)](https://youtu.be/HggDGjjRPxY)** · **[설치](#설치)** · **[기본 사용법](#기본-사용법)** · **[설명서 (PDF)](manual/톤발사대X1_사용설명서.pdf)** · **[문제 해결](#문제-해결)**
 
 ## 주요 기능
 
 | | |
 |---|---|
 | ![Amp 노브](manual/images/amp.png)<br>**모든 이펙트.** 노브를 누르고 상하로 밉니다. | ![EQ 그래프](manual/images/eq_graph.png)<br>**그래프.** EQ, Gate, Comp, Delay, Reverb의 점을 끕니다. |
-| ![Scenes](manual/images/scenes_boost.png)<br>**Scenes.** 프리셋마다 톤 3개와 볼륨 Boost. | ![공연 모드](manual/images/performance_setlist.png)<br>**공연 모드.** 큰 글씨, 세트리스트, 화면 잠금. |
+| ![Scenes](manual/images/scenes_boost.png)<br>**Scenes.** 프리셋마다 톤 3개와 볼륨 Boost(+3, +6, +9 dB). | ![공연 모드](manual/images/performance_setlist.png)<br>**공연 모드.** 큰 글씨, 화면 잠금, 세트리스트 4개(곡마다 제목, Scene, BPM). |
 | ![마이크](manual/images/mics.png)<br>**Cabinet Mics.** 스피커 앞 마이크를 끌어서 옮깁니다. | ![프리셋 목록](manual/images/list.png)<br>**프리셋.** 20개를 이름으로 보고 즐겨찾기도 합니다. |
 
-그 밖에 톤 되돌리기, 전체 톤 백업, Tap tempo, 풋스위치, Bluetooth와 유선 MIDI, WiFi 업데이트, 한국어와 영어가 있습니다.
+그 밖에 톤 되돌리기, 변경 전후 비교(A/B), 이펙트 복사, 전체 톤 백업과 파일 저장, Tap tempo, 풋스위치, Bluetooth와 유선 MIDI, WiFi 업데이트, 한국어와 영어가 있습니다.
 
 Tone Model 추가(ToneX Editor 사용)와 소리 처리는 지원하지 않습니다.
 
@@ -31,11 +31,11 @@ Tone Model 추가(ToneX Editor 사용)와 소리 처리는 지원하지 않습�
 | 보드 | 화면 | 설치와 확인 범위 |
 |---|---|---|
 | [Waveshare ESP32-S3-Touch-LCD-4.3B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) | 800×480 | 기본 모델 · 웹 설치 · 실기 확인 |
-| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | 실험용 · 직접 빌드 · 실기 화면과 터치 확인 |
-| [Waveshare ESP32-S3-Touch-LCD-3.5B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.5B) | 480×320 | 실험용 · 빌드와 시뮬레이터 확인 · 실기 확인 전 |
-| [Waveshare ESP32-S3-Touch-LCD-3.49](docs/WS349.ko.md) | 640×172 | 실험용 · 직접 빌드 · V1 화면과 터치 확인 · V2 실기 확인 전 |
+| [Guition JC3248W535](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) | 480×320 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/jc3248w535/) (youlsa님 제공) · 실기 화면과 터치 확인 |
+| [Waveshare ESP32-S3-Touch-LCD-3.5B](https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.5B) | 480×320 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/ws35b/) (youlsa님 제공) · 빌드와 시뮬레이터 확인 · 실기 확인 전 |
+| [Waveshare ESP32-S3-Touch-LCD-3.49](docs/WS349.ko.md) | 640×172 | 실험용 · [웹 설치](https://youlsa.github.io/ToneLauncherX1/) (youlsa님 제공) · V1 화면과 터치 확인 · V2 실기 확인 전 |
 
-**3.5인치와 3.49인치**는 [보드별 Linux 설치 안내](docs/Linux.ko.md)를 따르세요. 아래 전원 연결도, 웹 설치 페이지와 배포 ZIP은 **4.3B용**입니다. 소형 보드에 4.3B의 9 V 배선을 적용하지 마세요.
+**3.5인치와 3.49인치**는 위 표의 웹 설치를 사용하거나 [보드별 Linux 설치 안내](docs/Linux.ko.md)를 따라 직접 빌드합니다. 웹 설치의 버전은 이 저장소보다 늦을 수 있습니다. 아래 전원 연결도, 설치 페이지와 배포 ZIP은 **4.3B용**입니다. 소형 보드에 4.3B의 9 V 배선을 적용하지 마세요.
 
 ## 준비물 (4.3B)
 
@@ -59,7 +59,7 @@ flowchart LR
 
 ## 설치
 
-**4.3B 전용입니다.** 3.5인치와 3.49인치는 [Linux 안내](docs/Linux.ko.md)를 따르세요.
+**4.3B 전용입니다.** 3.5인치와 3.49인치는 [지원 보드](#지원-보드) 표의 웹 설치나 [Linux 안내](docs/Linux.ko.md)를 따르세요.
 
 PC의 크롬이나 엣지만 있으면 됩니다. 별도 프로그램은 필요 없습니다.
 
@@ -106,13 +106,28 @@ MIDI, 블루투스, 풋스위치, WiFi는 웹 화면에서 설정합니다.
 
 ### 풋스위치와 MIDI
 
-누르는 동안만 연결되는 모멘터리 풋스위치 두 개는 추가 부품 없이 연결됩니다.
+**Waveshare 4.3B**에는 누르는 동안만 연결되는 모멘터리 풋스위치 두 개를 연결할 수 있습니다.
 
 | 스위치 | 단자 | 기능 |
 |---|---|---|
 | 1번 | DI0 | 이전 프리셋. **8초 넘게 누르면 컨트롤러 설정이 초기화됩니다** |
 | 2번 | DI1 | 다음 프리셋 |
 | 공통선 | GND | |
+
+**3.5인치 보드**는 아래 핀에 최대 4개를 연결합니다. 전원을 끄고 각 스위치의 한쪽을 해당 GPIO에, 반대쪽을 공통 GND에 연결하세요. 평소에는 열려 있고 밟을 때만 닫히는 모멘터리 스위치를 사용하세요. 외부 전압을 넣지 마세요. 보드 이름을 누르면 TonexOneController 배선도가 열립니다.
+
+| 보드 | 1번 | 2번 | 3번 | 4번 |
+|---|---|---|---|---|
+| [JC3248W535](https://github.com/Builty/TonexOneController/blob/main/HardwarePlatform_JC3248W535.md#footswitches) | GPIO5 | GPIO6 | GPIO7 | GPIO15 |
+| [Waveshare 3.5B](https://github.com/Builty/TonexOneController/blob/main/HardwarePlatform_Waveshare3.5B.md#footswitches) | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+기기 웹 화면에서 **풋스위치 → 프리셋 스위치 배치**를 고르고 **저장 후 재시작**을 누르세요. SX1509 확장 보드는 별도의 **외부 풋스위치** 메뉴를 사용합니다.
+
+- 기본 **1x2**는 1번 이전, 2번 다음입니다. 3번과 4번에는 이펙트를 지정할 수 있습니다.
+- **1x3**과 **1x4**는 밟았다 뗀 번호로 현재 뱅크 안의 프리셋을 선택합니다. 1+2번을 함께 밟으면 이전 뱅크, 마지막 두 개(2+3 또는 3+4)를 함께 밟으면 다음 뱅크입니다.
+- **사용 안 함**을 선택하면 4개 모두 이펙트에 쓸 수 있습니다. 같은 번호에 프리셋과 이펙트를 지정하면 프리셋이 우선합니다.
+
+부팅할 때 밟고 있던 스위치는 뗐다 다시 밟아야 합니다. 3.5인치에서는 1번을 길게 밟아도 설정이 초기화되지 않습니다. 직접 연결 입력은 모의 테스트를 거쳤으며 실기 확인은 남아 있습니다.
 
 M-Vave 초콜릿 같은 블루투스 MIDI 풋스위치는 자동으로 연결됩니다. 초콜릿은 CubeSuite 앱에서 모드를 **Program change A**로 두세요. 순서는 설명서의 "따라 하기 7"에 있습니다. 스위치를 16개까지 달거나 유선 MIDI를 쓰는 방법은 [설명서](manual/톤발사대X1_사용설명서.pdf)에 있습니다.
 

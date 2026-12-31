@@ -20,7 +20,7 @@ add_executable(simulator skin_partition.c ${SRC}/main/skin_image.c main.c test_w
 target_include_directories(simulator PRIVATE stubs . ${UI} ${SRC}/main ${SRC}/components/lvgl__lvgl)
 file(STRINGS ${SRC}/CMakeLists.txt VERSION_LINE REGEX "PROJECT_VER")
 string(REGEX REPLACE ".*\"(.*)\".*" "\\1" APP_VERSION ${VERSION_LINE})
-target_compile_definitions(simulator PRIVATE APP_VERSION="${APP_VERSION}" LV_CONF_INCLUDE_SIMPLE LV_LVGL_H_INCLUDE_SIMPLE _CRT_SECURE_NO_WARNINGS)
+target_compile_definitions(simulator PRIVATE APP_VERSION="${APP_VERSION}" LIMIT_HEAP LV_CONF_INCLUDE_SIMPLE LV_LVGL_H_INCLUDE_SIMPLE _CRT_SECURE_NO_WARNINGS)
 
 # firmware modules that need no display
 add_executable(module_tests module_tests.c ${SRC}/main/message_reassembler.c ${SRC}/main/tone_snapshot.c
@@ -82,6 +82,17 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_link_libraries(feedback_tests PRIVATE m)
     if(TARGET control_tests)
         target_link_libraries(control_tests PRIVATE m)
+        get_target_property(gpio_sources control_tests SOURCES)
+        list(REMOVE_ITEM gpio_sources input_tests.c)
+        foreach(board JC3248W535 WS35B)
+            set(target gpio_tests_${board})
+            add_executable(${target} gpio_switch_tests.c ${gpio_sources})
+            target_include_directories(${target} PRIVATE $<TARGET_PROPERTY:control_tests,INCLUDE_DIRECTORIES>)
+            target_compile_definitions(${target} PRIVATE $<TARGET_PROPERTY:control_tests,COMPILE_DEFINITIONS>
+                CONFIG_BOARD_AXS15231B=1 CONFIG_BOARD_${board}=1)
+            target_link_libraries(${target} PRIVATE m)
+            list(APPEND HOST_TESTS ${target})
+        endforeach()
     endif()
 
     enable_testing()

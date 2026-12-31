@@ -197,7 +197,7 @@ static void create_bpm_row(lv_obj_t* row)
     x += BPM_WIDTH + ROW_GAP;
     create_step_key(row, LV_SYMBOL_PLUS, x, 1);
     x += STEP_WIDTH + ROW_GAP;
-    create_key(row, "Current BPM", x, SCENE_WIDTH, current_clicked);
+    create_key(row, "Get BPM", x, SCENE_WIDTH, current_clicked);
 }
 
 void display_song_open(uint8_t index, void (*on_changed)(void))

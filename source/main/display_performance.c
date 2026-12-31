@@ -1,6 +1,7 @@
 #include "sdkconfig.h"
 
 
+#include <math.h>
 #include <stdbool.h>
 #include <string.h>
 #include "esp_err.h"
@@ -9,9 +10,11 @@
 #include "control.h"
 #include "setlist.h"
 #include "usb_comms.h"
+#include "tonex_params.h"
 #include "display_korean.h"
 #include "display_lock.h"
 #include "display_ws349.h"
+#include "display_param.h"
 #include "display_setlist.h"
 #include "display_tool.h"
 #include "display_widgets.h"
@@ -28,6 +31,7 @@
 #define SCENES_TOP              228
 #define SONG_TOP                68
 #define SONG_WIDTH              250         // left and right of the number
+#define BPM_WIDTH               95          // between the position and the number
 #define NO_POSITION             -2
 
 static lv_obj_t* overlay = NULL;
@@ -36,6 +40,7 @@ static lv_obj_t* name_label;
 static lv_obj_t* setlist_button;
 static lv_obj_t* position_label;
 static lv_obj_t* title_label;       // NULL on the 3.49-inch strip, there is no room
+static lv_obj_t* bpm_label;         // NULL there too
 static lv_obj_t* next_label;
 static lv_timer_t* refresh_timer;
 static uint32_t shown_index;
@@ -49,6 +54,23 @@ static void show_title(const char* title)
     {
         lv_label_set_text(title_label, title);
     }
+}
+
+// of the pedal, so it also shows that the tempo of the song has arrived
+static void refresh_bpm(void)
+{
+    char text[16] = "";
+    float bpm;
+
+    if (bpm_label == NULL)
+    {
+        return;
+    }
+    if (setlist_is_started() && display_param_get(TONEX_GLOBAL_BPM, &bpm) && (bpm >= SETLIST_BPM_MIN))
+    {
+        lv_snprintf(text, sizeof(text), "%d BPM", (int)lroundf(bpm));
+    }
+    display_set_text(bpm_label, text);
 }
 
 // where the show is, and what comes next
@@ -100,6 +122,7 @@ static void refresh(lv_timer_t* timer)
     int previous_position = shown_position;
 #endif
     refresh_setlist();
+    refresh_bpm();
 
     char name[MAX_PRESET_NAME_LENGTH];
     uint32_t index = control_get_current_preset_order_index();
@@ -195,6 +218,11 @@ static void create_corners(void)
     lv_obj_set_style_text_font(position_label, &ui_font_34, LV_PART_MAIN);
     lv_obj_set_style_text_color(position_label, lv_color_hex(COLOR_TEXT), LV_PART_MAIN);
 
+    bpm_label = display_create_label(overlay, "", COLOR_SOFT);
+    lv_obj_set_style_text_font(bpm_label, &ui_font_korean_20, LV_PART_MAIN);
+    lv_obj_set_width(bpm_label, BPM_WIDTH);
+    lv_obj_set_pos(bpm_label, CORNER_WIDTH, SONG_TOP + (ui_font_34.line_height - ui_font_korean_20.line_height) / 2);
+
     title_label = display_create_label(overlay, "", COLOR_ACCENT);
     lv_label_set_long_mode(title_label, LV_LABEL_LONG_DOT);
     lv_obj_set_style_text_font(title_label, &ui_font_korean_20, LV_PART_MAIN);
@@ -230,6 +258,7 @@ static void strip_side(int x, const char* text, const char* symbol, lv_event_cb_
 static void create_strip(void)
 {
     title_label = NULL;
+    bpm_label = NULL;
     lv_obj_set_style_pad_all(overlay, 0, 0);
     lv_obj_set_style_bg_color(overlay, lv_color_hex(0x0b1013), 0);
     strip_side(6, "Previous", LV_SYMBOL_LEFT, previous_clicked);

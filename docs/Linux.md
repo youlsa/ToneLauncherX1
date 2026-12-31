@@ -21,7 +21,7 @@ Use the web installer and release ZIP only on 4.3B. The compact boards have diff
 
 | Goal | Method | Effect |
 |---|---|---|
-| First installation | 4.3B installer or USB commands below | Old firmware data may be incompatible |
+| First installation | [Web installer for your board](../README.md#supported-boards) or USB commands below | Old firmware data may be incompatible |
 | Fresh merged image | `first_install.bin` from the 4.3B ZIP or a compact build | Writes from offset zero including gaps and can overwrite settings |
 | App only | On the device web page, open Firmware and about and choose the matching `TonexController.bin` or the 4.3B ZIP’s `update.bin` | Keeps settings and Scenes. Artwork stays unchanged |
 | App and artwork | 4.3B web **Update** or USB commands below | Includes `source/skin_images/16bit/skins.bin` |
@@ -32,7 +32,7 @@ For an app-only update, the web updater chooses the next OTA slot. Writing an ap
 
 Save pedal presets in ToneX Editor. On the controller web page, **Backup and reset → Save** exports settings, order, notes, favorites and the setlist. Select that file under **Restore**. Make the raw backup below to keep Scenes and manual picture choices too.
 
-Disconnect the pedal and external power before flashing. For 4.3B, hold BOOT while connecting a USB data cable to the PC and release it. For JC3248W535 and WS35B use the board’s USB data port and enter download mode if needed. Keep the 4.3B screw-terminal 9 V supply away from compact boards. Verify host power for the pedal against the exact board revision before connecting it.
+Disconnect the pedal and external power before flashing. For 4.3B, hold BOOT while connecting a USB data cable to the PC and release it. For JC3248W535 and WS35B, power off the board, hold only BOOT (toward the center) while connecting a USB data cable to the PC, then release it. Keep the 4.3B screw-terminal 9 V supply away from compact boards. Verify host power for the pedal against the exact board revision before connecting it.
 
 **WS349 download mode** — Hold BOOT, press and release RESET, then release BOOT after about two seconds. Check the port again below. The serial port may disappear when the app takes over USB for the pedal. In the backup example, set `OUT=source/build_ws349`.
 

@@ -5,6 +5,8 @@
 #include "display_dialog.h"
 #include "display_help.h"
 #include "display_knob_zoom.h"
+#include "display_mic_field.h"
+#include "display_skin_list.h"
 #include "fake_controller.h"
 #include "screens.h"
 #include "test_tools.h"
@@ -18,6 +20,41 @@
 #include "tonex_params.h"
 #include "usb_comms.h"
 
+int fake_heap_failures = 0;
+
+// the pictures of the amps and the speaker together are too large for the board
+static int test_little_memory(void)
+{
+    int failures = 0;
+
+    click(718, 30);
+    display_skin_list_open();
+    run_for(300);
+    failures += check(!display_skin_list_release(), "an open list of pictures keeps its memory");
+    click(718, 30);
+    run_for(300);
+    failures += check(!display_skin_list_is_open() && display_mic_field_release(), "the speaker can give its memory away");
+
+    fake_heap_failures = 1;
+    click(550, 365);
+    run_for(300);
+    failures += check((fake_heap_failures == 0) && !display_skin_list_release(), "without memory for the speaker, the list gives its own");
+    failures += check(is_screen_complete(), "and the speaker is drawn again");
+    failures += check(display_mic_field_release(), "with its picture");
+    run_for(300);
+
+    click(718, 30);
+    fake_heap_failures = 1;
+    display_skin_list_open();
+    run_for(300);
+    failures += check((fake_heap_failures == 0) && !display_mic_field_release(), "and the other way round");
+    click(718, 30);
+    run_for(300);
+    click(550, 365);
+    run_for(300);
+    return failures;
+}
+
 static int test_mics(const char* directory)
 {
     int failures = 0;
@@ -29,6 +66,7 @@ static int test_mics(const char* directory)
     click(290, 415);
     run_for(200);
     failures += check(fake_controller_param(TONEX_PARAM_CABINET_TYPE) == TONEX_CABINET_VIR, "the button selects the VIR cabinet");
+    failures += test_little_memory();
     save_screenshot(directory, "mics");
 
     drag(347, 175, 290);

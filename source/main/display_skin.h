@@ -27,7 +27,8 @@ typedef enum
 // call once, before anything is drawn. Prepares the knob in the sizes that the zoom animation needs
 void display_skin_init(void);
 
-// the largest prepared knob that isn't wider than "size", NULL if there is none
+// The largest prepared knob that isn't wider than "size", NULL if there is none. It is a square without transparency,
+// which saves half a megabyte: draw it through a round mask
 const lv_img_dsc_t* display_skin_get_knob(tKnobType type, lv_coord_t size);
 
 uint32_t display_skin_get_color(tFinish finish);

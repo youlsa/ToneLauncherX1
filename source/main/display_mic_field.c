@@ -17,6 +17,8 @@
 #define SEND_INTERVAL           50          // msec
 #define SETTLE_TIME             400         // msec, until the pedal has the last position
 
+#define RETRY_INTERVAL          1000        // msec, if there was no memory for the speaker
+
 #define FIELD_WIDTH             552
 #define FIELD_HEIGHT            396
 
@@ -35,6 +37,8 @@ static tMic Mics[MIC_COUNT] =
 };
 
 static lv_obj_t* field;
+static lv_obj_t* speaker_image = NULL;
+static uint32_t last_speaker_time;
 static tMic* dragged_mic = NULL;
 static lv_point_t grab_offset;
 static uint32_t last_send_time;
@@ -176,6 +180,22 @@ static void create_marker(const char* text, float x, float z, lv_coord_t x_offse
     lv_obj_set_pos(label, lroundf(point.x) + x_offset, lroundf(point.y) + y_offset);
 }
 
+static void show_speaker(void)
+{
+    last_speaker_time = lv_tick_get();
+    lv_img_set_src(speaker_image, display_speaker_get_picture(FIELD_WIDTH, FIELD_HEIGHT));
+}
+
+bool display_mic_field_release(void)
+{
+    if (speaker_image != NULL)
+    {
+        lv_img_set_src(speaker_image, NULL);
+        last_speaker_time = lv_tick_get() - RETRY_INTERVAL;
+    }
+    return display_speaker_release();
+}
+
 lv_obj_t* display_mic_field_create(lv_obj_t* parent, lv_coord_t x, lv_coord_t y)
 {
     field = display_create_box(parent, x, y, FIELD_WIDTH, FIELD_HEIGHT);
@@ -184,12 +204,8 @@ lv_obj_t* display_mic_field_create(lv_obj_t* parent, lv_coord_t x, lv_coord_t y)
     lv_obj_add_flag(field, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(field, field_event, LV_EVENT_ALL, NULL);
 
-    const lv_img_dsc_t* speaker = display_speaker_get_picture(FIELD_WIDTH, FIELD_HEIGHT);
-    if (speaker != NULL)
-    {
-        lv_obj_t* image = lv_img_create(field);
-        lv_img_set_src(image, speaker);
-    }
+    speaker_image = lv_img_create(field);
+    show_speaker();
 
     create_marker("Center", 0, MIC_RANGE / 2, -88, -22);
     create_marker("Edge", MIC_RANGE, MIC_RANGE / 2, 14, 4);
@@ -211,6 +227,11 @@ void display_mic_field_get_position(uint8_t mic, float* x, float* z)
 
 void display_mic_field_refresh(void)
 {
+    if ((lv_img_get_src(speaker_image) == NULL) && (lv_tick_elaps(last_speaker_time) >= RETRY_INTERVAL))
+    {
+        show_speaker();
+    }
+
     // the finger is ahead of the pedal
     if (has_moved && (control_get_current_preset_index() == dragged_preset)
         && ((dragged_mic != NULL) || (lv_tick_elaps(last_move_time) < SETTLE_TIME)))

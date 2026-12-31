@@ -4,7 +4,7 @@ const path = require('path');
 const { openBrowser } = require('./browser');
 
 const ADDRESS = 'http://localhost:8123';
-const PAGES = ['midi', 'pcmap', 'bluetooth', 'external', 'order', 'wifi', 'device', 'backup', 'firmware'];
+const PAGES = ['midi', 'pcmap', 'bluetooth', 'external', 'order', 'setlist', 'wifi', 'device', 'backup', 'firmware'];
 const DESKTOP = { width: 800, height: 610 };
 const PHONE = { width: 390, height: 620 };
 const SETTINGS = fs.readFileSync(path.join(__dirname, '..', 'source', 'CMakeLists.txt'), 'utf8');

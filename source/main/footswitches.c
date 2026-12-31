@@ -89,6 +89,10 @@ typedef struct
 typedef struct
 {
     tFootswitchHandler Handlers[FOOTSWITCH_HANDLER_MAX];
+#ifdef DIRECT_GPIO_SWITCHES
+    uint8_t armed;
+    uint8_t pressed;
+#endif
     uint8_t io_expander_ok;
     uint8_t onboard_switch_mode;   
     uint8_t external_switch_mode;
@@ -184,6 +188,15 @@ uint8_t footswitches_follow_preset(uint8_t order_index)
     uint8_t bank = order_index / per_bank;
     portENTER_CRITICAL(&FootswitchBankMux);
     FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_PRESETS].current_bank = bank;
+#ifdef DIRECT_GPIO_SWITCHES
+    // GPIO and SX1509 can have different bank sizes.
+    uint8_t mode = FootswitchControl.onboard_switch_mode;
+    if (mode == FOOTSWITCH_LAYOUT_1X3 || mode == FOOTSWITCH_LAYOUT_1X4)
+    {
+        bank = order_index / FootswitchLayouts[mode].presets_per_bank;
+        FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_PRESETS].current_bank = bank;
+    }
+#endif
     portEXIT_CRITICAL(&FootswitchBankMux);
     return bank;
 }
@@ -328,6 +341,47 @@ static void footswitch_toggle_effect(tExternalFootswitchEffectConfig* config, ui
 * RETURN:      
 * NOTES:       
 *****************************************************************************/
+#ifdef DIRECT_GPIO_SWITCHES
+static const gpio_num_t direct_pins[DIRECT_GPIO_SWITCHES] = {
+    FOOTSWITCH_1, FOOTSWITCH_2, FOOTSWITCH_3, FOOTSWITCH_4
+};
+
+static void init_direct_switches(void)
+{
+    gpio_config_t pins = {
+        .mode = GPIO_MODE_INPUT,
+        .pull_up_en = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    for (unsigned i = 0; i < DIRECT_GPIO_SWITCHES; i++)
+        pins.pin_bit_mask |= 1ULL << direct_pins[i];
+    ESP_ERROR_CHECK(gpio_config(&pins));
+}
+
+// Sample once per poll. A switch held at boot must open before its first press.
+static void sample_direct_switches(void)
+{
+    uint8_t down = 0;
+    for (unsigned i = 0; i < DIRECT_GPIO_SWITCHES; i++)
+        if (gpio_get_level(direct_pins[i]) == 0)
+            down |= 1U << i;
+    FootswitchControl.armed |= (uint8_t)~down;
+    FootswitchControl.pressed = down & FootswitchControl.armed;
+}
+
+static esp_err_t footswitch_read_single_onboard(uint8_t number, uint8_t* switch_state)
+{
+    *switch_state = number < DIRECT_GPIO_SWITCHES && (FootswitchControl.pressed & (1U << number));
+    return ESP_OK;
+}
+
+static esp_err_t footswitch_read_multiple_onboard(uint16_t* switches)
+{
+    *switches = FootswitchControl.pressed;
+    return ESP_OK;
+}
+#else
 static esp_err_t footswitch_read_single_onboard(uint8_t number, uint8_t* switch_state)
 {
     esp_err_t result = ESP_FAIL;
@@ -426,6 +480,7 @@ static esp_err_t footswitch_read_multiple_onboard(uint16_t* switch_state)
     //ESP_LOGI(TAG, "Footswitch states %d", *switch_state);
     return result;
 }
+#endif
 
 /****************************************************************************
 * NAME:        
@@ -584,7 +639,7 @@ static void __attribute__((unused)) footswitch_handle_dual_mode(tFootswitchHandl
 * RETURN:      
 * NOTES:       
 *****************************************************************************/
-static void __attribute__((unused)) footswitch_handle_banked(tFootswitchHandler* handler, tFootswitchLayoutEntry* layout)
+static void __attribute__((unused)) footswitch_handle_banked(tFootswitchHandler* handler, const tFootswitchLayoutEntry* layout)
 {
     uint16_t binary_val = 0;    
     uint16_t loop;
@@ -891,42 +946,24 @@ static void __attribute__((unused)) footswitch_check_reset(uint32_t* timer)
 * RETURN:
 * NOTES:
 *****************************************************************************/
-void footswitch_task(void *arg)
-{       
-    __attribute__((unused)) uint32_t reset_timer = 0;
+static void configure_switches(void)
+{
     uint8_t configs;
-
-    ESP_LOGI(TAG, "Footswitch task start");
-
-    // let things settle
-    vTaskDelay(pdMS_TO_TICKS(1000));
-
     // get the currently configured mode from web config
     FootswitchControl.onboard_switch_mode = control_get_config_item_int(CONFIG_ITEM_FOOTSWITCH_MODE);
 
-    // 4.3B/C and 7B don't have enough IO, only support dual mode and disabled
+#ifndef DIRECT_GPIO_SWITCHES
+    // The 4.3B has only two direct inputs.
     if ((FootswitchControl.onboard_switch_mode != FOOTSWITCH_LAYOUT_1X2) && (FootswitchControl.onboard_switch_mode != FOOTSWITCH_LAYOUT_DISABLED))
     {
         FootswitchControl.onboard_switch_mode = FOOTSWITCH_LAYOUT_1X2;
     }
-
+#endif
     ESP_LOGI(TAG, "Footswitch Internal layout: %d", (int)FootswitchControl.onboard_switch_mode);
 
     // get preset switching layout for external footswitches
     FootswitchControl.external_switch_mode = control_get_config_item_int(CONFIG_ITEM_EXT_FOOTSW_PRESET_LAYOUT);
-    if ((FootswitchControl.external_switch_mode < FOOTSWITCH_LAYOUT_LAST) &&
-        (FootswitchControl.external_switch_mode != FOOTSWITCH_LAYOUT_DISABLED))
-    {
-        const tFootswitchLayoutEntry* layout = &FootswitchLayouts[FootswitchControl.external_switch_mode];
-        if (layout->presets_per_bank > 0)
-        {
-            uint16_t current_preset_order = control_get_current_preset_order_index();
-            portENTER_CRITICAL(&FootswitchBankMux);
-            FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_PRESETS].current_bank =
-                current_preset_order / layout->presets_per_bank;
-            portEXIT_CRITICAL(&FootswitchBankMux);
-        }
-    }
+    footswitches_follow_preset(control_get_current_preset_order_index());
 
     // load config for external effect buttons
     for (configs = 0; configs < MAX_EXTERNAL_EFFECT_FOOTSWITCHES; configs++)
@@ -938,6 +975,10 @@ void footswitch_task(void *arg)
     }
 
     // load config for internal effect buttons
+#ifdef DIRECT_GPIO_SWITCHES
+    uint8_t mode = FootswitchControl.onboard_switch_mode;
+    unsigned reserved = mode < FOOTSWITCH_LAYOUT_LAST ? FootswitchLayouts[mode].total_switches : 0;
+#endif
     for (configs = 0; configs < MAX_INTERNAL_EFFECT_FOOTSWITCHES; configs++)
     {
         FootswitchControl.OnboardFootswitchEffectHandler[configs].config.Switch = control_get_config_item_int(CONFIG_ITEM_INT_FOOTSW_EFFECT1_SW + (configs * 4));
@@ -945,6 +986,12 @@ void footswitch_task(void *arg)
         FootswitchControl.OnboardFootswitchEffectHandler[configs].config.Value_1 = control_get_config_item_int(CONFIG_ITEM_INT_FOOTSW_EFFECT1_VAL1 + (configs * 4));
         FootswitchControl.OnboardFootswitchEffectHandler[configs].config.Value_2 = control_get_config_item_int(CONFIG_ITEM_INT_FOOTSW_EFFECT1_VAL2 + (configs * 4));
 
+#ifdef DIRECT_GPIO_SWITCHES
+        // An assigned preset must never toggle an effect on the same press.
+        tExternalFootswitchEffectConfig* fx = &FootswitchControl.OnboardFootswitchEffectHandler[configs].config;
+        if (fx->Switch < reserved || fx->Switch >= DIRECT_GPIO_SWITCHES)
+            fx->Switch = SWITCH_NOT_USED;
+#endif
         // debug
         //ESP_LOGI(TAG, "Config Internal Footswitch %d, %d, %d, %d, %d", (int)configs, 
         //                                                            (int)FootswitchControl.OnboardFootswitchEffectHandler[configs].config.Switch,
@@ -966,49 +1013,38 @@ void footswitch_task(void *arg)
 
     FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_EFFECTS].footswitch_single_reader = &footswitch_read_single_offboard;
     FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_EFFECTS].footswitch_multiple_reader = &footswitch_read_multiple_offboard;
+}
 
+static void poll_onboard_switches(void)
+{
+#ifdef DIRECT_GPIO_SWITCHES
+    sample_direct_switches();
+#endif
+    tFootswitchHandler* handler = &FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_PRESETS];
+    uint8_t mode = FootswitchControl.onboard_switch_mode;
+    if (mode == FOOTSWITCH_LAYOUT_1X2)
+        footswitch_handle_dual_mode(handler);
+#ifdef DIRECT_GPIO_SWITCHES
+    else if (mode == FOOTSWITCH_LAYOUT_1X3 || mode == FOOTSWITCH_LAYOUT_1X4)
+        footswitch_handle_banked(handler, &FootswitchLayouts[mode]);
+#endif
+    footswitch_handle_effects(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_EFFECTS],
+        FootswitchControl.OnboardFootswitchEffectHandler, MAX_INTERNAL_EFFECT_FOOTSWITCHES);
+}
 
+void footswitch_task(void *arg)
+{
+    __attribute__((unused)) uint32_t reset_timer = 0;
+
+    ESP_LOGI(TAG, "Footswitch task start");
+
+    // let things settle
+    vTaskDelay(pdMS_TO_TICKS(1000));
+
+    configure_switches();
     while (1)
     {
-        // Waveshare 4.3 (not B) development board has different pinout 
-        // handle onboard IO foot switches (direct GPIO and IO expander on main PCB)
-        switch (FootswitchControl.onboard_switch_mode) 
-        {
-            case FOOTSWITCH_LAYOUT_1X2:
-            {
-                // run dual mode next/previous
-                footswitch_handle_dual_mode(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_PRESETS]);
-            } break;
-
-            case FOOTSWITCH_LAYOUT_1X3: // fallthrough
-            case FOOTSWITCH_LAYOUT_1X4:
-            case FOOTSWITCH_LAYOUT_1X5B:  // fallthrough
-            case FOOTSWITCH_LAYOUT_1X6A:  // fallthrough
-            case FOOTSWITCH_LAYOUT_1X6B:  // fallthrough
-            case FOOTSWITCH_LAYOUT_1X7A:  // fallthrough
-            case FOOTSWITCH_LAYOUT_1X7B:  // fallthrough
-            case FOOTSWITCH_LAYOUT_2X3:   // fallthrough
-            case FOOTSWITCH_LAYOUT_2X4:   // fallthrough
-            {
-                // run bankedswitches
-                footswitch_handle_banked(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_PRESETS], (tFootswitchLayoutEntry*)&FootswitchLayouts[FootswitchControl.onboard_switch_mode]);
-            } break;
-
-            case FOOTSWITCH_LAYOUT_1X4_BINARY:
-            {
-                // run 4 switch binary mode
-                footswitch_handle_quad_binary(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_PRESETS]);
-            } break;
-
-            case FOOTSWITCH_LAYOUT_DISABLED:
-            default:
-            {
-                // nothing to do
-            } break;
-        }
-
-        // handle effects switching
-        footswitch_handle_effects(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_ONBOARD_EFFECTS], FootswitchControl.OnboardFootswitchEffectHandler, MAX_INTERNAL_EFFECT_FOOTSWITCHES);
+        poll_onboard_switches();
 
         // did we find an IO expander on boot?
         if (FootswitchControl.io_expander_ok)
@@ -1043,7 +1079,7 @@ void footswitch_task(void *arg)
                 case FOOTSWITCH_LAYOUT_2X6B:
                 {
                     // handle external footswitches as banked
-                    footswitch_handle_banked(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_PRESETS], (tFootswitchLayoutEntry*)&FootswitchLayouts[FootswitchControl.external_switch_mode]);
+                    footswitch_handle_banked(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_PRESETS], &FootswitchLayouts[FootswitchControl.external_switch_mode]);
                 } break;
           
                 case FOOTSWITCH_LAYOUT_DISABLED:
@@ -1057,6 +1093,8 @@ void footswitch_task(void *arg)
             footswitch_handle_effects(&FootswitchControl.Handlers[FOOTSWITCH_HANDLER_EXTERNAL_EFFECTS], FootswitchControl.ExternalFootswitchEffectHandler, MAX_EXTERNAL_EFFECT_FOOTSWITCHES);
         }
 
+#ifndef DIRECT_GPIO_SWITCHES
+        // Only the original board supports holding the first switch to reset settings.
         // Binary footswitch modes always hold button states, so can't check for reset
         if ((FootswitchControl.onboard_switch_mode != FOOTSWITCH_LAYOUT_1X4_BINARY) && 
             (FootswitchControl.external_switch_mode != FOOTSWITCH_LAYOUT_1X4_BINARY))
@@ -1068,7 +1106,7 @@ void footswitch_task(void *arg)
             }
         }
 
-        // handle leds from this task, to save wasting ram on another task for it
+#endif
 
         vTaskDelay(pdMS_TO_TICKS(20));
     }
@@ -1089,6 +1127,10 @@ void footswitches_init(i2c_master_bus_handle_t bus_handle, SemaphoreHandle_t I2C
     I2CMutexHandle = I2CMutex;
 
 
+#ifdef DIRECT_GPIO_SWITCHES
+    init_direct_switches();
+#endif
+
     // try to init I2C IO expander
     if (SX1509_Init(bus_handle, I2CMutex, (uint8_t)control_get_config_item_int(CONFIG_ITEM_SX1509_ADDRESS)) == ESP_OK)
     {
@@ -1105,8 +1147,6 @@ void footswitches_init(i2c_master_bus_handle_t bus_handle, SemaphoreHandle_t I2C
     {
         ESP_LOGI(TAG, "External IO Expander not found");
     }
-
-    // init leds
 
     // create task
     xTaskCreatePinnedToCore(footswitch_task, "FOOT", FOOTSWITCH_TASK_STACK_SIZE, NULL, FOOTSWITCH_TASK_PRIORITY, NULL, 1);

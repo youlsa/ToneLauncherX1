@@ -11,7 +11,12 @@ void fake_heap_free(void* data);
 #define heap_caps_calloc(count, size, caps) fake_heap_calloc(count, size)
 #define heap_caps_free(ptr) fake_heap_free(ptr)
 #else
+#ifdef LIMIT_HEAP
+extern int fake_heap_failures;      // of the next large blocks
+#define heap_caps_malloc(size, caps) (((size) > 100000) && (fake_heap_failures > 0) && (fake_heap_failures-- > 0) ? NULL : malloc(size))
+#else
 #define heap_caps_malloc(size, caps) malloc(size)
+#endif
 #define heap_caps_calloc(count, size, caps) calloc(count, size)
 #define heap_caps_free(ptr) free(ptr)
 #endif

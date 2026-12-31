@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "esp_err.h"
 
-// Raises the global volume for a solo. It isn't part of a preset, so changing the preset while it is on spoils no tone.
+// Raises the global volume for a solo. Every preset has its own amount, and remembers if it was on.
 // For use by one task at a time
 bool solo_boost_is_on(void);
 
@@ -19,8 +19,8 @@ void solo_boost_pedal_connected(void);
 void solo_boost_volume_received(float volume);      // from the pedal
 void solo_boost_send_failed(void);                  // the volume didn't reach the pedal
 
-void solo_boost_track(uint32_t time_ms);            // call it regularly while the pedal is connected
-int solo_boost_get_amount(void);            // db
-void solo_boost_next_amount(void);          // only while it is off
+void solo_boost_track(uint32_t preset, uint32_t time_ms);   // call it regularly while the pedal is connected
+int solo_boost_get_amount(void);            // db. Of the boost that is on, or else the one of the current preset
+void solo_boost_next_amount(void);          // of the current preset, only while it is off
 
 #endif

@@ -68,10 +68,26 @@ extern SemaphoreHandle_t I2CMutex_2;
     #define UART_RX_PIN GPIO_NUM_16
     #define UART_TX_PIN GPIO_NUM_46
 #endif
+#if CONFIG_BOARD_WS35B || CONFIG_BOARD_JC3248W535
+    // Direct momentary switches in TonexOneController connector order.
+    #define DIRECT_GPIO_SWITCHES 4
+#if CONFIG_BOARD_WS35B
+    #define FOOTSWITCH_1 GPIO_NUM_38
+    #define FOOTSWITCH_2 GPIO_NUM_39
+    #define FOOTSWITCH_3 GPIO_NUM_40
+    #define FOOTSWITCH_4 GPIO_NUM_41
+#else
+    #define FOOTSWITCH_1 GPIO_NUM_5
+    #define FOOTSWITCH_2 GPIO_NUM_6
+    #define FOOTSWITCH_3 GPIO_NUM_7
+    #define FOOTSWITCH_4 GPIO_NUM_15
+#endif
+#else
     #define FOOTSWITCH_1 -1
     #define FOOTSWITCH_2 -1
     #define FOOTSWITCH_3 -1
     #define FOOTSWITCH_4 -1
+#endif
     #define FOOTSWITCH_5 -1
     #define FOOTSWITCH_6 -1
     #define FOOTSWITCH_7 -1

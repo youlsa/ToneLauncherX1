@@ -29,7 +29,9 @@ function countPresetsPerBank(layout) {
 }
 
 function getBankSize() {
-    const sizes = ['EXTFS_PS_LAYOUT', 'FOOTSW_MODE']
+    const direct = !document.getElementById('gpio_help').hidden;
+    const layouts = direct ? ['FOOTSW_MODE', 'EXTFS_PS_LAYOUT'] : ['EXTFS_PS_LAYOUT', 'FOOTSW_MODE'];
+    const sizes = layouts
         .map(key => document.querySelector(`[data-key=${key}]`).selectedOptions[0]?.text ?? '')
         .map(countPresetsPerBank);
     return sizes.find(size => size > 0) ?? 0;

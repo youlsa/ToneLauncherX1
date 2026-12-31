@@ -839,6 +839,10 @@ static uint8_t process_control_command(tControlMessage* message)
                 case CONFIG_ITEM_FOOTSWITCH_MODE:
                 {
                     ESP_LOGI(TAG, "Config set Footswitch Mode %d", (int)message->Value);
+#ifdef DIRECT_GPIO_SWITCHES
+                    if (message->Value > FOOTSWITCH_LAYOUT_1X4 && message->Value != FOOTSWITCH_LAYOUT_DISABLED)
+                        break;
+#endif
                     ControlData.ConfigData.FootSwitchConfig.FootswitchMode = (uint8_t)message->Value;
                 } break;
 
@@ -2841,7 +2845,11 @@ static uint8_t LoadUserData(void)
 
     if (ControlData.ConfigData.FootSwitchConfig.FootswitchMode != FOOTSWITCH_LAYOUT_DISABLED)
     {
+#ifdef DIRECT_GPIO_SWITCHES
+        if (ControlData.ConfigData.FootSwitchConfig.FootswitchMode > FOOTSWITCH_LAYOUT_1X4)
+#else
         if (ControlData.ConfigData.FootSwitchConfig.FootswitchMode >= FOOTSWITCH_LAYOUT_LAST)
+#endif
         {
             ESP_LOGW(TAG, "Config Footswitch mode invalid");
             ControlData.ConfigData.FootSwitchConfig.FootswitchMode = FOOTSWITCH_LAYOUT_1X2;

@@ -63,8 +63,8 @@
 <tr><td>지원 페달</td><td>IK Multimedia ToneX One. Stomp 모드로 자동 전환</td></tr>
 <tr><td>프리셋</td><td>20개</td></tr>
 <tr><td>Scene</td><td>프리셋마다 3개, 모두 60개. 컨트롤러에 저장</td></tr>
-<tr><td>Boost</td><td>+3, +6, +9 dB</td></tr>
-<tr><td>세트리스트</td><td>1개, 프리셋 최대 30개</td></tr>
+<tr><td>Boost</td><td>+3, +6, +9 dB. 프리셋마다 저장</td></tr>
+<tr><td>세트리스트</td><td>4개, 목록마다 최대 30곡. 곡마다 제목, Scene, BPM 지정</td></tr>
 <tr><td>언어</td><td>한국어, 영어</td></tr>
 <tr><td>Tap tempo</td><td>40~240 BPM. 최대 8박을 평균</td></tr>
 <tr><td>외부 풋스위치</td><td>최대 16개(SX1509 보드), 이펙트용 최대 8개</td></tr>
@@ -72,7 +72,7 @@
 <tr><td>웹 설정</td><td>자체 WiFi 또는 공유기 연결. 동시에 2대까지 접속</td></tr>
 <tr><td>업데이트</td><td>USB, WiFi. 새 펌웨어가 켜지지 않으면 이전 버전으로 자동 복귀</td></tr>
 </table>
-<p class="note">비슷한 이름의 ESP32-S3-Touch-LCD-4.3(B 없음, USB-C 2개)은 다른 보드이며 권장하지 않습니다. 3.5인치 보드 두 가지(Waveshare 3.5B, JC3248W535)는 실험 단계이며, 직접 빌드해야 합니다. 끝의 부록을 보세요.</p>
+<p class="note">비슷한 이름의 ESP32-S3-Touch-LCD-4.3(B 없음, USB-C 2개)은 다른 보드이며 권장하지 않습니다. 3.5인치 보드 두 가지(Waveshare 3.5B, JC3248W535)는 실험 단계입니다. 설치 방법은 끝의 부록을 보세요.</p>
 </section>
 
 <section class="page" data-title="MIDI CC 전체 표">
@@ -106,7 +106,7 @@
 <table><tr><th>보드</th><th>직접 빌드 명령</th><th>확인 범위</th></tr>
 <tr><td>JC3248W535</td><td>./build.sh --board JC3248W535</td><td>실기 화면과 터치</td></tr>
 <tr><td>Waveshare 3.5B</td><td>./build.sh --board WS35B</td><td>PC 시험만</td></tr></table>
-<p class="warn">실험용입니다. 일반 3.5 모델은 지원하지 않습니다. 앞의 4.3B용 웹 설치, ZIP, 전원과 확장 배선은 적용하지 마세요. 저장소의 docs/Linux.ko.md에서 보드별 설치 방법을 확인하세요.</p>
+<p class="warn">실험용입니다. 일반 3.5 모델은 지원하지 않습니다. 앞의 4.3B용 웹 설치, ZIP, 전원과 확장 배선은 적용하지 마세요. 보드별 웹 설치(youlsa님 제공) 주소는 저장소의 README에, 직접 빌드하는 방법은 docs/Linux.ko.md에 있습니다.</p>
 <h3>노브와 그래프</h3>
 <div class="two"><figure><img src="images/knob-wide.png" alt="4.3B 확대"><figcaption>4.3B · 노브 확대</figcaption></figure><figure><img src="images/knob-compact.png" alt="3.5인치 숫자"><figcaption>3.5인치 · 숫자 표시</figcaption></figure></div>
 <p>시뮬레이터에서 같은 노브를 움직인 모습입니다. 노브를 잡고 상하로 밀어 값을 변경합니다. 숫자를 직접 입력하려면 손을 뗀 다음 숫자 부분을 따로 누릅니다. EQ와 Reverb에서는 점을 잡아 끌고 손을 뗀 뒤 화면을 이동하세요.</p>
@@ -118,12 +118,12 @@
 <figure class="ws349-photo"><img src="ws349-v2.jpg" alt="Waveshare ESP32-S3-Touch-LCD-3.49 V2 전면"><figcaption>3.49인치 V2 제품 사진 · 제조사 데모 화면 · <a href="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-3.49-V2/blob/d614cfca6c43daed5696f2c2b423ce04bf9266a1/docs/images/esp32-s3-touch-lcd-3.49-v2.jpg">Waveshare</a> (Apache 2.0)</figcaption></figure>
 <p class="warn">실험용 WS349 펌웨어를 사용하세요. 4.3B용 웹 설치 페이지와 전원 배선, 3.5B용 펌웨어는 이 보드에 적용하지 마세요.</p>
 <h3>설치와 첫 실행</h3>
-<p>Linux에서 Docker를 준비하고 저장소 루트에서 <b>./build.sh --board WS349</b>를 실행합니다. 백업과 USB 설치 방법은 docs/Linux.ko.md를 참고하세요. 첫 실행에서 언어를 고릅니다.</p>
+<p>웹 설치(youlsa님 제공) 주소는 저장소의 README에 있습니다. 직접 빌드하려면 Linux에서 Docker를 준비하고 저장소 루트에서 <b>./build.sh --board WS349</b>를 실행합니다. 백업과 USB 설치 방법은 docs/Linux.ko.md를 참고하세요. 첫 실행에서 언어를 고릅니다.</p>
 <div class="two"><figure><img src="images/ws349-home.png" alt="메인 화면"><figcaption>그림과 이름을 좌우로 밀어 프리셋 전환</figcaption></figure><figure><img src="images/ws349-mics.png" alt="마이크 화면"><figcaption>VIR 마이크의 위치, 거리와 혼합 비율</figcaption></figure></div>
 <h3>가로 화면에서 조작하기</h3>
 <table><tr><th style="width:33mm">기능</th><th>방법</th></tr>
 <tr><td>프리셋과 메모</td><td>이름을 누르면 목록이 열립니다. 세로 스크롤이 멈춘 뒤 항목을 누르세요. 메인에서 이름을 길게 누르면 메모를 편집합니다.</td></tr>
-<tr><td>앰프 그림</td><td>그림을 눌러 화살표로 살펴보고 적용을 누르세요. 이름으로 버튼은 자동 선택으로 돌아갑니다.</td></tr>
+<tr><td>앰프 그림</td><td>그림을 눌러 화살표로 살펴보고 적용을 누르세요. 자동 버튼은 자동 선택으로 돌아갑니다.</td></tr>
 <tr><td>이펙트</td><td>짧게 눌러 켜거나 끄고 길게 눌러 편집합니다. 그래프와 숫자 입력창은 생략했습니다. 노브를 위아래로 끌고 EQ는 음색과 주파수를 전환합니다.</td></tr>
 <tr><td>마이크</td><td>Amp를 길게 누르고 Mics를 엽니다. Cab이 VIR일 때 마이크 이름을 눌러 종류를 바꾸고 X로 위치, Z로 거리, Blend로 두 마이크의 비율을 조절합니다.</td></tr>
 <tr><td>저장과 설정</td><td>메인의 … 에서 저장 또는 설정을 고르세요. Global에서 … → 기기 설정을 누르면 백업, 복원, 언어, 정보 등을 볼 수 있습니다.</td></tr>

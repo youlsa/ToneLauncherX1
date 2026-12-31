@@ -10,6 +10,7 @@
 #include "esp_log.h"
 #include "lvgl.h"
 #include "display_skin.h"
+#include "display_skin_list.h"
 #include "display_widgets.h"
 #include "images/ui_images.h"
 
@@ -89,15 +90,6 @@ static uint8_t get_level(uint32_t x, uint32_t y, uint32_t size)
     return sum / ((bottom - top) * (right - left));
 }
 
-static uint8_t get_edge_opacity(uint32_t x, uint32_t y, uint32_t size)
-{
-    float center = (size - 1) / 2.0f;
-    float distance = sqrtf((x - center) * (x - center) + (y - center) * (y - center));
-    float coverage = size / 2.0f - distance;
-
-    return LV_CLAMP(0.0f, coverage, 1.0f) * 255.0f;
-}
-
 // the body is black for all types, only the cap differs
 static lv_color_t get_knob_color(tKnobType type, uint8_t level, uint32_t x, uint32_t y)
 {
@@ -118,29 +110,25 @@ static lv_color_t get_knob_color(tKnobType type, uint8_t level, uint32_t x, uint
 
 static bool make_knob(lv_img_dsc_t* image, tKnobType type, uint32_t size)
 {
-    uint32_t data_size = size * size * LV_IMG_PX_SIZE_ALPHA_BYTE;
-    uint8_t* pixel = lv_mem_alloc(data_size);
+    uint32_t data_size = size * size * sizeof(lv_color_t);
+    lv_color_t* pixel = lv_mem_alloc(data_size);
 
     if (pixel == NULL)
     {
         return false;
     }
 
-    image->header.cf = LV_IMG_CF_TRUE_COLOR_ALPHA;
+    image->header.cf = LV_IMG_CF_TRUE_COLOR;
     image->header.w = size;
     image->header.h = size;
     image->data_size = data_size;
-    image->data = pixel;
+    image->data = (const uint8_t*)pixel;
 
     for (uint32_t y = 0; y < size; y++)
     {
         for (uint32_t x = 0; x < size; x++)
         {
-            lv_color_t color = get_knob_color(type, get_level(x, y, size), x, y);
-
-            memcpy(pixel, &color, sizeof(color));
-            pixel[LV_IMG_PX_SIZE_ALPHA_BYTE - 1] = get_edge_opacity(x, y, size);
-            pixel += LV_IMG_PX_SIZE_ALPHA_BYTE;
+            *pixel++ = get_knob_color(type, get_level(x, y, size), x, y);
         }
     }
     return true;
@@ -209,6 +197,10 @@ static bool make_strip(tStrip* strip, tFinish finish, bool is_dim, lv_coord_t he
     uint32_t data_size = STRIP_WIDTH * height * sizeof(lv_color_t);
     lv_color_t* pixel = lv_mem_alloc(data_size);
 
+    if ((pixel == NULL) && display_skin_list_release())
+    {
+        pixel = lv_mem_alloc(data_size);
+    }
     if (pixel == NULL)
     {
         return false;

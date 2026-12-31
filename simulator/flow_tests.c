@@ -12,6 +12,8 @@
 #include "tone_snapshot.h"
 #include "tone_sync.h"
 
+extern bool fake_nvs_fails;
+
 #define PRESET  7
 #define OTHER   8
 #define KNOB    3
@@ -20,6 +22,8 @@
 static int failures;
 static tModellerParameter* params;
 static uint32_t now;
+
+extern uint32_t fake_preset;
 
 static void check(bool passed, const char* name)
 {
@@ -224,10 +228,10 @@ static void test_boost_and_volume(void)
     params[TONEX_GLOBAL_MASTER_VOLUME].Min = -40;
     *volume = -10;
     solo_boost_set(true);
-    solo_boost_track(now);
+    solo_boost_track(fake_preset, now);
     *volume = -5;
-    solo_boost_track(now += 100);
-    solo_boost_track(now += QUIET);
+    solo_boost_track(fake_preset, now += 100);
+    solo_boost_track(fake_preset, now += QUIET);
     solo_boost_load();
     solo_boost_volume_received(-5);
     check(solo_boost_is_on(), "Boost, turn the volume, loss of power: Boost is still on");
@@ -236,10 +240,91 @@ static void test_boost_and_volume(void)
 
     solo_boost_set(true);
     *volume = -39;
-    solo_boost_track(now += 100);
+    solo_boost_track(fake_preset, now += 100);
     solo_boost_set(false);
     check(*volume == -40, "but never below the lowest volume of the pedal");
     *volume = -8;
+}
+
+static void test_boost_amount(void)
+{
+    solo_boost_next_amount();
+    check(solo_boost_get_amount() == 6, "holding Boost makes it 6 dB");
+    int saved = solo_boost_get_amount();
+    fake_nvs_fails = true;
+    solo_boost_next_amount();
+    fake_nvs_fails = false;
+    solo_boost_load();
+    check(solo_boost_get_amount() == saved, "and it is still 6 dB after switching off and on");
+    solo_boost_next_amount();
+    solo_boost_next_amount();
+    check(solo_boost_get_amount() == 3, "then 9 and 3 again");
+}
+
+static void test_boost_of_each_preset(void)
+{
+    fake_preset = 1;
+    solo_boost_next_amount();
+    fake_preset = 2;
+    check(solo_boost_get_amount() == 3, "another preset keeps its own amount of Boost");
+    solo_boost_next_amount();
+    solo_boost_next_amount();
+    solo_boost_load();
+    check(solo_boost_get_amount() == 9, "9 dB for the second preset");
+    fake_preset = 1;
+    check(solo_boost_get_amount() == 6, "and still 6 dB for the first");
+
+    float* volume = &params[TONEX_GLOBAL_MASTER_VOLUME].Value;
+    *volume = -20;
+    solo_boost_track(1, now);
+    solo_boost_set(true);
+    solo_boost_volume_received(-14);
+    solo_boost_track(2, now);
+    check(solo_boost_is_on(), "nothing happens until the screen has the new preset too");
+    fake_preset = 2;
+    solo_boost_track(2, now);
+    check(!solo_boost_is_on() && (*volume == -20) && (solo_boost_get_amount() == 9), "a preset with Boost off is not louder after one with Boost on");
+    solo_boost_volume_received(-20);
+    solo_boost_set(true);
+    solo_boost_volume_received(-11);
+    fake_preset = 1;
+    solo_boost_track(1, now);
+    check(solo_boost_is_on() && (*volume == -14) && (solo_boost_get_amount() == 6), "from 9 dB to the 6 dB of a preset that had it on");
+
+    *volume = -11;
+    solo_boost_track(1, now += QUIET);
+    solo_boost_volume_received(-11);
+    fake_preset = 2;
+    solo_boost_track(2, now);
+    *volume = -11;
+    solo_boost_volume_received(-11);
+    solo_boost_set(false);
+    check(*volume == -20, "changing the preset faster than the pedal answers keeps the old volume");
+    solo_boost_volume_received(-20);
+
+    fake_preset = 1;
+    solo_boost_track(1, now);
+    *volume = -20;
+    solo_boost_send_failed();
+    check(!solo_boost_is_on(), "the lamp stays off if the volume didn't arrive");
+    fake_preset = 2;
+    solo_boost_track(2, now);
+    fake_preset = 1;
+    solo_boost_track(1, now);
+    check(solo_boost_is_on() && (*volume == -14), "but the preset still has it on the next time");
+    solo_boost_volume_received(-14);
+
+    solo_boost_load();
+    solo_boost_pedal_connected();
+    solo_boost_volume_received(-14);
+    solo_boost_track(1, now);
+    check(solo_boost_is_on() && (*volume == -14), "on after a loss of power too, and not louder than before");
+    solo_boost_pedal_connected();
+    *volume = -30;
+    solo_boost_volume_received(-30);
+    solo_boost_track(1, now);
+    check(!solo_boost_is_on() && (*volume == -30), "a pedal with another volume doesn't get louder by connecting it");
+    fake_preset = 0;
 }
 
 int test_flows(void)
@@ -254,5 +339,7 @@ int test_flows(void)
     test_restart_after_knob();
     test_later_and_backup();
     test_boost_and_volume();
+    test_boost_amount();
+    test_boost_of_each_preset();
     return failures;
 }

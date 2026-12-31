@@ -51,7 +51,7 @@ figcaption { margin-top: 1.2mm; color: var(--soft); font-size: 8.8pt; }
 .cover .info { position: absolute; left: 18mm; right: 18mm; bottom: 16mm; padding-top: 4mm; border-top: .3mm solid var(--line); color: var(--soft); font-size: 9.4pt; }
 
 .toc { columns: 2; column-gap: 10mm; padding: 0; list-style: none; }
-.toc li { break-inside: avoid; display: flex; margin: 0; padding: 1.35mm 0; border-bottom: .2mm solid var(--line); }
+.toc li { break-inside: avoid; display: flex; margin: 0; padding: 1.25mm 0; border-bottom: .2mm solid var(--line); }
 .toc li a { flex: 1; text-decoration: none; }
 .toc .part { break-after: avoid; padding-top: 5mm; border-bottom: .5mm solid var(--ink); color: var(--green); font-weight: 800; }
 

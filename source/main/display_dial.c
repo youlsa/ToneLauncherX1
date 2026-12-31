@@ -228,7 +228,13 @@ static void draw_body(tDialDrawing* drawing, tKnobType type)
 
     draw_circle(drawing, SHADOW_X, SHADOW_Y, 0x000000, LV_OPA_50);
     lv_draw_img_dsc_init(&picture);
+
+    lv_draw_mask_radius_param_t circle;
+    lv_draw_mask_radius_init(&circle, &area, LV_RADIUS_CIRCLE, false);
+    int16_t mask = lv_draw_mask_add(&circle, NULL);
     lv_draw_img(drawing->draw, &picture, &area, image);
+    lv_draw_mask_free_param(&circle);
+    lv_draw_mask_remove_id(mask);
 }
 
 static void draw_event(lv_event_t* e)

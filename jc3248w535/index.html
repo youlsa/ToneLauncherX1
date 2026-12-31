@@ -21,8 +21,8 @@
 <div><small>JC3248W535 &nbsp; / &nbsp; COMMUNITY BUILD</small>
 <h1>Guition JC3248W535</h1>
 <div class="version">v@VERSION@ &nbsp; · &nbsp; <span lang="ko">시험판</span><span lang="en">Pre-release</span></div>
-<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>JC3248W535 실기 검증 완료</p>
-<p lang="en">Unofficial firmware maintained by youlsa.<br>Tested on JC3248W535 hardware.</p></div>
+<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>JC3248W535 화면과 터치 실기 확인</p>
+<p lang="en">Unofficial firmware maintained by youlsa.<br>Display and touch tested on JC3248W535 hardware.</p></div>
 <div class="preview"><img lang="ko" src="home-ko.png" alt="메인 화면 미리보기"><img lang="en" src="home-en.png" alt="Home screen preview"></div>
 </section>
 <section class="hardware">
@@ -38,8 +38,8 @@
 </section>
 <section>
 <h2><span lang="ko">USB로 설치하기</span><span lang="en">Install over USB</span></h2>
-<ol lang="ko"><li>설정과 Scene을 백업하고 페달과 외부 전원을 분리하세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 열고 USB 데이터 케이블로 보드를 연결하세요.</li><li>연결이 안 되면 BOOT를 누른 채 RESET을 눌렀다 떼고 약 2초 뒤 BOOT를 놓으세요.</li></ol>
-<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal and external power.</li><li>Open this page in desktop Chrome or Edge and connect the board with a USB data cable.</li><li>If needed, hold BOOT, press and release RESET, then release BOOT after about two seconds.</li></ol>
+<ol lang="ko"><li>설정과 Scenes를 백업하세요. 페달과 USB 케이블, 외부 전원을 분리하고 보드 전원을 끄세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 여세요. 뒷면 기판 사진에서 왼쪽 아래 두 버튼 중 보드 중앙에 가까운 버튼이 BOOT입니다.</li><li><strong>BOOT만 누른 채</strong> USB 데이터 케이블로 보드를 PC에 연결하세요. 연결되면 BOOT를 놓으세요.</li></ol>
+<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal, USB cable and external power. Turn the board off.</li><li>Open this page in Chrome or Edge on your computer. In the rear PCB photo, BOOT is the inner button of the pair at the bottom left, closer to the center of the board.</li><li>Hold <strong>only BOOT</strong> while connecting the board to your computer with a USB data cable. Release BOOT once connected.</li></ol>
 <p id="unsupported" hidden><span lang="ko">이 브라우저에서는 USB 설치가 지원되지 않습니다. 아래에서 파일을 내려받을 수 있습니다.</span><span lang="en">USB installation is unavailable in this browser. Downloads are available below.</span></p>
 <label><input id="board" type="checkbox" disabled><span lang="ko">보드에 적힌 모델이 <b>JC3248W535</b>임을 확인했습니다. 빈 보드는 자동 판별할 수 없습니다.</span><span lang="en">I checked the board model. It is an <b>JC3248W535</b>. Blank boards cannot be identified automatically.</span></label>
 <div class="row"><div><b lang="ko">기존 JC3248W535 업데이트</b><b lang="en">Update an existing JC3248W535</b><p lang="ko">호환되는 설치에서 설정과 Scene을 유지하고 앱과 그림을 갱신합니다.</p><p lang="en">Refresh the app and pictures while keeping settings and Scenes on compatible installations.</p></div>
@@ -59,7 +59,7 @@
 </section>
 <section>
 <h2><span lang="ko">풋스위치 직접 연결</span><span lang="en">Direct footswitch wiring</span></h2>
-<p lang="ko">GPIO 입력을 지원하는 펌웨어가 필요합니다. 0.2.0 계열의 .1과 .2 버전에서는 작동하지 않습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">Requires firmware with direct GPIO support. The .1 and .2 releases based on 0.2.0 do not support it. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
+<p lang="ko">직접 연결은 이번 버전부터 지원합니다. 풋스위치 입력은 시뮬레이터에서 검증했으며 실기 확인은 남아 있습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">This release adds direct GPIO support. Footswitch input has been tested in simulation only. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
 <pre>GPIO5  ──[ SW1 ]── GND
 GPIO6  ──[ SW2 ]── GND
 GPIO7  ──[ SW3 ]── GND
