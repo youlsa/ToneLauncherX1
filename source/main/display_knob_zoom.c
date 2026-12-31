@@ -48,6 +48,8 @@ static uint32_t opened_preset;
 static float exact_value;
 static lv_point_t press_point;
 static uint32_t press_time;
+static uint32_t graph_tap_end;
+static bool graph_tapped;
 static bool pending_dial;
 static bool can_open;                       // not after a swipe has started
 static lv_coord_t last_y;
@@ -360,7 +362,14 @@ static void follow_finger(lv_timer_t* timer)
     }
     else if (!is_dragging && (lv_tick_elaps(press_time) < KNOB_TAP_TIME_MS))
     {
-        display_knob_tapped(linked_label);
+        // On an open graph dial a split tap can accidentally reset the value.
+        // Filter only completed taps so a new drag still starts immediately.
+        if (!numeric || !stays_open || !graph_tapped || press_time - graph_tap_end >= 170)
+        {
+            display_knob_tapped(linked_label);
+        }
+        graph_tapped = true;
+        graph_tap_end = lv_tick_get();
     }
     if (stays_open)
     {
@@ -534,6 +543,7 @@ void display_knob_zoom_open(const tZoomTarget* target)
     zoom_state.text[0] = 0;
 
     stays_open = target->stays_open;
+    graph_tapped = false;
     if (numeric)
     {
         active_dial = target->small_dial;

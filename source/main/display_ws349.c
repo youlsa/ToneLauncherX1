@@ -187,115 +187,35 @@ static void tool(int x, int w, const char* symbol, const char* text, lv_event_cb
     }
 }
 
-// AXS15231B sometimes reports a release in the middle of one contact.
-// Bridge it before the common recontact filter sees a second press.
-#define BUTTON_RELEASE_MS 120
 #define EFFECT_HOLD_MS 400
 #define HEADER_RELEASE_MS 150
-static struct {
-    // A hold can delete the button before the finger lifts.
-    lv_area_t bounds;
-    bool tracking;
-    lv_point_t point;
-    uint32_t started, released;
-    bool gap, edited;
-} press;
-
-static void button_down(lv_event_t* e)
-{
-    lv_obj_get_coords(lv_event_get_target(e), &press.bounds);
-    press.tracking = true;
-    press.started = lv_tick_get();
-    press.gap = press.edited = false;
-    lv_indev_get_point(lv_indev_get_act(), &press.point);
-}
 
 void ws349_guard_button(lv_obj_t* button)
 {
-    lv_obj_add_flag(button, LV_OBJ_FLAG_PRESS_LOCK);
-    lv_obj_add_event_cb(button, button_down, LV_EVENT_PRESSED, NULL);
+    display_guard_button(button);
+}
+
+void ws349_hold_key(lv_obj_t* button, lv_event_cb_t action)
+{
+    display_hold_key(button, action, strip_y(4));
 }
 
 // Measure from the first missing sample, not from the debounced click.
 // Only dial presses consult this guard, so neighboring switches stay usable.
 bool ws349_recent_header_release(void)
 {
-    return press.gap && press.bounds.y2 < strip_y(56) &&
-           lv_tick_elaps(press.released) < HEADER_RELEASE_MS;
-}
-
-void ws349_button_touch(lv_indev_data_t* data)
-{
-    if (!press.tracking) return;
-    if (data->state == LV_INDEV_STATE_PRESSED)
-    {
-        // A quick tap on another button should release the original one.
-        if (press.gap && !press.edited && !_lv_area_is_point_on(&press.bounds, &data->point, 0))
-        {
-            data->state = LV_INDEV_STATE_RELEASED;
-            data->point = press.point;
-            press.tracking = false;
-            return;
-        }
-        press.point = data->point;
-        press.gap = false;
-        return;
-    }
-    if (!press.gap) press.released = lv_tick_get();
-    press.gap = true;
-    if (lv_tick_elaps(press.released) < BUTTON_RELEASE_MS)
-    {
-        data->state = LV_INDEV_STATE_PRESSED;
-        data->point = press.point;
-    }
-    else press.tracking = false;
-}
-
-#define STAGE_HOLD_MS 700
-
-static void hold_progress(lv_event_t* e)
-{
-    lv_obj_t* bar = lv_event_get_user_data(e);
-    if (lv_event_get_code(e) != LV_EVENT_PRESSING)
-    {
-        lv_obj_set_width(bar, 0);
-        return;
-    }
-    if (press.gap || press.edited) return;
-    uint32_t elapsed = lv_tick_elaps(press.started);
-    lv_obj_t* button = lv_event_get_target(e);
-    if (elapsed < STAGE_HOLD_MS)
-    {
-        lv_obj_set_width(bar, lv_obj_get_width(button) * elapsed / STAGE_HOLD_MS);
-        return;
-    }
-    press.edited = true;
-    lv_event_send(button, LV_EVENT_READY, NULL);
-}
-
-void ws349_hold_key(lv_obj_t* button, lv_event_cb_t action)
-{
-    ws349_guard_button(button);
-    lv_obj_t* bar = display_create_box(button, 0, 0, 0, strip_y(4));
-    lv_obj_align(bar, LV_ALIGN_BOTTOM_LEFT, 0, 0);
-    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, 0);
-    lv_obj_set_style_bg_color(bar, lv_color_hex(0x72f2b0), 0);
-    lv_obj_add_event_cb(button, hold_progress, LV_EVENT_PRESSING, bar);
-    lv_obj_add_event_cb(button, hold_progress, LV_EVENT_RELEASED, bar);
-    lv_obj_add_event_cb(button, hold_progress, LV_EVENT_PRESS_LOST, bar);
-    lv_obj_add_event_cb(button, action, LV_EVENT_READY, NULL);
+    return display_button_recent_release(strip_y(56), HEADER_RELEASE_MS);
 }
 
 static void effect_event(lv_event_t* e)
 {
     tStageId id = (tStageId)(uintptr_t)lv_obj_get_user_data(lv_event_get_target(e));
-    if (press.edited) return;
+    if (display_button_held()) return;
     if (lv_event_get_code(e) == LV_EVENT_PRESSING)
     {
         // Only a real touch sample can confirm a hold. The grace period
         // after lifting a finger must never push a short tap over the limit.
-        if (press.gap || lv_tick_elaps(press.started) < EFFECT_HOLD_MS) return;
-        press.edited = true;
+        if (!display_button_take_hold(EFFECT_HOLD_MS)) return;
         lv_indev_wait_release(lv_indev_get_act());
         open_knobs(id);
     }
@@ -382,6 +302,7 @@ static void create_pages(void)
     ws349_key(pages[MORE], 165, 60, 151, 104, "Save", save_clicked);
     tap = ws349_key(pages[MORE], 322, 60, 151, 104, "", tap_pressed);
     lv_obj_remove_event_cb(tap, tap_pressed);
+    lv_obj_add_flag(tap, DISPLAY_TEMPO_TARGET);
     lv_obj_add_event_cb(tap, tap_pressed, LV_EVENT_PRESSED, NULL);
     ws349_key(pages[MORE], 479, 60, 153, 104, "Help", help_clicked);
     show_page(HOME);

@@ -31,7 +31,7 @@ static int test_lock(const char* directory)
     control_request_preset_up();
     run_for(300);
     failures += check(control_get_current_preset_order_index() == preset + 1, "a footswitch still works");
-    hold(400, 410, 800);
+    broken_hold(400, 410);
     failures += check(!display_lock_is_open() && display_performance_is_open(), "holding unlocks, and doesn't exit");
     click(150, 410);
     failures += check(control_get_current_preset_order_index() == preset, "touches work again");
@@ -184,7 +184,7 @@ static int test_setlist(const char* directory)
     run_for(4000);
 
     // presets 5, 1, 3, 1
-    click(600, 60 + 56 * 4 + 28);
+    split_tap(600, 60 + 56 * 4 + 28);
     click(600, 60 + 28);
     click(600, 60 + 56 * 2 + 28);
     click(600, 60 + 28);

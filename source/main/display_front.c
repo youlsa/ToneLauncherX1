@@ -362,6 +362,7 @@ void display_front_add_enable(lv_obj_t* name, lv_obj_t* old_switch)
     lamp->old_switch = old_switch;
     display_front_hide(old_switch);
     lv_obj_add_flag(box, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(box, DISPLAY_TAP_TARGET);
     lv_obj_add_event_cb(box, lamp_clicked, LV_EVENT_CLICKED, lamp);
     show_lamp(lamp);
 

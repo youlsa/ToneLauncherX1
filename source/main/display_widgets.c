@@ -174,3 +174,159 @@ void display_fit_text(lv_obj_t* label, const char* text, const lv_font_t* const*
     lv_obj_set_size(label, width, size.y);
     lv_label_set_text(label, text);
 }
+
+// AXS15231B sometimes reports a release in the middle of one contact.
+// Bridge it before the common recontact filter sees a second press.
+#define BUTTON_RELEASE_MS 170
+static bool compact_buttons;
+
+void display_use_compact_buttons(void)
+{
+    compact_buttons = true;
+}
+
+bool display_compact_buttons(void)
+{
+    return compact_buttons;
+}
+
+static struct {
+    // A hold can delete the button before the finger lifts.
+    lv_area_t bounds;
+    bool tracking;
+    lv_point_t point;
+    uint32_t started, released;
+    bool gap, edited;
+} press;
+
+static void button_down(lv_event_t* e)
+{
+    lv_obj_get_coords(lv_event_get_target(e), &press.bounds);
+    press.tracking = true;
+    press.started = lv_tick_get();
+    press.gap = press.edited = false;
+    lv_indev_get_point(lv_indev_get_act(), &press.point);
+    // The main effect strip draws eight independent targets in one object.
+    unsigned columns = (uintptr_t)lv_event_get_user_data(e);
+    if (columns > 1)
+    {
+        int width = lv_area_get_width(&press.bounds) / columns;
+        press.bounds.x1 += ((press.point.x - press.bounds.x1) / width) * width;
+        press.bounds.x2 = press.bounds.x1 + width - 1;
+    }
+}
+
+void display_guard_button(lv_obj_t* button)
+{
+    lv_obj_add_flag(button, LV_OBJ_FLAG_PRESS_LOCK | DISPLAY_TRACKED_TARGET);
+    lv_obj_add_event_cb(button, button_down, LV_EVENT_PRESSED, NULL);
+}
+
+void display_button_touch(lv_indev_data_t* data)
+{
+    if (!press.tracking) return;
+    if (data->state == LV_INDEV_STATE_PRESSED)
+    {
+        // A quick tap on another button should release the original one.
+        if (press.gap && !press.edited && !_lv_area_is_point_on(&press.bounds, &data->point, 0))
+        {
+            data->state = LV_INDEV_STATE_RELEASED;
+            data->point = press.point;
+            press.tracking = false;
+            return;
+        }
+        press.point = data->point;
+        press.gap = false;
+        return;
+    }
+    if (!press.gap) press.released = lv_tick_get();
+    press.gap = true;
+    if (lv_tick_elaps(press.released) < BUTTON_RELEASE_MS)
+    {
+        data->state = LV_INDEV_STATE_PRESSED;
+        data->point = press.point;
+    }
+    else press.tracking = false;
+}
+
+// LVGL counts synthetic samples toward LONG_PRESSED. For dual-purpose keys
+// confirm only on a real sample, and consume the click after a confirmed hold.
+static void check_hold(lv_event_t* e)
+{
+    if (display_button_take_hold(LV_INDEV_DEF_LONG_PRESS_TIME))
+        lv_event_send(lv_event_get_target(e), LV_EVENT_READY, NULL);
+}
+
+static void skip_held_click(lv_event_t* e)
+{
+    if (press.edited) lv_event_stop_processing(e);
+}
+
+void display_bind_tap_hold(lv_obj_t* button, unsigned columns, lv_event_cb_t tap, lv_event_cb_t hold, void* context)
+{
+    if (!compact_buttons)
+    {
+        if (tap) lv_obj_add_event_cb(button, tap, LV_EVENT_SHORT_CLICKED, context);
+        lv_obj_add_event_cb(button, hold, LV_EVENT_LONG_PRESSED, context);
+        return;
+    }
+    lv_obj_add_flag(button, LV_OBJ_FLAG_PRESS_LOCK | DISPLAY_TRACKED_TARGET);
+    lv_obj_add_event_cb(button, button_down, LV_EVENT_PRESSED, (void*)(uintptr_t)columns);
+    lv_obj_add_event_cb(button, check_hold, LV_EVENT_PRESSING, NULL);
+    lv_obj_add_event_cb(button, skip_held_click, LV_EVENT_CLICKED, NULL);
+    if (tap) lv_obj_add_event_cb(button, tap, LV_EVENT_CLICKED, context);
+    lv_obj_add_event_cb(button, hold, LV_EVENT_READY, context);
+}
+
+#define STAGE_HOLD_MS 700
+
+static void hold_progress(lv_event_t* e)
+{
+    lv_obj_t* bar = lv_event_get_user_data(e);
+    if (lv_event_get_code(e) != LV_EVENT_PRESSING)
+    {
+        lv_obj_set_width(bar, 0);
+        return;
+    }
+    if (press.gap || press.edited) return;
+    uint32_t elapsed = lv_tick_elaps(press.started);
+    lv_obj_t* button = lv_event_get_target(e);
+    if (elapsed < STAGE_HOLD_MS)
+    {
+        lv_obj_set_width(bar, lv_obj_get_width(button) * elapsed / STAGE_HOLD_MS);
+        return;
+    }
+    press.edited = true;
+    lv_event_send(button, LV_EVENT_READY, NULL);
+}
+
+void display_hold_key(lv_obj_t* button, lv_event_cb_t action, lv_coord_t height)
+{
+    display_guard_button(button);
+    lv_obj_t* bar = display_create_box(button, 0, 0, 0, height);
+    lv_obj_add_flag(bar, LV_OBJ_FLAG_IGNORE_LAYOUT);
+    lv_obj_align(bar, LV_ALIGN_BOTTOM_LEFT, 0, 0);
+    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, 0);
+    lv_obj_set_style_bg_color(bar, lv_color_hex(0x72f2b0), 0);
+    lv_obj_add_event_cb(button, hold_progress, LV_EVENT_PRESSING, bar);
+    lv_obj_add_event_cb(button, hold_progress, LV_EVENT_RELEASED, bar);
+    lv_obj_add_event_cb(button, hold_progress, LV_EVENT_PRESS_LOST, bar);
+    lv_obj_add_event_cb(button, action, LV_EVENT_READY, NULL);
+}
+
+bool display_button_recent_release(lv_coord_t bottom, uint32_t duration)
+{
+    return press.gap && press.bounds.y2 < bottom && lv_tick_elaps(press.released) < duration;
+}
+
+bool display_button_held(void)
+{
+    return press.edited;
+}
+
+bool display_button_take_hold(uint32_t duration)
+{
+    if (press.gap || press.edited || lv_tick_elaps(press.started) < duration) return false;
+    press.edited = true;
+    return true;
+}

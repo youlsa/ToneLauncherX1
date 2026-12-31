@@ -7,6 +7,8 @@
 void run_for(uint32_t duration);
 void click(int x, int y);
 void interrupted_click(int x, int y, uint32_t duration, uint32_t gap);
+void split_tap(int x, int y);
+void broken_hold(int x, int y);
 void hold(int x, int y, uint32_t duration);
 void drag(int x, int from_y, int to_y);
 // a finger that stays down, until release()

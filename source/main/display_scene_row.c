@@ -310,10 +310,12 @@ static void create_card(tRow* row, lv_obj_t* parent, uint8_t index, const char* 
     }
     lv_obj_set_user_data(card->box, (void*)(uintptr_t)index);
     lv_obj_add_event_cb(card->box, key_pressed, LV_EVENT_PRESSED, NULL);
-    lv_obj_add_event_cb(card->box, key_clicked, can_hold ? LV_EVENT_SHORT_CLICKED : LV_EVENT_CLICKED, row);
     if (can_hold)
+        display_bind_tap_hold(card->box, 1, key_clicked, key_held, row);
+    else
     {
-        lv_obj_add_event_cb(card->box, key_held, LV_EVENT_LONG_PRESSED, row);
+        lv_obj_add_flag(card->box, DISPLAY_TAP_TARGET);
+        lv_obj_add_event_cb(card->box, key_clicked, LV_EVENT_CLICKED, row);
     }
 }
 
