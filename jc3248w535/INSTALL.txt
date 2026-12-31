@@ -1,5 +1,5 @@
 Tone Launcher X1 · Guition JC3248W535 only
-Unofficial community build by youlsa · hardware testing pending
+Unofficial community build by youlsa · tested on JC3248W535 hardware
 https://youlsa.github.io/ToneLauncherX1/jc3248w535/
 
 설정과 Scene을 먼저 백업하세요. 보드의 모델명을 확인하세요.
