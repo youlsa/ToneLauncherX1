@@ -1,5 +1,8 @@
 # 톤발사대X1 (Tone Launcher X1)
 
+> **[WS349 웹 설치](https://youlsa.github.io/ToneLauncherX1/?lang=ko) · [배포 안내](ws349/README.md)** — youlsa의 비공식 3.49인치 전용 빌드입니다.
+
+
 [English](README.md)
 
 **ToneX One** 페달을 터치 화면으로 조종하는 컨트롤러입니다. 프리셋을 이름으로 선택하고, 노브와 그래프로 톤을 조절하고, 공연 중에 바로 변경합니다. 페달의 펌웨어는 순정 그대로 사용합니다.

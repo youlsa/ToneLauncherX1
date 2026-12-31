@@ -1,5 +1,8 @@
 # Tone Launcher X1
 
+> **[WS349 community installer](https://youlsa.github.io/ToneLauncherX1/) · [Release guide](ws349/README.md)** — Unofficial 3.49-inch builds by youlsa.
+
+
 [한국어](README.ko.md)
 
 A touch screen controller for the **ToneX One** pedal. See your presets by name, shape the tone with knobs and graphs, and switch sounds on stage. The pedal keeps its original firmware.

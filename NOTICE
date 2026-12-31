@@ -43,3 +43,8 @@ Not covered by the Apache License of this project
 
 TONEX is a registered trademark of IK Multimedia Production Srl. Other product
 names belong to their owners. They are only used to describe compatibility.
+
+WS349 community distribution by youlsa, based on pepper-holic/ToneLauncherX1.
+The firmware version is scoped to this community release. The WS349 installer
+adapts the upstream installer for the 3.49-inch board and adds layout checks.
+https://github.com/youlsa/ToneLauncherX1

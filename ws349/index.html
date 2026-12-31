@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WS349 · Tone Launcher X1 — youlsa</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="install.css?v=@VERSION@">
+    <script type="importmap">
+    {
+        "imports": { "esptool-js": "https://unpkg.com/esptool-js@0.7.0/bundle.js" },
+        "integrity": { "https://unpkg.com/esptool-js@0.7.0/bundle.js": "sha256-AOvm+wsgKXbT4qPGuaa9Q4wmqB0q9nOclawnamTBqE4=" }
+    }
+    </script>
+    <script type="module" src="install.js?v=@VERSION@"></script>
+</head>
+<body>
+<header><strong><i></i>Tone Launcher X1</strong><button id="language"><span lang="ko">English</span><span lang="en">한국어</span></button></header>
+<main>
+<section class="hero">
+<div><small>WS349 &nbsp; / &nbsp; COMMUNITY BUILD</small>
+<h1>Waveshare 3.49″</h1>
+<div class="version">v@VERSION@ &nbsp; · &nbsp; <span lang="ko">시험판</span><span lang="en">Pre-release</span></div>
+<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>V1에서 화면과 터치를 확인했습니다. V2는 실기 확인 전입니다.</p>
+<p lang="en">Unofficial firmware maintained by youlsa.<br>V1 display and touch checked. V2 hardware testing pending.</p></div>
+<div class="preview"><img lang="ko" src="home-ko.png" alt="메인 화면 미리보기"><img lang="en" src="home-en.png" alt="Home screen preview"></div>
+</section>
+<section>
+<h2><span lang="ko">USB로 설치하기</span><span lang="en">Install over USB</span></h2>
+<ol lang="ko"><li>설정과 Scene을 백업하고 페달과 외부 전원을 분리하세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 열고 USB 데이터 케이블로 보드를 연결하세요.</li><li>BOOT를 누른 채 RESET을 눌렀다 떼고 약 2초 뒤 BOOT를 놓으세요.</li></ol>
+<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal and external power.</li><li>Open this page in desktop Chrome or Edge and connect the board with a USB data cable.</li><li>Hold BOOT, press and release RESET, then release BOOT after about two seconds.</li></ol>
+<p id="unsupported" hidden><span lang="ko">이 브라우저에서는 USB 설치가 지원되지 않습니다. 아래에서 파일을 내려받을 수 있습니다.</span><span lang="en">USB installation is unavailable in this browser. Downloads are available below.</span></p>
+<label><input id="board" type="checkbox" disabled><span lang="ko">보드에 적힌 모델이 <b>ESP32-S3-Touch-LCD-3.49</b>임을 확인했습니다. 3.5B·4.3B 및 JC3248W535에는 사용할 수 없습니다.</span><span lang="en">I checked the board model. It is an <b>ESP32-S3-Touch-LCD-3.49</b>. Incompatible with 3.5B, 4.3B and JC3248W535.</span></label>
+<div class="row"><div><b lang="ko">기존 WS349 업데이트</b><b lang="en">Update an existing WS349</b><p lang="ko">호환되는 설치에서 설정과 Scene을 유지하고 앱과 그림을 갱신합니다.</p><p lang="en">Refresh the app and pictures while keeping settings and Scenes on compatible installations.</p></div>
+<button data-erase="false" disabled><span lang="ko">업데이트</span><span lang="en">Update</span></button></div>
+<div class="row"><div><b lang="ko">처음 설치 · 전체 삭제</b><b lang="en">Fresh install · erase all</b><p lang="ko">보드에 저장된 설정, Scene과 기존 펌웨어가 모두 삭제됩니다.</p><p lang="en">Deletes all board data including settings, Scenes and the existing firmware.</p></div>
+<button data-erase="true" disabled><span lang="ko">초기 설치</span><span lang="en">Install</span></button></div>
+<div id="work" hidden><progress id="progress" max="1" value="0"></progress><p id="message" role="status"></p></div>
+<details><summary><span lang="ko">연결 및 기록 로그</span><span lang="en">Connection and flash log</span></summary><pre id="log"></pre></details>
+</section>
+<section>
+<h2><span lang="ko">펌웨어 다운로드</span><span lang="en">Firmware downloads</span></h2>
+<div class="links">
+<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/@TAG@/ToneLauncherX1-WS349-@VERSION@.zip"><span lang="ko">설치 파일과 설명서</span><span lang="en">Full package &amp; manuals</span> ↓ ZIP</a>
+<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/@TAG@/ToneLauncherX1-WS349-@VERSION@-update.bin"><span lang="ko">Wi-Fi 앱 업데이트</span><span lang="en">Wi-Fi app update</span> ↓ BIN</a>
+<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/@TAG@/SHA256SUMS.txt">SHA-256</a></div>
+<p lang="ko">Wi-Fi로 앱만 갱신하려면 기기 웹 화면의 펌웨어 메뉴에서 BIN 파일을 선택하세요. 새 그림은 USB 설치에 포함됩니다.</p><p lang="en">For an app-only update, select the BIN file in the device web interface. Use USB to install artwork too.</p>
+</section>
+<footer><a lang="ko" href="https://github.com/youlsa/ToneLauncherX1/blob/@TAG@/docs/WS349.ko.md">사용 안내</a><a lang="en" href="https://github.com/youlsa/ToneLauncherX1/blob/@TAG@/docs/WS349.md">User guide</a> · <a href="https://github.com/youlsa/ToneLauncherX1/releases/tag/@TAG@">Release</a> · <a href="https://github.com/pepper-holic/ToneLauncherX1">Original project · pepper-holic</a> · <a href="NOTICE">NOTICE</a> · <a href="LICENSE">Apache 2.0</a> · <a href="THIRD_PARTY_LICENSES.txt">Credits</a>
+<p>TONEX is a trademark of IK Multimedia. This community build is unaffiliated with IK Multimedia.</p></footer>
+</main></body></html>
