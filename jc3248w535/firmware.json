@@ -1,37 +1,37 @@
 {
-  "version": "0.2.0-jc3248w535.2",
+  "version": "0.2.1-jc3248w535.1",
   "board": "JC3248W535",
   "parts": [
     {
-      "path": "v0.2.0-jc3248w535.2/bootloader.bin",
+      "path": "v0.2.1-jc3248w535.1/bootloader.bin",
       "offset": 0,
       "size": 22640,
-      "md5": "49a23a0e5f321384451cf43c565a07c4",
-      "sha256": "38369859daff26a624200eee72146ab1a653eed8ba53c3d293ff7ed92e205d79"
+      "md5": "69d0fb3758a9c2b811e01ac3638db721",
+      "sha256": "ae7825e3267806ff926579366be2e5677f035c78c24324f259ffc196c01d933b"
     },
     {
-      "path": "v0.2.0-jc3248w535.2/partition-table.bin",
+      "path": "v0.2.1-jc3248w535.1/partition-table.bin",
       "offset": 32768,
       "size": 3072,
       "md5": "d6483d787c65973680f07552b8f16345",
       "sha256": "2b29fadde68c5fed545ad6937fef5429c93d289f7d2a00a29290a05a2a5ae8da"
     },
     {
-      "path": "v0.2.0-jc3248w535.2/ota_data_initial.bin",
+      "path": "v0.2.1-jc3248w535.1/ota_data_initial.bin",
       "offset": 53248,
       "size": 8192,
       "md5": "84d04c9d6cc8ef35bf825d51a5277699",
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     },
     {
-      "path": "v0.2.0-jc3248w535.2/TonexController.bin",
+      "path": "v0.2.1-jc3248w535.1/TonexController.bin",
       "offset": 65536,
-      "size": 3239520,
-      "md5": "96c3f108e761c8ce4b264ca5616b847f",
-      "sha256": "4de0846730efb7c72bb504d6680f607710d77ad8595f66fba949397158ca2444"
+      "size": 3241712,
+      "md5": "7a379b48b0b3e1d3f38a3bc56ca014ac",
+      "sha256": "833898bf583c9c84f31c8d32541fbf40ebf1d816ae4c752d3c972020ad61d0c2"
     },
     {
-      "path": "v0.2.0-jc3248w535.2/skins.bin",
+      "path": "v0.2.1-jc3248w535.1/skins.bin",
       "offset": 8454144,
       "size": 5999092,
       "md5": "f554d95e8dbd32552f0edf74d045ad49",

@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>JC3248W535 · Tone Launcher X1 — youlsa</title>
     <link rel="icon" href="favicon.ico">
-    <link rel="stylesheet" href="install.css?v=0.2.0-jc3248w535.2-case">
+    <link rel="stylesheet" href="install.css?v=0.2.1-jc3248w535.1-case">
     <script type="importmap">
     {
         "imports": { "esptool-js": "https://unpkg.com/esptool-js@0.7.0/bundle.js" },
         "integrity": { "https://unpkg.com/esptool-js@0.7.0/bundle.js": "sha256-AOvm+wsgKXbT4qPGuaa9Q4wmqB0q9nOclawnamTBqE4=" }
     }
     </script>
-    <script type="module" src="install.js?v=0.2.0-jc3248w535.2"></script>
+    <script type="module" src="install.js?v=0.2.1-jc3248w535.1"></script>
 </head>
 <body>
 <header><strong><i></i>Tone Launcher X1</strong><button id="language"><span lang="ko">English</span><span lang="en">한국어</span></button></header>
@@ -20,9 +20,9 @@
 <section class="hero">
 <div><small>JC3248W535 &nbsp; / &nbsp; COMMUNITY BUILD</small>
 <h1>Guition JC3248W535</h1>
-<div class="version">v0.2.0-jc3248w535.2 &nbsp; · &nbsp; <span lang="ko">시험판</span><span lang="en">Pre-release</span></div>
-<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>JC3248W535 실기 검증 완료</p>
-<p lang="en">Unofficial firmware maintained by youlsa.<br>Tested on JC3248W535 hardware.</p></div>
+<div class="version">v0.2.1-jc3248w535.1 &nbsp; · &nbsp; <span lang="ko">시험판</span><span lang="en">Pre-release</span></div>
+<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>JC3248W535 화면과 터치 실기 확인</p>
+<p lang="en">Unofficial firmware maintained by youlsa.<br>Display and touch tested on JC3248W535 hardware.</p></div>
 <div class="preview"><img lang="ko" src="home-ko.png" alt="메인 화면 미리보기"><img lang="en" src="home-en.png" alt="Home screen preview"></div>
 </section>
 <section class="hardware">
@@ -38,8 +38,8 @@
 </section>
 <section>
 <h2><span lang="ko">USB로 설치하기</span><span lang="en">Install over USB</span></h2>
-<ol lang="ko"><li>설정과 Scene을 백업하고 페달과 외부 전원을 분리하세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 열고 USB 데이터 케이블로 보드를 연결하세요.</li><li>연결이 안 되면 BOOT를 누른 채 RESET을 눌렀다 떼고 약 2초 뒤 BOOT를 놓으세요.</li></ol>
-<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal and external power.</li><li>Open this page in desktop Chrome or Edge and connect the board with a USB data cable.</li><li>If needed, hold BOOT, press and release RESET, then release BOOT after about two seconds.</li></ol>
+<ol lang="ko"><li>설정과 Scenes를 백업하세요. 페달과 USB 케이블, 외부 전원을 분리하고 보드 전원을 끄세요.</li><li>PC의 Chrome 또는 Edge에서 이 페이지를 여세요. 뒷면 기판 사진에서 왼쪽 아래 두 버튼 중 보드 중앙에 가까운 버튼이 BOOT입니다.</li><li><strong>BOOT만 누른 채</strong> USB 데이터 케이블로 보드를 PC에 연결하세요. 연결되면 BOOT를 놓으세요.</li></ol>
+<ol lang="en"><li>Back up settings and Scenes. Disconnect the pedal, USB cable and external power. Turn the board off.</li><li>Open this page in Chrome or Edge on your computer. In the rear PCB photo, BOOT is the inner button of the pair at the bottom left, closer to the center of the board.</li><li>Hold <strong>only BOOT</strong> while connecting the board to your computer with a USB data cable. Release BOOT once connected.</li></ol>
 <p id="unsupported" hidden><span lang="ko">이 브라우저에서는 USB 설치가 지원되지 않습니다. 아래에서 파일을 내려받을 수 있습니다.</span><span lang="en">USB installation is unavailable in this browser. Downloads are available below.</span></p>
 <label><input id="board" type="checkbox" disabled><span lang="ko">보드에 적힌 모델이 <b>JC3248W535</b>임을 확인했습니다. 빈 보드는 자동 판별할 수 없습니다.</span><span lang="en">I checked the board model. It is an <b>JC3248W535</b>. Blank boards cannot be identified automatically.</span></label>
 <div class="row"><div><b lang="ko">기존 JC3248W535 업데이트</b><b lang="en">Update an existing JC3248W535</b><p lang="ko">호환되는 설치에서 설정과 Scene을 유지하고 앱과 그림을 갱신합니다.</p><p lang="en">Refresh the app and pictures while keeping settings and Scenes on compatible installations.</p></div>
@@ -52,11 +52,22 @@
 <section>
 <h2><span lang="ko">펌웨어 다운로드</span><span lang="en">Firmware downloads</span></h2>
 <div class="links">
-<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/v0.2.0-jc3248w535.2/ToneLauncherX1-JC3248W535-0.2.0-jc3248w535.2.zip"><span lang="ko">설치 파일과 설명서</span><span lang="en">Full package &amp; manuals</span> ↓ ZIP</a>
-<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/v0.2.0-jc3248w535.2/ToneLauncherX1-JC3248W535-0.2.0-jc3248w535.2-update.bin"><span lang="ko">Wi-Fi 앱 업데이트</span><span lang="en">Wi-Fi app update</span> ↓ BIN</a>
-<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/v0.2.0-jc3248w535.2/SHA256SUMS.txt">SHA-256</a></div>
+<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/v0.2.1-jc3248w535.1/ToneLauncherX1-JC3248W535-0.2.1-jc3248w535.1.zip"><span lang="ko">설치 파일과 설명서</span><span lang="en">Full package &amp; manuals</span> ↓ ZIP</a>
+<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/v0.2.1-jc3248w535.1/ToneLauncherX1-JC3248W535-0.2.1-jc3248w535.1-update.bin"><span lang="ko">Wi-Fi 앱 업데이트</span><span lang="en">Wi-Fi app update</span> ↓ BIN</a>
+<a href="https://github.com/youlsa/ToneLauncherX1/releases/download/v0.2.1-jc3248w535.1/SHA256SUMS.txt">SHA-256</a></div>
 <p lang="ko">Wi-Fi로 앱만 갱신하려면 기기 웹 화면의 펌웨어 메뉴에서 BIN 파일을 선택하세요. 새 그림은 USB 설치에 포함됩니다.</p><p lang="en">For an app-only update, select the BIN file in the device web interface. Use USB to install artwork too.</p>
 </section>
-<footer><a href="INSTALL.txt"><span lang="ko">설치 안내</span><span lang="en">Installation guide</span></a> · <a href="https://github.com/youlsa/ToneLauncherX1/releases/tag/v0.2.0-jc3248w535.2">Release</a> · <a href="https://github.com/pepper-holic/ToneLauncherX1">Original project · pepper-holic</a> · <a href="NOTICE">NOTICE</a> · <a href="LICENSE">Apache 2.0</a> · <a href="THIRD_PARTY_LICENSES.txt">Credits</a>
+<section>
+<h2><span lang="ko">풋스위치 직접 연결</span><span lang="en">Direct footswitch wiring</span></h2>
+<p lang="ko">직접 연결은 이번 버전부터 지원합니다. 풋스위치 입력은 시뮬레이터에서 검증했으며 실기 확인은 남아 있습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">This release adds direct GPIO support. Footswitch input has been tested in simulation only. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
+<pre>GPIO5  ──[ SW1 ]── GND
+GPIO6  ──[ SW2 ]── GND
+GPIO7  ──[ SW3 ]── GND
+GPIO15 ──[ SW4 ]── GND</pre>
+<p lang="ko">기기 웹 화면의 풋스위치 메뉴에서 설정하고 저장 후 재시작하세요. 기본 1x2는 1번 이전, 2번 다음입니다. 3번과 4번은 이펙트에 쓸 수 있습니다. 1x3 또는 1x4에서는 1+2번을 함께 밟으면 이전 뱅크, 마지막 두 개를 함께 밟으면 다음 뱅크로 이동합니다. 길게 밟아도 초기화되지 않습니다.</p>
+<p lang="en">Use Footswitches on the device web page, then save and restart. In the default 1x2 layout, 1 is previous and 2 is next. Assign 3 and 4 to effects. In 1x3 or 1x4, press 1+2 together for the previous bank or the last two for the next bank. Holding a switch does not reset settings.</p>
+<p><a href="https://github.com/Builty/TonexOneController/blob/main/HardwarePlatform_JC3248W535.md#footswitches"><span lang="ko">TonexOneController 배선도</span><span lang="en">TonexOneController wiring diagram</span></a></p>
+</section>
+<footer><a href="INSTALL.txt"><span lang="ko">설치 안내</span><span lang="en">Installation guide</span></a> · <a href="https://github.com/youlsa/ToneLauncherX1/releases/tag/v0.2.1-jc3248w535.1">Release</a> · <a href="https://github.com/pepper-holic/ToneLauncherX1">Original project · pepper-holic</a> · <a href="NOTICE">NOTICE</a> · <a href="LICENSE">Apache 2.0</a> · <a href="THIRD_PARTY_LICENSES.txt">Credits</a>
 <p>TONEX is a trademark of IK Multimedia. This community build is unaffiliated with IK Multimedia.</p></footer>
 </main></body></html>

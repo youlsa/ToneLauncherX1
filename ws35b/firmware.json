@@ -1,37 +1,37 @@
 {
-  "version": "0.2.0-ws35b.2",
+  "version": "0.2.1-ws35b.1",
   "board": "WS35B",
   "parts": [
     {
-      "path": "v0.2.0-ws35b.2/bootloader.bin",
+      "path": "v0.2.1-ws35b.1/bootloader.bin",
       "offset": 0,
       "size": 22640,
-      "md5": "83f3c241eb0ea10811b965c2112e2e21",
-      "sha256": "bdf5d077e49bcd906193587931c341a2f68a75be96a9a08102aaf981e1511264"
+      "md5": "417533d10d19e12008872295522d80bd",
+      "sha256": "a0fab8299a83dfe52047faee05f562daa523f38a6c2ae95c5f294010aee9e0a6"
     },
     {
-      "path": "v0.2.0-ws35b.2/partition-table.bin",
+      "path": "v0.2.1-ws35b.1/partition-table.bin",
       "offset": 32768,
       "size": 3072,
       "md5": "d6483d787c65973680f07552b8f16345",
       "sha256": "2b29fadde68c5fed545ad6937fef5429c93d289f7d2a00a29290a05a2a5ae8da"
     },
     {
-      "path": "v0.2.0-ws35b.2/ota_data_initial.bin",
+      "path": "v0.2.1-ws35b.1/ota_data_initial.bin",
       "offset": 53248,
       "size": 8192,
       "md5": "84d04c9d6cc8ef35bf825d51a5277699",
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     },
     {
-      "path": "v0.2.0-ws35b.2/TonexController.bin",
+      "path": "v0.2.1-ws35b.1/TonexController.bin",
       "offset": 65536,
-      "size": 3236912,
-      "md5": "cc4b1fe3308cbe9481b3764e5d3da00f",
-      "sha256": "5c0312819eb919ac5d94f32665f26e971de29761cf855007891d56982cd26f6e"
+      "size": 3239008,
+      "md5": "34d62b9c7c0b42e74c4495b155b85d59",
+      "sha256": "576c08ab405d652d559d514d7bd7c75df29435da43b28b29b651845b5b078e33"
     },
     {
-      "path": "v0.2.0-ws35b.2/skins.bin",
+      "path": "v0.2.1-ws35b.1/skins.bin",
       "offset": 8454144,
       "size": 5999092,
       "md5": "f554d95e8dbd32552f0edf74d045ad49",
