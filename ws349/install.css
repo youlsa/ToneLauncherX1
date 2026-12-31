@@ -45,3 +45,11 @@ a{color:inherit}
  .preview{width:100%}
  .hero p{max-width:none}
 }
+
+.hardware h2{margin-bottom:2px}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.photos a{display:block;text-align:center;border:1px solid #dfe6e8;border-radius:12px;padding:8px 8px 12px;font-weight:600;font-size:14px;text-decoration:none}
+.photos a:is(:hover,:focus-visible){border-color:currentColor}
+.photos img{height:clamp(105px,24vw,240px);object-fit:contain;margin-bottom:6px}
+.credit{font-size:12px}
+@media(max-width:480px){.photos{gap:6px}.photos a{padding:4px 2px 8px}}

@@ -49,6 +49,9 @@ for part in manifest["parts"]:
 (site / ".nojekyll").touch()
 for file in ("index.html", "install.css", "install.js"):
     (site / file).write_text((root / "ws349" / file).read_text().replace("@VERSION@",version).replace("@TAG@",tag))
+for side in ("front","back"):
+    photo = root / "ws349" / (side + ".jpg")
+    shutil.copyfile(photo, site / photo.name)
 shutil.copyfile(root / "installer/favicon.ico",site / "favicon.ico")
 for lang, folder in (("ko","images"),("en","images_english")):
     shutil.copyfile(root / "manual" / folder / "ws349-home.png", site / f"home-{lang}.png")
