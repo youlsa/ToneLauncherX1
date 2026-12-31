@@ -49,7 +49,7 @@ for part in manifest["parts"]:
 (site / ".nojekyll").touch()
 for file in ("index.html", "install.css", "install.js"):
     (site / file).write_text((root / "ws35b" / file).read_text().replace("@VERSION@",version).replace("@TAG@",tag))
-for side in ("front","back","case-front","case-back"):
+for side in ("front","back"):
     photo = root / "ws35b" / (side + ".jpg")
     shutil.copyfile(photo, site / photo.name)
 shutil.copyfile(root / "installer/favicon.ico",site / "favicon.ico")
