@@ -248,7 +248,8 @@ static void chain_touched(lv_event_t* e)
         return;
     }
 
-    display_main_stage_event(shown.order[get_pressed_place()], code);
+    bool held = code == LV_EVENT_LONG_PRESSED || code == LV_EVENT_READY;
+    display_main_stage_event(shown.order[get_pressed_place()], held ? LV_EVENT_LONG_PRESSED : LV_EVENT_SHORT_CLICKED);
 }
 
 static void chain_released(lv_event_t* e)
@@ -280,11 +281,42 @@ static lv_obj_t* touch_target(lv_point_t point)
     return target;
 }
 
+// A click can leave the original object on screen. Ignore a short second
+// contact on that same key without delaying the first click or a different key.
+#define SAME_KEY_MS 170
+// Use the interval between presses for repeated characters and beats.
+// Other keys remain immediately available. 240 BPM is one beat per 250 ms.
+#define REPEAT_INTERVAL_MS 245
+
+static unsigned repeat_window(lv_obj_t* target, lv_point_t point, lv_area_t* key)
+{
+    if (!target || lv_obj_has_flag(target, DISPLAY_TRACKED_TARGET)) return 0;
+    lv_obj_get_coords(target, key);
+    if (lv_obj_has_flag(target, DISPLAY_TEMPO_TARGET)) return REPEAT_INTERVAL_MS;
+    if (lv_obj_has_class(target, &lv_btnmatrix_class))
+    {
+        const lv_btnmatrix_t* matrix = (const lv_btnmatrix_t*)target;
+        for (unsigned i = 0; i < matrix->btn_cnt; i++)
+        {
+            lv_area_t cell = matrix->button_areas[i];
+            lv_area_move(&cell, key->x1, key->y1);
+            if (_lv_area_is_point_on(&cell, &point, 0))
+            {
+                *key = cell;
+                return REPEAT_INTERVAL_MS;
+            }
+        }
+        return 0;
+    }
+    return lv_obj_has_class(target, &lv_btn_class) || lv_obj_has_flag(target, DISPLAY_TAP_TARGET) ? SAME_KEY_MS : 0;
+}
+
 static bool filter_recontact(const lv_indev_data_t *data)
 {
     static bool down, blocked;
     static lv_point_t origin;
-    static lv_area_t area;
+    static lv_area_t area, key;
+    static unsigned repeat_ms;
     static uintptr_t target_id;
     static uint32_t pressed_at, released_at, guard_ms;
 
@@ -296,6 +328,9 @@ static bool filter_recontact(const lv_indev_data_t *data)
             {
                 // Long-press actions such as Unlock already switched while
                 // held. Reserve the longer guard for actions fired on release.
+                // A sustained press is no longer a rapid beat or keystroke.
+                if (repeat_ms == REPEAT_INTERVAL_MS && lv_tick_elaps(pressed_at) >= REPEAT_INTERVAL_MS)
+                    repeat_ms = SAME_KEY_MS;
                 bool held = lv_tick_elaps(pressed_at) >= HELD_MS;
                 guard_ms = held && (uintptr_t)touch_target(origin) == target_id ? HELD_RETOUCH_MS : RETOUCH_MS;
             }
@@ -311,6 +346,14 @@ static bool filter_recontact(const lv_indev_data_t *data)
 
     down = true;
     lv_point_t point = data->point;
+    lv_obj_t* target = touch_target(point);
+    if (guard_ms && repeat_ms && (uintptr_t)target == target_id &&
+        _lv_area_is_point_on(&key, &point, 0) &&
+        (repeat_ms == SAME_KEY_MS ? lv_tick_elaps(released_at) : lv_tick_elaps(pressed_at)) < repeat_ms)
+    {
+        blocked = true;
+        return true;
+    }
     // Compare at the original point, so a quick tap on a neighboring control
     // still works. Never dereference a target that may have been deleted.
     if (guard_ms && point.x >= area.x1 - RETOUCH_MARGIN && point.x <= area.x2 + RETOUCH_MARGIN &&
@@ -324,7 +367,7 @@ static bool filter_recontact(const lv_indev_data_t *data)
     guard_ms = 0;
     pressed_at = lv_tick_get();
     origin = point;
-    lv_obj_t* target = touch_target(point);
+    repeat_ms = repeat_window(target, point, &key);
     target_id = (uintptr_t)target;
     area = (lv_area_t){point.x, point.y, point.x, point.y};
     if (target && lv_obj_check_type(target, &lv_btn_class) && lv_obj_get_width(target) <= LV_HOR_RES / 2)
@@ -332,45 +375,19 @@ static bool filter_recontact(const lv_indev_data_t *data)
     return false;
 }
 
-#ifdef HAS_WS349_UI
-#define NAME_RELEASE_MS 120
-static bool name_gap;
-#endif
-
 // Bridge gaps in AXS15231B samples while the original control owns the touch.
 void display_main_filter_touch(lv_indev_data_t *data)
 {
     static uint32_t last_contact;
     static lv_point_t last_point;
-#ifdef HAS_WS349_UI
-    if (ws349_active()) ws349_button_touch(data);
-#endif
+    display_button_touch(data);
     if (filter_recontact(data))
     {
         data->state = LV_INDEV_STATE_RELEASED;
         return;
     }
 #ifdef HAS_WS349_UI
-    if (ws349_active())
-    {
-        static uint32_t gap_start;
-        ws349_list_touch(data);
-        // A contact split before or after a swipe can look like a separate
-        // tap on the same heading. Keep ownership until a stable release.
-        if (data->state == LV_INDEV_STATE_RELEASED && objects.ui_preset_heading_label &&
-            lv_obj_has_state(objects.ui_preset_heading_label, LV_STATE_PRESSED))
-        {
-            if (!name_gap) gap_start = lv_tick_get();
-            name_gap = lv_tick_elaps(gap_start) < NAME_RELEASE_MS;
-            if (name_gap)
-            {
-                data->point = last_point;
-                data->state = LV_INDEV_STATE_PRESSED;
-                return;
-            }
-        }
-        else name_gap = false;
-    }
+    if (ws349_active()) ws349_list_touch(data);
 #endif
     display_skin_list_filter_touch(data);
     if (data->state == LV_INDEV_STATE_PRESSED)
@@ -404,17 +421,12 @@ static void preset_touched(lv_event_t* e)
         return;
     }
 
-#ifdef HAS_WS349_UI
-    // Waiting for a stable release must not turn a tap into a hold.
-    if (code == LV_EVENT_PRESSING && name_gap)
-        lv_indev_reset_long_press(lv_indev_get_act());
-#endif
     int dx = point.x - start.x;
     int dy = point.y - start.y;
     if (abs(dx) > PRESET_TAP_SLOP || abs(dy) > PRESET_TAP_SLOP)
         moved = true;
 
-    if (code == LV_EVENT_LONG_PRESSED)
+    if (code == LV_EVENT_LONG_PRESSED || code == LV_EVENT_READY)
     {
         if (!moved)
         {
@@ -432,7 +444,7 @@ static void preset_touched(lv_event_t* e)
         else
             control_request_preset_down();
     }
-    else if (code == LV_EVENT_SHORT_CLICKED && !moved)
+    else if ((code == LV_EVENT_SHORT_CLICKED || code == LV_EVENT_CLICKED) && !moved)
     {
         if (lv_event_get_target(e) == objects.ui_preset_heading_label)
             display_preset_list_open();
@@ -448,7 +460,13 @@ static void bind_preset_swipe(lv_obj_t* target)
     lv_obj_add_flag(target, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_PRESS_LOCK);
     lv_obj_add_event_cb(target, preset_touched, LV_EVENT_PRESSING, NULL);
     lv_obj_add_event_cb(target, preset_touched, LV_EVENT_PRESSED, NULL);
-    lv_obj_add_event_cb(target, preset_touched, LV_EVENT_SHORT_CLICKED, NULL);
+    if (target == objects.ui_preset_heading_label)
+        display_bind_tap_hold(target, 1, preset_touched, preset_touched, NULL);
+    else
+    {
+        if (display_compact_buttons()) display_guard_button(target);
+        lv_obj_add_event_cb(target, preset_touched, LV_EVENT_SHORT_CLICKED, NULL);
+    }
 }
 
 static void list_clicked(lv_event_t* e)
@@ -491,6 +509,13 @@ static void arrange_preset(void)
 #ifdef HAS_WS349_UI
     if (ws349_active()) return;
 #endif
+    if (display_compact_buttons())
+    {
+        lv_obj_t* heading = objects.ui_preset_heading_label;
+        lv_obj_remove_event_cb(heading, action_enable_skin_edit);
+        lv_obj_add_event_cb(heading, preset_touched, LV_EVENT_PRESSED, NULL);
+        display_bind_tap_hold(heading, 1, NULL, preset_touched, NULL);
+    }
     lv_obj_t* window = display_create_box(objects.ui_touch_gesture_container, WINDOW_LEFT, ROW_TOP, WINDOW_WIDTH, ROW_HEIGHT);
     display_style_sunken(window);
 
@@ -520,8 +545,7 @@ static void create_chain(void)
     lv_obj_add_flag(chain, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(chain, draw_chain, LV_EVENT_DRAW_MAIN, NULL);
     lv_obj_add_event_cb(chain, chain_touched, LV_EVENT_PRESSED, NULL);
-    lv_obj_add_event_cb(chain, chain_touched, LV_EVENT_SHORT_CLICKED, NULL);
-    lv_obj_add_event_cb(chain, chain_touched, LV_EVENT_LONG_PRESSED, NULL);
+    display_bind_tap_hold(chain, CHAIN_STAGES, chain_touched, chain_touched, NULL);
     lv_obj_add_event_cb(chain, chain_released, LV_EVENT_RELEASED, NULL);
     lv_obj_add_event_cb(chain, chain_released, LV_EVENT_PRESS_LOST, NULL);
 }
@@ -569,7 +593,6 @@ void display_main_init(void)
         // A slow swipe must not trigger the generated hold-to-edit action.
         lv_obj_remove_event_cb(heading, action_enable_skin_edit);
         bind_preset_swipe(heading);
-        lv_obj_add_event_cb(heading, preset_touched, LV_EVENT_LONG_PRESSED, NULL);
         lv_obj_move_foreground(objects.ui_debug_text_area);
         lv_obj_move_foreground(objects.ui_entry_keyboard);
         return;

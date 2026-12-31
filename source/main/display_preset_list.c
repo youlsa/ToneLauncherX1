@@ -194,6 +194,7 @@ static lv_obj_t* add_row(uint8_t order_index, bool is_current)
     lv_obj_t* star = lv_obj_create(row);
     lv_obj_remove_style_all(star);
     lv_obj_set_size(star, STAR_WIDTH, LIST_ROW_HEIGHT);
+    lv_obj_add_flag(star, DISPLAY_TAP_TARGET);
     lv_obj_add_event_cb(star, star_clicked, LV_EVENT_CLICKED, (void*)(uintptr_t)preset);
 
     lv_obj_t* star_label = lv_label_create(star);

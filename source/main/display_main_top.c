@@ -130,6 +130,7 @@ void display_main_top_init(void)
     lv_obj_set_x(lv_obj_get_child(tap, lv_obj_get_child_cnt(tap) - 1), -TAP_PADDING);
     lv_obj_set_ext_click_area(tap, 12);
     lv_obj_add_flag(tap, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(tap, DISPLAY_TEMPO_TARGET);
     lv_obj_add_event_cb(tap, tempo_tapped, LV_EVENT_PRESSED, NULL);
     lv_obj_clear_flag(objects.ui_bpm_indicator, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(objects.ui_bpm_indicator, LV_OBJ_FLAG_SCROLLABLE);

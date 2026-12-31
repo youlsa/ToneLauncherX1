@@ -447,7 +447,7 @@ int test_ws349(const char* directory)
 
     tap(340, 140);
     save_screenshot(directory, "scene");
-    tap(550, 100);
+    split_tap(695, 309);
     failures += check(solo_boost_is_on(), "scene boost");
     tap(550, 100);
     tap(575, 28);
@@ -478,7 +478,7 @@ int test_ws349(const char* directory)
     tap(155, 145);
     failures += check(display_setlist_is_open(), "open setlist from performance");
     save_screenshot(directory, "setlist");
-    tap(462, 70);
+    split_tap(619, 193);
     failures += check(setlist_get_count() == 4, "append to setlist");
     tap(331, 149);
     failures += check(setlist_get_count() == 3, "remove last row after auto-scroll");
@@ -492,7 +492,7 @@ int test_ws349(const char* directory)
     tap(590, 76);
     tap(480, 143);
     failures += check(display_lock_is_open() && control_get_current_preset_order_index() == preset, "lock shields controls");
-    hold(555, 400, 850);
+    broken_hold(555, 400);
     failures += check(!display_lock_is_open() && display_performance_is_open(), "unlock without exiting");
     tap(590, 75);
     failures += check(control_get_current_preset_index() == 4, "performance next setlist song");
@@ -507,7 +507,7 @@ int test_ws349(const char* directory)
     tap(602, 140);
     save_screenshot(directory, "more");
     uint32_t taps = fake_controller_tempo_taps();
-    tap(392, 112);
+    split_tap(497, 311);
     failures += check(fake_controller_tempo_taps() == taps + 1, "tap tempo");
     for (int i = 0; i < 2; i++)
     {
@@ -669,11 +669,14 @@ int test_ws349(const char* directory)
     lv_obj_add_flag(objects.ui_usb_status_ok, LV_OBJ_FLAG_HIDDEN);
     run_for(300);
     save_screenshot(directory, "long");
-    hold(535, 172, 850);
+    broken_hold(535, 172);
     failures += check(!lv_obj_has_flag(objects.ui_entry_keyboard, LV_OBJ_FLAG_HIDDEN)
         && !display_preset_list_is_open(), "hold name to edit description");
     save_screenshot(directory, "keyboard");
-    tap(28, 52);
+    lv_textarea_set_text(objects.ui_preset_details_text_area, "");
+    split_tap(44, 243);
+    failures += check(_lv_txt_get_encoded_length(lv_textarea_get_text(objects.ui_preset_details_text_area)) == 1,
+        "interrupted keyboard press inserts one character");
     tap(521, 154);
     failures += check(lv_obj_has_flag(objects.ui_entry_keyboard, LV_OBJ_FLAG_HIDDEN), "cancel note edit");
     failures += check(get_text_problems() == 0, "WS349 text fits");

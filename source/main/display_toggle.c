@@ -150,6 +150,7 @@ void display_toggle_add(lv_obj_t* old_label, lv_obj_t* old_control, const tToggl
     display_front_hide(old_label);
     display_front_hide(old_control);
     lv_obj_add_flag(box, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(box, DISPLAY_TAP_TARGET);
     lv_obj_add_event_cb(box, toggle_clicked, LV_EVENT_CLICKED, toggle);
 
     toggle->metal = lv_img_create(box);
@@ -183,6 +184,7 @@ void display_toggle_add_buttons(lv_obj_t* old_label, lv_obj_t* old_list, const t
         lv_obj_t* button = display_create_box(cell, (cell_width - BUTTON_SIZE) / 2, BUTTON_CENTER - BUTTON_SIZE / 2, BUTTON_SIZE, BUTTON_SIZE);
 
         lv_obj_add_flag(cell, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_flag(cell, DISPLAY_TAP_TARGET);
         lv_obj_add_event_cb(cell, button_clicked, LV_EVENT_CLICKED, row);
         lv_obj_set_style_radius(button, LV_RADIUS_CIRCLE, LV_PART_MAIN);
         lv_obj_set_style_bg_opa(button, LV_OPA_COVER, LV_PART_MAIN);

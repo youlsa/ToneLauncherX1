@@ -94,7 +94,7 @@ static int test_boost(const char* directory)
     float volume = fake_controller_param(TONEX_GLOBAL_MASTER_VOLUME);
 
     usb_modify_parameter(TONEX_GLOBAL_MASTER_VOLUME, -12);
-    click(RowKeys[3], ROW_Y);
+    split_tap(RowKeys[3], ROW_Y);
     failures += check(fake_controller_param(TONEX_GLOBAL_MASTER_VOLUME) == -9, "Boost is louder");
     save_screenshot(directory, "main_boost");
     click(RowKeys[3], ROW_Y);

@@ -28,7 +28,6 @@ void ws349_return_from_settings(bool effects);
 void ws349_guard_button(lv_obj_t* button);
 void ws349_hold_key(lv_obj_t* button, lv_event_cb_t action);
 bool ws349_recent_header_release(void);
-void ws349_button_touch(lv_indev_data_t* data);
 void ws349_list_touch(lv_indev_data_t* data);
 void ws349_main_init(void);
 void ws349_fit_skin(lv_img_dsc_t* image);

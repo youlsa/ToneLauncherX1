@@ -84,17 +84,42 @@ static int test_performance(const char* directory)
     click(580, 33);
     failures += check(display_performance_is_open(), "performance mode opens");
     save_screenshot(directory, "11_performance");
-    click(650, 410);
+    if (sim_compact) interrupted_click(650, 410, 90, 100);
+    else click(650, 410);
     failures += check(control_get_current_preset_order_index() == 19, "next button");
     save_screenshot(directory, "12_performance_long_name");
-    click(150, 410);
-    failures += check(control_get_current_preset_order_index() == 18, "previous button");
+    uint32_t before_previous = control_get_current_preset_order_index();
+    if (sim_compact) interrupted_click(150, 410, 90, 100);
+    else click(150, 410);
+    failures += check(control_get_current_preset_order_index() + 1 == before_previous, "previous button steps once");
+    if (sim_compact)
+    {
+        click(150, 410);
+        click(150, 410);
+        failures += check(control_get_current_preset_order_index() == 16, "two separate taps still step twice");
+    }
     click(400, 410);
     failures += check(display_performance_is_open(), "a short press doesn't exit");
     control_request_preset_index(4);
     run_for(300);
     save_screenshot(directory, "13_performance_external_change");
-    hold(400, 410, 800);
+    if (sim_compact)
+    {
+        hold(400, 410, 645);
+        failures += check(display_performance_is_open(), "release filtering cannot extend a tap into a hold");
+        // No individual contact reaches the long-press threshold.
+        for (int i = 0; i < 2; ++i)
+        {
+            sim_is_pressed = true;
+            run_for(260);
+            sim_is_pressed = false;
+            run_for(90);
+        }
+        hold(402, 412, 260);
+        failures += check(!display_performance_is_open(), "an interrupted hold exits performance mode");
+        if (display_performance_is_open()) hold(400, 410, 800);
+    }
+    else hold(400, 410, 800);
     failures += check(!display_performance_is_open(), "a long press exits");
     return failures;
 }

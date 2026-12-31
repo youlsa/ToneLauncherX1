@@ -57,5 +57,6 @@ void display_lock_open(lv_obj_t* screen, lv_coord_t bar_height)
     lv_obj_t* bar = display_create_bar(shield, LV_VER_RES - bar_height, bar_height, false);
     lv_obj_t* unlock = display_create_tool(bar, "", "Locked. Hold to unlock", 0, LV_HOR_RES, bar_height, unlock_clicked);
     lv_obj_set_style_text_font(lv_obj_get_child(unlock, 0), &ui_font_korean_24, LV_PART_MAIN);
-    lv_obj_add_event_cb(unlock, unlock_long_pressed, LV_EVENT_LONG_PRESSED, NULL);
+    if (display_compact_buttons()) display_hold_key(unlock, unlock_long_pressed, 5);
+    else lv_obj_add_event_cb(unlock, unlock_long_pressed, LV_EVENT_LONG_PRESSED, NULL);
 }
