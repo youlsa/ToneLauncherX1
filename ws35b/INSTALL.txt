@@ -1,0 +1,19 @@
+Tone Launcher X1 · Waveshare ESP32-S3-Touch-LCD-3.5B only
+Unofficial community build by youlsa · hardware testing pending
+https://youlsa.github.io/ToneLauncherX1/ws35b/
+
+설정과 Scene을 먼저 백업하세요. 보드의 모델명을 확인하세요.
+USB 설치는 위 페이지에서 합니다. 페달과 외부 전원을 분리하고 PC에 연결하세요.
+BOOT를 누르고 RESET을 눌렀다 뗀 뒤 약 2초 후 BOOT를 놓으세요.
+처음 설치는 보드 전체를 지웁니다. 업데이트는 같은 파티션 구성의 WS35B 전용입니다.
+기기 웹 화면에서 앱만 바꾸려면 update.bin을 선택하세요. 그림은 유지됩니다.
+first_install.bin은 0x0부터 기록하는 통합 이미지로 설정이 지워질 수 있습니다.
+기존 PDF의 4.3B 배선과 설치 안내를 사용하지 마세요.
+
+Back up settings and Scenes first. Check the board label.
+Use the site above for USB. Disconnect the pedal and external power. Connect the PC.
+Hold BOOT, press and release RESET, then release BOOT after about two seconds.
+Fresh install erases the entire board. Update requires an existing compatible WS35B.
+Use update.bin on the device web page for app-only updates. Artwork stays unchanged.
+first_install.bin is a merged image for address 0x0. Writing it can erase settings.
+The 4.3B installation and wiring instructions do not apply.

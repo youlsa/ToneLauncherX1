@@ -11,7 +11,7 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 set(CMAKE_NINJA_FORCE_RESPONSE_FILE ON CACHE INTERNAL "")
 
 # shown in the boot log, on the web page and in the manual
-set(PROJECT_VER "0.2.0")
+set(PROJECT_VER "0.2.0-ws35b.1")
 project(TonexController)
 
 # Flash the custom skins partition
