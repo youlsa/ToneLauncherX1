@@ -21,8 +21,8 @@
 <div><small>JC3248W535 &nbsp; / &nbsp; COMMUNITY BUILD</small>
 <h1>Guition JC3248W535</h1>
 <div class="version">v0.2.1-jc3248w535.1 &nbsp; · &nbsp; <span lang="ko">시험판</span><span lang="en">Pre-release</span></div>
-<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>JC3248W535 화면과 터치 실기 확인</p>
-<p lang="en">Unofficial firmware maintained by youlsa.<br>Display and touch tested on JC3248W535 hardware.</p></div>
+<p lang="ko">youlsa가 관리하는 비공식 펌웨어입니다.<br>JC3248W535 화면·터치·GPIO 풋스위치 실기 검증 완료</p>
+<p lang="en">Unofficial firmware maintained by youlsa.<br>Display, touch and GPIO footswitches tested on JC3248W535 hardware.</p></div>
 <div class="preview"><img lang="ko" src="home-ko.png" alt="메인 화면 미리보기"><img lang="en" src="home-en.png" alt="Home screen preview"></div>
 </section>
 <section class="hardware">
@@ -59,7 +59,7 @@
 </section>
 <section>
 <h2><span lang="ko">풋스위치 직접 연결</span><span lang="en">Direct footswitch wiring</span></h2>
-<p lang="ko">직접 연결은 이번 버전부터 지원합니다. 풋스위치 입력은 시뮬레이터에서 검증했으며 실기 확인은 남아 있습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">This release adds direct GPIO support. Footswitch input has been tested in simulation only. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
+<p lang="ko">직접 연결은 이번 버전부터 지원합니다. JC3248W535에서 GPIO에 직접 연결한 풋스위치의 동작을 확인했습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.</p><p lang="en">This release adds direct GPIO support. Direct GPIO footswitch input has been verified on JC3248W535 hardware. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.</p>
 <pre>GPIO5  ──[ SW1 ]── GND
 GPIO6  ──[ SW2 ]── GND
 GPIO7  ──[ SW3 ]── GND
