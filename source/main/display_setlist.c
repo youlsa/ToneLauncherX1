@@ -365,6 +365,7 @@ static void create_presets(void)
         display_style_flat(row);
         lv_obj_set_style_border_width(row, 1, LV_PART_MAIN);
         lv_obj_add_flag(row, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_flag(row, DISPLAY_TAP_TARGET);
         lv_obj_add_event_cb(row, add_clicked, LV_EVENT_CLICKED, (void*)(uintptr_t)preset);
         lv_obj_t* plus = display_create_label(row, LV_SYMBOL_PLUS, COLOR_ACCENT);
 #ifdef HAS_WS349_UI

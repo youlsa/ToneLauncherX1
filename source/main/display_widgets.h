@@ -74,4 +74,20 @@ lv_obj_t* display_create_header_button(lv_obj_t* overlay, const char* icon, cons
 // a button that is on, filled with the accent color
 void display_style_lit(lv_obj_t* button, bool is_lit);
 
+// Extra hit targets drawn as ordinary objects, and controls with their own timing.
+#define DISPLAY_TAP_TARGET LV_OBJ_FLAG_USER_1
+#define DISPLAY_TEMPO_TARGET LV_OBJ_FLAG_USER_2
+#define DISPLAY_TRACKED_TARGET LV_OBJ_FLAG_USER_3
+void display_use_compact_buttons(void);
+bool display_compact_buttons(void);
+void display_bind_tap_hold(lv_obj_t* button, unsigned columns, lv_event_cb_t tap, lv_event_cb_t hold, void* context);
+
+// AXS15231B button contact filtering. Only a real sample may confirm a hold.
+void display_guard_button(lv_obj_t* button);
+void display_button_touch(lv_indev_data_t* data);
+void display_hold_key(lv_obj_t* button, lv_event_cb_t action, lv_coord_t height);
+bool display_button_recent_release(lv_coord_t bottom, uint32_t duration);
+bool display_button_held(void);
+bool display_button_take_hold(uint32_t duration);
+
 #endif

@@ -26,6 +26,7 @@ limitations under the License.
 #include "esp_heap_caps.h"
 #include "display.h"
 #include "display_knob_zoom.h"
+#include "display_widgets.h"
 #include "fonts/ui_fonts.h"
 #include "control.h"
 #include "platform_common.h"
@@ -357,6 +358,7 @@ void platform_init(i2c_master_bus_handle_t bus, SemaphoreHandle_t mutex, lv_disp
 
     lv_init();
     display_knob_zoom_use_numeric();
+    display_use_compact_buttons();
     lv_disp_draw_buf_init(&draw, pixels, NULL, UI_W * UI_H);
     lv_disp_drv_init(drv);
     drv->hor_res = UI_W;

@@ -35,7 +35,7 @@ static int test_chain(const char* directory)
 {
     int failures = 0;
 
-    click(TILE(AMP), CHAIN_Y);
+    split_tap(TILE(AMP), CHAIN_Y);
     failures += check(lv_obj_has_state(objects.ui_amp_enable_switch, LV_STATE_CHECKED), "a tap switches the amplifier on");
     click(TILE(CAB), CHAIN_Y);
     failures += check(lv_dropdown_get_selected(objects.ui_cabinet_model_dropdown) == 2, "a tap switches the cabinet off");
@@ -53,7 +53,7 @@ static int test_chain(const char* directory)
     failures += check(is_screen_complete(), "main screen after switching effects");
     save_screenshot(directory, "main_effects_on");
 
-    hold(TILE(DELAY), CHAIN_Y, 800);
+    broken_hold(TILE(DELAY), CHAIN_Y);
     run_for(200);
     failures += check(lv_scr_act() == objects.settings && lv_tabview_get_tab_act(objects.ui_settings_tab_view) == 5, "holding opens the settings of the effect");
     failures += check(lv_obj_has_state(objects.ui_delay_enable_switch, LV_STATE_CHECKED), "holding doesn't switch the effect");
@@ -97,9 +97,17 @@ static int test_buttons(const char* directory)
     failures += check(lv_obj_get_child_cnt(lv_layer_top()) == 0, "and closes");
 
     uint32_t taps = fake_controller_tempo_taps();
-    click(220, 25);
-    click(220, 25);
-    failures += check(fake_controller_tempo_taps() == taps + 2, "touching BPM taps the tempo");
+    split_tap(220, 25);
+    failures += check(fake_controller_tempo_taps() == taps + 1, "one beat across a contact gap");
+    sim_pointer = (lv_point_t){220, 25};
+    sim_is_pressed = true;
+    run_for(100);
+    sim_is_pressed = false;
+    run_for(150);
+    hold(220, 25, 100);
+    failures += check(fake_controller_tempo_taps() == taps + 3, "two distinct beats at 240 BPM");
+    broken_hold(220, 25);
+    failures += check(fake_controller_tempo_taps() == taps + 4, "a broken hold adds only one beat");
 
     failures += check(lv_obj_get_child_cnt(lv_scr_act()) == children, "nothing is left on the main screen");
     failures += check(is_screen_complete(), "main screen after closing the popups");
@@ -251,8 +259,8 @@ static int test_skin_scroll(const char* directory, lv_obj_t* popup)
         run_for(90);
         for (int i = 0; i < 4; i++)
         {
-            sim_pointer.y += 30;
-            run_for(30);
+            sim_pointer.y += 12;
+            run_for(10);
         }
         sim_is_pressed = false;
         run_for(45);

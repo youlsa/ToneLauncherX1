@@ -47,6 +47,35 @@ void hold(int x, int y, uint32_t duration)
     run_for(300);
 }
 
+// Simulate missed samples and slight movement when contact resumes.
+static void interrupted_press(int x, int y, int pieces, uint32_t duration)
+{
+    if (!sim_compact)
+    {
+        hold(x, y, pieces * duration);
+        return;
+    }
+    sim_pointer = (lv_point_t){x, y};
+    for (int i = 1; i < pieces; i++)
+    {
+        sim_is_pressed = true;
+        run_for(duration);
+        sim_is_pressed = false;
+        run_for(150);
+    }
+    hold(x + 1, y + 1, duration);
+}
+
+void split_tap(int x, int y)
+{
+    interrupted_press(x, y, 2, 90);
+}
+
+void broken_hold(int x, int y)
+{
+    interrupted_press(x, y, 3, 270);
+}
+
 void drag_to(int from_x, int from_y, int to_x, int to_y)
 {
     sim_is_pressed = true;
@@ -107,7 +136,16 @@ void swipe(int from, int to, int y)
     {
         sim_pointer.x = (lv_coord_t)x;
         sim_is_pressed = true;
-        run_for(30);
+        // A 10 ms poll must see continuous motion, not two stationary samples.
+        if (sim_compact && abs(to - x) >= 10)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                sim_pointer.x = (lv_coord_t)(x + i * step / 3);
+                run_for(10);
+            }
+        }
+        else run_for(30);
     }
     sim_is_pressed = false;
     run_for(300);

@@ -61,7 +61,8 @@ static int swipe_step;
 
 // Require actual idle samples before rearming the same arrow. A long frame
 // while loading a skin must not count as continuous finger-up time.
-#define ARROW_IDLE_MS 60
+#define ARROW_IDLE_MS 120
+#define ARROW_HELD_IDLE_MS 170
 #define ARROW_IDLE_SAMPLES 3
 #define ARROW_STEP_MS 260
 static lv_obj_t* latched_arrow;
@@ -77,7 +78,9 @@ static void strip_arrow_sample(const lv_indev_data_t* data)
     }
     // Measure the repeat interval from the accepted step. A rejected echo
     // must not restart that interval or lock out a string of normal taps.
-    if (idle_samples >= ARROW_IDLE_SAMPLES && lv_tick_elaps(idle_since) >= ARROW_IDLE_MS &&
+    // Short, deliberate taps may repeat faster than a broken sustained hold.
+    unsigned idle_ms = idle_since - last_step >= ARROW_STEP_MS ? ARROW_HELD_IDLE_MS : ARROW_IDLE_MS;
+    if (idle_samples >= ARROW_IDLE_SAMPLES && lv_tick_elaps(idle_since) >= idle_ms &&
         lv_tick_elaps(last_step) >= ARROW_STEP_MS)
         latched_arrow = NULL;
     if (data->state == LV_INDEV_STATE_PRESSED) idle_samples = 0;
@@ -808,7 +811,7 @@ static lv_obj_t* strip_arrow(int x, const char* symbol)
     lv_obj_t* arrow = ws349_key(overlay, x, 55, 50, 111, symbol, strip_step);
     lv_obj_remove_event_cb(arrow, strip_step);
     lv_obj_add_event_cb(arrow, strip_step, LV_EVENT_PRESSED, NULL);
-    lv_obj_add_flag(arrow, LV_OBJ_FLAG_PRESS_LOCK);
+    lv_obj_add_flag(arrow, LV_OBJ_FLAG_PRESS_LOCK | DISPLAY_TRACKED_TARGET);
     return arrow;
 }
 
