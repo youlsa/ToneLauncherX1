@@ -17,3 +17,18 @@ Fresh install erases the entire board. Update requires an existing compatible JC
 Use update.bin on the device web page for app-only updates. Artwork stays unchanged.
 first_install.bin is a merged image for address 0x0. Writing it can erase settings.
 The 4.3B installation and wiring instructions do not apply.
+
+풋스위치 직접 연결 / Direct footswitch wiring
+GPIO 입력을 지원하는 펌웨어가 필요합니다. 0.2.0 계열의 .1과 .2 버전에서는 작동하지 않습니다. 전원을 끄고 각 GPIO와 GND 사이에 밟을 때만 닫히는 모멘터리 스위치를 연결하세요. 전압을 인가하지 마세요.
+Requires firmware with direct GPIO support. The .1 and .2 releases based on 0.2.0 do not support it. Power off and wire each normally open momentary switch between its GPIO and GND. Do not apply external voltage.
+
+GPIO5  ──[ SW1 ]── GND
+GPIO6  ──[ SW2 ]── GND
+GPIO7  ──[ SW3 ]── GND
+GPIO15 ──[ SW4 ]── GND
+
+기기 웹 화면의 풋스위치 메뉴에서 설정하고 저장 후 재시작하세요. 기본 1x2는 1번 이전, 2번 다음입니다. 3번과 4번은 이펙트에 쓸 수 있습니다.
+1x3 또는 1x4에서는 1+2번을 함께 밟으면 이전 뱅크, 마지막 두 개를 함께 밟으면 다음 뱅크로 이동합니다. 길게 밟아도 초기화되지 않습니다.
+Use Footswitches on the device web page, then save and restart. In the default 1x2 layout, 1 is previous and 2 is next. Assign 3 and 4 to effects.
+In 1x3 or 1x4, press 1+2 together for the previous bank or the last two for the next bank. Holding a switch does not reset settings.
+https://github.com/Builty/TonexOneController/blob/main/HardwarePlatform_JC3248W535.md#footswitches
